@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Responsive Styling for Kalibazar Secondary School Portal
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .quick-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .faculty-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .header-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  
+  .brand-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .brand-meta {
+    justify-content: center;
+  }
+  
+  .header-right-badges {
+    display: none;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: var(--dark-navy);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 60px 20px 20px 20px;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.4);
+    transition: right 0.3s ease;
+    overflow-y: auto;
+    z-index: 1050;
+  }
+
+  .nav-menu.show {
+    right: 0;
+  }
+
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-link {
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .dropdown-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.05);
+    border-top: none;
+    padding: 4px 10px;
+    display: none;
+  }
+
+  .nav-item.dropdown-open .dropdown-menu {
+    display: block;
+  }
+
+  .dropdown-item {
+    color: #cbd5e1;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .welcome-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-image-stack {
+    max-width: 540px;
+    margin: 0 auto 30px auto;
+  }
+
+  .messages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .notice-section-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .academic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .faculty-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .top-bar-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+  
+  .top-contacts {
+    justify-content: center;
+  }
+  
+  .top-actions {
+    justify-content: center;
+  }
+
+  .slider-container {
+    height: 440px;
+  }
+
+  .slide-title {
+    font-size: 1.85rem;
+  }
+
+  .slide-desc {
+    font-size: 0.9rem;
+  }
+
+  .quick-cards-grid {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+  }
+
+  .quick-cards-section {
+    margin-top: 0;
+  }
+
+  .message-card-body {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .message-author-thumb {
+    width: 100px;
+    height: 120px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faculty-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .result-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-title-bn {
+    font-size: 1.35rem;
+  }
+
+  .brand-title-en {
+    font-size: 0.95rem;
+  }
+
+  .school-logo-img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ticker-heading {
+    font-size: 0.75rem;
+    padding: 0 10px;
+  }
+}

@@ -1,0 +1,264 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useSchool } from '@/context/SchoolContext';
+
+export default function Header() {
+  const { schoolInfo, openModal, lang, toggleLang } = useSchool();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 80) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <>
+      {/* 1. TOP UTILITY BAR */}
+      <div className="top-bar">
+        <div className="container">
+          <div className="top-bar-inner">
+            <div className="top-contacts">
+              <span className="top-eiin-badge">
+                <i className="fas fa-university"></i> EIIN: {schoolInfo.eiin}
+              </span>
+              <span className="top-contact-item">
+                <i className="fas fa-phone-alt"></i> {schoolInfo.phone1}
+              </span>
+              <span className="top-contact-item">
+                <i className="fas fa-envelope"></i> {schoolInfo.email}
+              </span>
+              <span className="top-contact-item">
+                <i className="fas fa-map-marker-alt"></i> {schoolInfo.upazila}, {schoolInfo.district}
+              </span>
+            </div>
+            <div className="top-actions">
+              <div className="top-socials">
+                <a href={schoolInfo.facebookUrl} target="_blank" rel="noopener noreferrer" title="Facebook Page">
+                  <i className="fab fa-facebook-f"></i>
+                </a>
+                <a href={schoolInfo.youtubeUrl} target="_blank" rel="noopener noreferrer" title="YouTube Channel">
+                  <i className="fab fa-youtube"></i>
+                </a>
+                <a href={`mailto:${schoolInfo.email}`} title="Webmail">
+                  <i className="fas fa-envelope"></i>
+                </a>
+              </div>
+              <Link href="/admin" className="portal-quick-btn" style={{ background: '#ffc000', color: '#0f172a', fontWeight: 'bold' }}>
+                <i className="fas fa-user-shield"></i> সুপার অ্যাডমিন প্যানেল
+              </Link>
+              <button className="lang-toggle-btn" id="langToggleBtn" onClick={toggleLang} title="Change Language">
+                {lang === 'bn' ? 'English' : 'বাংলা'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. MAIN HEADER (Logo, Brand Title, Badges) */}
+      <header className="main-header">
+        <div className="container">
+          <div className="header-inner">
+            <div className="brand-wrapper">
+              <Link href="/">
+                <img
+                  src="/assets/images/kbss_logo.png"
+                  alt="Kalibazar Secondary School Emblem"
+                  className="school-logo-img"
+                />
+              </Link>
+              <div className="brand-info">
+                <h1 className="brand-title-bn">{schoolInfo.schoolNameBn}</h1>
+                <h2 className="brand-title-en">{schoolInfo.schoolNameEn}</h2>
+                <div className="brand-meta">
+                  <span>
+                    <i className="far fa-calendar-check"></i> স্থাপিত: {schoolInfo.estYear} খ্রি.
+                  </span>
+                  <span>
+                    <i className="fas fa-id-card"></i> কোড: {schoolInfo.schoolCode}
+                  </span>
+                  <span>
+                    <i className="fas fa-map-pin"></i> ডাকঘর: {schoolInfo.postOffice}, উপজেলা: {schoolInfo.upazila}, জেলা: {schoolInfo.district}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="header-right-badges">
+              <div className="gov-badge">
+                <i className="fas fa-graduation-cap"></i>
+                <div className="gov-badge-text">
+                  <strong>{schoolInfo.board}</strong>
+                  <span>অনুমোদিত মাধ্যমিক বিদ্যালয়</span>
+                </div>
+              </div>
+              <button className="header-cta-btn" onClick={() => openModal('admission')}>
+                <i className="fas fa-file-signature"></i> অনলাইন ভর্তি ২০২৬
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* 3. NAVIGATION BAR (Sticky Menu) */}
+      <nav className={`nav-bar ${isScrolled ? 'sticky-nav' : ''}`} id="navbar">
+        <div className="container nav-container">
+          <ul className={`nav-menu ${mobileMenuOpen ? 'mobile-active' : ''}`} id="navMenu">
+            <li className="nav-item">
+              <Link href="#home" className="nav-link active">
+                <i className="fas fa-home"></i> হোম
+              </Link>
+            </li>
+            <li className="nav-item">
+              <a href="#about" className="nav-link">
+                আমাদের পরিচিতি <i className="fas fa-chevron-down arrow-down"></i>
+              </a>
+              <div className="dropdown-menu">
+                <a href="#about" className="dropdown-item">
+                  <i className="fas fa-history"></i> বিদ্যালয়ের ইতিহাস
+                </a>
+                <button
+                  type="button"
+                  onClick={() => openModal('speech_chairman')}
+                  className="dropdown-item"
+                  style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
+                >
+                  <i className="fas fa-user-tie"></i> সভাপতির বাণী
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openModal('speech_headmaster')}
+                  className="dropdown-item"
+                  style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
+                >
+                  <i className="fas fa-user-graduate"></i> প্রধান শিক্ষকের বক্তব্য
+                </button>
+                <a href="#faculty" className="dropdown-item">
+                  <i className="fas fa-chalkboard-teacher"></i> শিক্ষক ও কর্মচারীবৃন্দ
+                </a>
+                <a href="#why-choose" className="dropdown-item">
+                  <i className="fas fa-award"></i> আমাদের বৈশিষ্ট্যসমূহ
+                </a>
+              </div>
+            </li>
+            <li className="nav-item">
+              <a href="#academic" className="nav-link">
+                একাডেমিক <i className="fas fa-chevron-down arrow-down"></i>
+              </a>
+              <div className="dropdown-menu">
+                <a href="#academic" className="dropdown-item">
+                  <i className="fas fa-book-reader"></i> শ্রেণি ও পাঠ্যক্রম
+                </a>
+                <a href="#notices" className="dropdown-item">
+                  <i className="fas fa-calendar-alt"></i> একাডেমিক ক্যালেন্ডার
+                </a>
+                <a href="#notices" className="dropdown-item">
+                  <i className="fas fa-clock"></i> ক্লাসরুটিন ও পরীক্ষার রুটিন
+                </a>
+                <a href="#why-choose" className="dropdown-item">
+                  <i className="fas fa-laptop-code"></i> ডিজিটাল ল্যাব সুবিধা
+                </a>
+              </div>
+            </li>
+            <li className="nav-item">
+              <button
+                type="button"
+                onClick={() => openModal('admission')}
+                className="nav-link"
+                style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+              >
+                ভর্তি তথ্য <i className="fas fa-chevron-down arrow-down"></i>
+              </button>
+              <div className="dropdown-menu">
+                <button
+                  type="button"
+                  onClick={() => openModal('admission')}
+                  className="dropdown-item"
+                  style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
+                >
+                  <i className="fas fa-file-alt"></i> ভর্তি বিজ্ঞপ্তি ২০২৬
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openModal('admission')}
+                  className="dropdown-item"
+                  style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
+                >
+                  <i className="fas fa-edit"></i> অনলাইনে আবেদন করুন
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openModal('admission')}
+                  className="dropdown-item"
+                  style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
+                >
+                  <i className="fas fa-money-check-alt"></i> ফি ও যোগ্যতা
+                </button>
+              </div>
+            </li>
+            <li className="nav-item">
+              <a href="#notices" className="nav-link">
+                <i className="fas fa-bullhorn"></i> নোটিশ বোর্ড
+              </a>
+            </li>
+            <li className="nav-item">
+              <a href="#results" className="nav-link">
+                <i className="fas fa-poll-h"></i> ফলাফল
+              </a>
+            </li>
+            <li className="nav-item">
+              <a href="#gallery" className="nav-link">
+                <i className="fas fa-images"></i> গ্যালারি
+              </a>
+            </li>
+            <li className="nav-item">
+              <a href="#faculty" className="nav-link">
+                <i className="fas fa-users"></i> শিক্ষকমণ্ডলী
+              </a>
+            </li>
+            <li className="nav-item">
+              <a href="#contact" className="nav-link">
+                <i className="fas fa-envelope"></i> যোগাযোগ
+              </a>
+            </li>
+            <li className="nav-item">
+              <Link href="/admin" className="nav-link" style={{ color: '#ffc000', fontWeight: 'bold' }}>
+                <i className="fas fa-cogs"></i> সুপার অ্যাডমিন
+              </Link>
+            </li>
+          </ul>
+
+          <div className="nav-right-actions">
+            <button
+              className="nav-search-trigger"
+              onClick={() => {
+                const el = document.getElementById('notices');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                const search = document.getElementById('noticeSearchInput');
+                if (search) search.focus();
+              }}
+              title="নোটিশ খুঁজুন"
+            >
+              <i className="fas fa-search"></i>
+            </button>
+            <button
+              className="mobile-menu-btn"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle Menu"
+            >
+              <i className={mobileMenuOpen ? 'fas fa-times' : 'fas fa-bars'}></i>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </>
+  );
+}

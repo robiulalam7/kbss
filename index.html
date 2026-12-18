@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>কালী বাজার মাধ্যমিক বিদ্যালয় | Kalibazar Secondary School, Comilla (EIIN: 105699)</title>
+  <meta name="description"
+    content="Official Portal of Kalibazar Secondary School (কালী বাজার মাধ্যমিক বিদ্যালয়), established in 1947. EIIN: 105699, Comilla Sadar Dakshin, Cumilla. Providing quality secondary education, modern science lab, and digital classrooms.">
+  <meta name="keywords"
+    content="Kalibazar Secondary School, কালী বাজার মাধ্যমিক বিদ্যালয়, Kalibazar High School, EIIN 105699, Comilla Board, Comilla Sadar Dakshin, School Admission 2026, SSC Result">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/kbss_logo.png">
+
+  <!-- Google Fonts & Font Awesome 6 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body>
+
+  <!-- ==========================================================================
+       1. TOP UTILITY BAR
+       ========================================================================== -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-inner">
+        <div class="top-contacts">
+          <span class="top-eiin-badge"><i class="fas fa-university"></i> EIIN: 105699</span>
+          <span class="top-contact-item"><i class="fas fa-phone-alt"></i> +880 1712-345678</span>
+          <span class="top-contact-item"><i class="fas fa-envelope"></i> info@kalibazarss.edu.bd</span>
+          <span class="top-contact-item"><i class="fas fa-map-marker-alt"></i> কুমিল্লা সদর দক্ষিণ, কুমিল্লা</span>
+        </div>
+        <div class="top-actions">
+          <div class="top-socials">
+            <a href="https://facebook.com" target="_blank" title="Facebook Page"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com" target="_blank" title="YouTube Channel"><i class="fab fa-youtube"></i></a>
+            <a href="mailto:info@kalibazarss.edu.bd" title="Webmail"><i class="fas fa-envelope"></i></a>
+          </div>
+          <button class="lang-toggle-btn" id="langToggleBtn" title="Change Language">English</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       2. MAIN HEADER (Logo, Brand Title, Badges)
+       ========================================================================== -->
+  <header class="main-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand-wrapper">
+          <a href="#home">
+            <img src="assets/images/kbss_logo.png" alt="Kalibazar Secondary School Emblem" class="school-logo-img">
+          </a>
+          <div class="brand-info">
+            <h1 class="brand-title-bn">কালী বাজার মাধ্যমিক বিদ্যালয়</h1>
+            <h2 class="brand-title-en">Kalibazar Secondary School</h2>
+            <div class="brand-meta">
+              <span><i class="far fa-calendar-check"></i> স্থাপিত: ১৯৪৭ খ্রি.</span>
+              <span><i class="fas fa-id-card"></i> কোড: ৭৮১২</span>
+              <span><i class="fas fa-map-pin"></i> ডাকঘর: কালীবাজার, উপজেলা: কুমিল্লা সদর দক্ষিণ, জেলা: কুমিল্লা</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-right-badges">
+          <div class="gov-badge">
+            <i class="fas fa-graduation-cap"></i>
+            <div class="gov-badge-text">
+              <strong>কুমিল্লা শিক্ষা বোর্ড</strong>
+              <span>অনুমোদিত মাধ্যমিক বিদ্যালয়</span>
+            </div>
+          </div>
+          <button class="header-cta-btn" onclick="openModal('admissionModal')">
+            <i class="fas fa-file-signature"></i> অনলাইন ভর্তি ২০২৬
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       3. NAVIGATION BAR (Sticky Menu)
+       ========================================================================== -->
+  <nav class="nav-bar" id="navbar">
+    <div class="container nav-container">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item">
+          <a href="#home" class="nav-link active"><i class="fas fa-home"></i> হোম</a>
+        </li>
+        <li class="nav-item">
+          <a href="#about" class="nav-link">আমাদের পরিচিতি <i class="fas fa-chevron-down arrow-down"></i></a>
+          <div class="dropdown-menu">
+            <a href="#about" class="dropdown-item"><i class="fas fa-history"></i> বিদ্যালয়ের ইতিহাস</a>
+            <a href="#messages" class="dropdown-item"><i class="fas fa-user-tie"></i> সভাপতির বাণী</a>
+            <a href="#messages" class="dropdown-item"><i class="fas fa-user-graduate"></i> প্রধান শিক্ষকের বক্তব্য</a>
+            <a href="#faculty" class="dropdown-item"><i class="fas fa-chalkboard-teacher"></i> শিক্ষক ও
+              কর্মচারীবৃন্দ</a>
+            <a href="#why-choose" class="dropdown-item"><i class="fas fa-award"></i> আমাদের বৈশিষ্ট্যসমূহ</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="#academic" class="nav-link">একাডেমিক <i class="fas fa-chevron-down arrow-down"></i></a>
+          <div class="dropdown-menu">
+            <a href="#academic" class="dropdown-item"><i class="fas fa-book-reader"></i> শ্রেণি ও পাঠ্যক্রম</a>
+            <a href="#notices" class="dropdown-item"><i class="fas fa-calendar-alt"></i> একাডেমিক ক্যালেন্ডার</a>
+            <a href="#notices" class="dropdown-item"><i class="fas fa-clock"></i> ক্লাসরুটিন ও পরীক্ষার রুটিন</a>
+            <a href="#why-choose" class="dropdown-item"><i class="fas fa-laptop-code"></i> ডিজিটাল ল্যাব সুবিধা</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="javascript:void(0)" onclick="openModal('admissionModal')" class="nav-link">ভর্তি তথ্য <i
+              class="fas fa-chevron-down arrow-down"></i></a>
+          <div class="dropdown-menu">
+            <a href="javascript:void(0)" onclick="openModal('admissionModal')" class="dropdown-item"><i
+                class="fas fa-file-alt"></i> ভর্তি বিজ্ঞপ্তি ২০২৬</a>
+            <a href="javascript:void(0)" onclick="openModal('admissionModal')" class="dropdown-item"><i
+                class="fas fa-edit"></i> অনলাইনে আবেদন করুন</a>
+            <a href="javascript:void(0)" onclick="openModal('admissionModal')" class="dropdown-item"><i
+                class="fas fa-money-check-alt"></i> ফি ও যোগ্যতা</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="#notices" class="nav-link"><i class="fas fa-bullhorn"></i> নোটিশ বোর্ড</a>
+        </li>
+        <li class="nav-item">
+          <a href="#results" class="nav-link"><i class="fas fa-poll-h"></i> ফলাফল</a>
+        </li>
+        <li class="nav-item">
+          <a href="#gallery" class="nav-link"><i class="fas fa-images"></i> গ্যালারি</a>
+        </li>
+        <li class="nav-item">
+          <a href="#faculty" class="nav-link"><i class="fas fa-users"></i> শিক্ষকমণ্ডলী</a>
+        </li>
+        <li class="nav-item">
+          <a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> যোগাযোগ</a>
+        </li>
+      </ul>
+
+      <div class="nav-right-actions">
+        <button class="nav-search-trigger"
+          onclick="document.getElementById('notices').scrollIntoView({behavior:'smooth'}); document.getElementById('noticeSearchInput').focus();"
+          title="নোটিশ খুঁজুন">
+          <i class="fas fa-search"></i>
+        </button>
+        <button class="mobile-menu-btn" aria-label="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       4. BREAKING NEWS / MARQUEE TICKER
+       ========================================================================== */
+  -->
+  <div class="ticker-wrap">
+    <div class="ticker-heading">
+      <div class="pulse-badge"></div>
+      <i class="fas fa-bullhorn"></i> জরুরি নোটিশ
+    </div>
+    <div class="ticker-content">
+      <div class="ticker-marquee">
+        <a href="javascript:void(0)" onclick="openNoticeModal(1)" class="ticker-item">
+          <i class="fas fa-star"></i> ২০২৬ শিক্ষাবর্ষে ৬ষ্ঠ থেকে ৯ম শ্রেণিতে ভর্তি কার্যক্রমের অনলাইন আবেদন চলছে।
+        </a>
+        <a href="javascript:void(0)" onclick="openNoticeModal(2)" class="ticker-item">
+          <i class="fas fa-star"></i> আসন্ন এসএসসি পরীক্ষার্থীদের নির্বাচনী (Model Test) পরীক্ষার রুটিন প্রকাশিত হয়েছে।
+        </a>
+        <a href="javascript:void(0)" onclick="openNoticeModal(3)" class="ticker-item">
+          <i class="fas fa-star"></i> বার্ষিক ক্রীড়া ও সাংস্কৃতিক সপ্তাহ ২০২৬ এর শিক্ষার্থী নিবন্ধন শুরু হয়েছে।
+        </a>
+        <a href="javascript:void(0)" onclick="openNoticeModal(6)" class="ticker-item">
+          <i class="fas fa-star"></i> শেখ রাসেল ডিজিটাল ল্যাব ও বিজ্ঞানাগার ব্যবহার সংক্রান্ত হালনাগাদ রুটিন ডাউনলোড
+          করুন।
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       5. HERO CAROUSEL / BANNER SLIDER
+       ========================================================================== -->
+  <section class="hero-slider-section" id="home">
+    <div class="slider-container">
+      <!-- Slide 1: Main Campus Building -->
+      <div class="slide active">
+        <img src="assets/images/building1.jpg" alt="Kalibazar Secondary School Academic Building" class="slide-img">
+        <div class="slide-overlay">
+          <div class="container">
+            <div class="slide-caption">
+              <span class="slide-tag">স্থাপিত: ১৯৪৭ খ্রি. | কুমিল্লা সদর দক্ষিণ</span>
+              <h2 class="slide-title">জ্ঞানের আলোয় আলোকিত হোক <span>প্রতিটি প্রজন্ম</span></h2>
+              <p class="slide-desc">৭৮ বছরের গৌরবময় ঐতিহ্যে সমৃদ্ধ কালী বাজার মাধ্যমিক বিদ্যালয়। নৈতিক মূল্যবোধ,
+                শৃঙ্খলা এবং আধুনিক বিজ্ঞান শিক্ষার এক অনন্য বিদ্যাপীঠ।</p>
+              <div class="slide-btn-group">
+                <button class="btn-primary-red" onclick="openModal('admissionModal')">
+                  <i class="fas fa-user-plus"></i> ভর্তি আবেদন ২০২৬
+                </button>
+                <a href="#about" class="btn-outline-white">
+                  <i class="fas fa-info-circle"></i> বিস্তারিত জানুন
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Campus Main Gate & Founder -->
+      <div class="slide">
+        <img src="assets/images/gate.jpg" alt="Kalibazar Secondary School Main Entrance Gate" class="slide-img">
+        <div class="slide-overlay">
+          <div class="container">
+            <div class="slide-caption">
+              <span class="slide-tag">ঐতিহাসিক প্রবেশ তোরণ | প্রতিষ্ঠাতা: মরহুম তৈয়ব আলী মাস্টার</span>
+              <h2 class="slide-title">জ্ঞানের তোরণ পেরিয়ে <span>উজ্জ্বল ভবিষ্যতের পথে</span></h2>
+              <p class="slide-desc">কালী বাজার মাধ্যমিক বিদ্যালয়ের সুদৃঢ় প্রধান প্রবেশ তোরণ। প্রতিষ্ঠাতা মরহুম তৈয়ব
+                আলী মাস্টারের আদর্শে নিবেদিত এক মডেল বিদ্যাপীঠ।</p>
+              <div class="slide-btn-group">
+                <a href="#about" class="btn-primary-red">
+                  <i class="fas fa-landmark"></i> ইতিহাস ও ঐতিহ্য
+                </a>
+                <a href="#contact" class="btn-outline-white">
+                  <i class="fas fa-map-marked-alt"></i> ক্যাম্পাস অবস্থান
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: 2nd Academic Building & Green Field -->
+      <div class="slide">
+        <img src="assets/images/building2.jpg" alt="Kalibazar Secondary School 2nd Building & Playground"
+          class="slide-img">
+        <div class="slide-overlay">
+          <div class="container">
+            <div class="slide-caption">
+              <span class="slide-tag">মনোরম সবুজ ক্যাম্পাস ও সুবিশাল খেলার মাঠ</span>
+              <h2 class="slide-title">সবুজের সমারোহে <span>আনন্দময় শিক্ষা ও মেধার বিকাশ</span></h2>
+              <p class="slide-desc">বিশাল খেলার মাঠ ও ছায়াঘেরা সুসজ্জিত শ্রেণিকক্ষ। নিয়মিত পাঠদানের পাশাপাশি ক্রীড়া ও
+                সহশিক্ষা কার্যক্রমে আমাদের শিক্ষার্থীরা অনন্য।</p>
+              <div class="slide-btn-group">
+                <a href="#gallery" class="btn-primary-red">
+                  <i class="fas fa-images"></i> চিত্রশালা দেখুন
+                </a>
+                <a href="#faculty" class="btn-outline-white">
+                  <i class="fas fa-chalkboard-teacher"></i> সম্মানিত শিক্ষকবৃন্দ
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: STEM Computer Lab -->
+      <div class="slide">
+        <img src="assets/images/hero-lab.jpg" alt="Modern STEM Computer Lab" class="slide-img">
+        <div class="slide-overlay">
+          <div class="container">
+            <div class="slide-caption">
+              <span class="slide-tag">আধুনিক কম্পিউটার ও বিজ্ঞানাগার</span>
+              <h2 class="slide-title">স্মার্ট বাংলাদেশ বিনির্মাণে <span>প্রযুক্তিনির্ভর শিক্ষা</span></h2>
+              <p class="slide-desc">সুসজ্জিত শেখ রাসেল ডিজিটাল ল্যাব ও পদার্থ, রসায়ন, জীববিজ্ঞান ও আইসিটি ব্যবহারিক
+                ক্লাসে শিক্ষার্থীদের দক্ষ হিসেবে গড়ে তোলা হচ্ছে।</p>
+              <div class="slide-btn-group">
+                <a href="#academic" class="btn-primary-red">
+                  <i class="fas fa-microscope"></i> ল্যাব সুবিধাসমূহ
+                </a>
+                <a href="#notices" class="btn-outline-white">
+                  <i class="fas fa-clock"></i> ল্যাব রুটিন
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Navigation Buttons -->
+    <button class="slider-control slider-prev" aria-label="Previous Slide"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-control slider-next" aria-label="Next Slide"><i class="fas fa-chevron-right"></i></button>
+
+    <!-- Slider Dots -->
+    <div class="slider-dots">
+      <button class="slider-dot active" aria-label="Slide 1"></button>
+      <button class="slider-dot" aria-label="Slide 2"></button>
+      <button class="slider-dot" aria-label="Slide 3"></button>
+      <button class="slider-dot" aria-label="Slide 4"></button>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       6. QUICK ACCESS FLOATING CARDS
+       ========================================================================== -->
+  <section class="quick-cards-section">
+    <div class="container">
+      <div class="quick-cards-grid">
+        <!-- Card 1 -->
+        <div class="quick-card" onclick="openModal('admissionModal')">
+          <div class="quick-card-icon">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <div class="quick-card-content">
+            <h3>অনলাইন ভর্তি ২০২৬</h3>
+            <p>৬ষ্ঠ থেকে ৯ম শ্রেণির ভর্তি ফরম পূরণ ও প্রবেশপত্র প্রিন্ট করুন</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="quick-card" onclick="document.getElementById('notices').scrollIntoView({behavior:'smooth'})">
+          <div class="quick-card-icon">
+            <i class="fas fa-newspaper"></i>
+          </div>
+          <div class="quick-card-content">
+            <h3>নোটিশ ও পরিপত্র</h3>
+            <p>পরীক্ষার রুটিন, ছুটির তালিকা ও শিক্ষা নোটিশ এক নজরে</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="quick-card" onclick="document.getElementById('results').scrollIntoView({behavior:'smooth'})">
+          <div class="quick-card-icon">
+            <i class="fas fa-file-invoice"></i>
+          </div>
+          <div class="quick-card-content">
+            <h3>পরীক্ষার ফলাফল</h3>
+            <p>রোল নম্বর দিয়ে অনলাইনে মার্কশিট ও গ্রেড পয়েন্ট দেখুন</p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="quick-card" onclick="document.getElementById('faculty').scrollIntoView({behavior:'smooth'})">
+          <div class="quick-card-icon">
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <div class="quick-card-content">
+            <h3>শিক্ষক ডিরেক্টরি</h3>
+            <p>অভিজ্ঞ ও নিবেদিতপ্রাণ শিক্ষকমণ্ডলীর তালিকা ও পরিচিতি</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       7. WELCOME & ABOUT BRIEF SECTION
+       ========================================================================== -->
+  <section class="section-padding welcome-section" id="about">
+    <div class="container">
+      <div class="welcome-grid">
+        <div class="welcome-text-wrap">
+          <span class="section-tag">ঐতিহ্য ও সম্ভাবনা</span>
+          <h2>কালী বাজার মাধ্যমিক বিদ্যালয়ে <span>আপনাকে স্বাগতম</span></h2>
+          <p class="welcome-lead">
+            ১৯৪৭ সালে প্রতিষ্ঠিত হয়ে অত্র অঞ্চলের অন্যতম প্রাচীন ও শীর্ষস্থানীয় শিক্ষা প্রতিষ্ঠান হিসেবে কালী বাজার
+            মাধ্যমিক বিদ্যালয় আলোকবর্তিকা প্রজ্বলন করে চলেছে।
+          </p>
+          <p class="welcome-desc">
+            কুমিল্লা সদর দক্ষিণ উপজেলার অন্তর্গত মণিপুর ও কালীবাজারের মনোরম প্রাকৃতিক পরিবেশে অবস্থিত এই বিদ্যাপীঠ।
+            দীর্ঘ
+            সাত দশকেরও বেশি সময় ধরে এই প্রতিষ্ঠান অসংখ্য কৃতি শিক্ষার্থী, ডাক্তার, প্রকৌশলী, সরকারি কর্মকর্তা ও সৎ
+            নাগরিক সৃষ্টি করেছে। বিশিষ্ট শিক্ষানুরাগী মরহুম তৈয়ব আলী মাস্টারের উদ্যোগে প্রতিষ্ঠিত এই বিদ্যাপীঠ কুমিল্লা
+            মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ডের অধীনে প্রতি বছর এসএসসি পরীক্ষায় ঈর্ষণীয় ফলাফল অর্জন করে আসছে।
+          </p>
+          <div class="welcome-features">
+            <div class="feature-pill"><i class="fas fa-check-circle"></i> সরকারি শিক্ষাক্রম ও বোর্ড অনুশাসন</div>
+            <div class="feature-pill"><i class="fas fa-check-circle"></i> অভিজ্ঞ ও এমপিওভুক্ত শিক্ষকবৃন্দ</div>
+            <div class="feature-pill"><i class="fas fa-check-circle"></i> বিজ্ঞান ও ব্যবসায় শিক্ষা বিভাগ</div>
+            <div class="feature-pill"><i class="fas fa-check-circle"></i> সিসিটিভি নিয়ন্ত্রিত সুরক্ষিত ক্যাম্পাস</div>
+          </div>
+          <a href="#why-choose" class="btn-primary-red">
+            <i class="fas fa-arrow-right"></i> আরও বিস্তারিত জানুন
+          </a>
+        </div>
+        <div class="welcome-image-stack">
+          <img src="assets/images/building1.jpg" alt="Kalibazar Secondary School Campus View" class="welcome-main-img">
+          <div class="welcome-floating-badge">
+            <div class="number">৭৮+</div>
+            <div class="text">বছরের গৌরবোজ্জ্বল ইতিহাস (১৯৪৭-২০২৬)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       8. DUAL SPEECH: CHAIRMAN & HEADMASTER MESSAGES (Side-by-side)
+       ========================================================================== -->
+  <section class="section-padding messages-section" id="messages">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">নেতৃত্বের বার্তা</span>
+        <h2 class="section-title">সম্মানিত সভাপতি ও প্রধান শিক্ষকের বাণী</h2>
+        <p class="section-subtitle">বিদ্যালয়ের সামগ্রিক উন্নয়ন, শিক্ষার পরিবেশ ও ভবিষ্যৎ পরিকল্পনা নিয়ে আমাদের
+          দিকনির্দেশনা</p>
+      </div>
+
+      <div class="messages-grid">
+        <!-- Chairman Message Card -->
+        <div class="message-card">
+          <div class="message-header">
+            <div class="message-role">সভাপতির <span>বাণী</span></div>
+            <i class="fas fa-award" style="color: var(--accent-gold); font-size: 1.3rem;"></i>
+          </div>
+          <div class="message-card-body">
+            <img src="assets/images/chairman.jpg" alt="Chairman of Managing Committee" class="message-author-thumb">
+            <div class="message-content-wrap">
+              <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+              <p class="message-text">
+                "শিক্ষা কেবল পাঠ্যপুস্তকের জ্ঞানার্জনের মধ্যে সীমাবদ্ধ নয়; মানবিক মূল্যবোধ, দেশপ্রেম এবং চরিত্র গঠনের
+                মাধ্যমেই প্রকৃত মানুষ তৈরি হয়। কালী বাজার মাধ্যমিক বিদ্যালয়ের ম্যানেজিং কমিটি শিক্ষক, অভিভাবক ও এলাকার
+                সুধী সমাজের সাথে কাঁধে কাঁধ মিলিয়ে বিদ্যালয়টিকে আধুনিক মডেল প্রতিষ্ঠানে রূপান্তরে নিরলস কাজ করে
+                যাচ্ছে..."
+              </p>
+              <div class="message-author-info">
+                <div class="message-author-name">মো: রফিকুল আলম</div>
+                <div class="message-author-title">সভাপতি, বিদ্যালয় পরিচালনা পর্ষদ (SMC)</div>
+                <button class="btn-read-speech" onclick="openModal('chairmanSpeechModal')">
+                  সম্পূর্ণ বাণী পড়ুন <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Headmaster Message Card -->
+        <div class="message-card">
+          <div class="message-header">
+            <div class="message-role">প্রধান শিক্ষকের <span>বক্তব্য</span></div>
+            <i class="fas fa-graduation-cap" style="color: var(--accent-gold); font-size: 1.3rem;"></i>
+          </div>
+          <div class="message-card-body">
+            <img src="assets/images/headmaster.jpg" alt="Headmaster of Kalibazar Secondary School"
+              class="message-author-thumb">
+            <div class="message-content-wrap">
+              <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+              <p class="message-text">
+                "বিসমিল্লাহির রাহমানির রাহিম। ঐতিহ্যবাহী কালী বাজার মাধ্যমিক বিদ্যালয়ের ওয়েব পোর্টালে আপনাদের আন্তরিক
+                মোবারকবাদ। আধুনিক বিশ্বায়নের এই যুগে তথ্যপ্রযুক্তির সর্বোত্তম ব্যবহার করে আমরা প্রতিটি শিক্ষার্থীকে
+                যুগোপযোগী জ্ঞান ও প্রযুক্তিতে দক্ষ করে গড়ে তুলতে প্রতিজ্ঞাবদ্ধ। নিয়মিত পাঠদান, সাপ্তাহিক মূল্যায়ন এবং
+                কঠোর শৃঙ্খলাই আমাদের মূল চালিকাশক্তি..."
+              </p>
+              <div class="message-author-info">
+                <div class="message-author-name">মো: আবুল বশার</div>
+                <div class="message-author-title">প্রধান শিক্ষক (এম.এ, বি.এড), কালী বাজার মাধ্যমিক বিদ্যালয়</div>
+                <button class="btn-read-speech" onclick="openModal('headmasterSpeechModal')">
+                  সম্পূর্ণ বক্তব্য পড়ুন <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       9. NOTICE BOARD & SIDEBAR WIDGETS (Core ITSC Pattern)
+       ========================================================================== -->
+  <section class="section-padding notice-section" id="notices">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">হালনাগাদ তথ্য</span>
+        <h2 class="section-title">ডিজিটাল নোটিশ বোর্ড ও পরিপত্র</h2>
+        <p class="section-subtitle">বিদ্যালয়ের সাম্প্রতিক বিজ্ঞপ্তি, পরীক্ষার সময়সূচি, ছুটির ক্যালেন্ডার ও প্রশাসনিক
+          তথ্য</p>
+      </div>
+
+      <div class="notice-section-grid">
+        <!-- Left: Notice Board Component -->
+        <div class="notice-box">
+          <div class="notice-box-header">
+            <div class="notice-box-title">
+              <i class="fas fa-clipboard-list"></i> সাম্প্রতিক নোটিশসমূহ
+            </div>
+            <span
+              style="font-size: 0.8rem; background: rgba(255, 255, 255, 0.15); padding: 3px 8px; border-radius: 4px;">
+              সেশন: ২০২৫-২০২৬
+            </span>
+          </div>
+
+          <!-- Notice Tabs -->
+          <div class="notice-tabs">
+            <button class="notice-tab-btn active" data-tab="all">সকল নোটিশ</button>
+            <button class="notice-tab-btn" data-tab="admission">ভর্তি সংক্রান্ত</button>
+            <button class="notice-tab-btn" data-tab="exam">পরীক্ষা</button>
+            <button class="notice-tab-btn" data-tab="academic">একাডেমিক</button>
+            <button class="notice-tab-btn" data-tab="admin">প্রশাসনিক</button>
+          </div>
+
+          <!-- Notice Search Bar -->
+          <div class="notice-search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="noticeSearchInput" class="notice-search-input"
+              placeholder="নোটিশের শিরোনাম বা বিষয় দিয়ে দ্রুত খুঁজুন...">
+          </div>
+
+          <!-- Notice List Container -->
+          <div class="notice-list" id="noticeListContainer">
+            <!-- Dynamic notices injected by app.js -->
+          </div>
+
+          <div class="notice-footer">
+            <a href="javascript:void(0)" class="btn-all-notices"
+              onclick="showToast('সকল সংরক্ষিত নোটিশ প্রদর্শিত হচ্ছে')">
+              <i class="fas fa-archive"></i> নোটিশ আর্কাইভ পরিদর্শন করুন
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Essential Sidebar Widgets -->
+        <div class="sidebar-widgets">
+          <!-- Widget 1: Fast Facts -->
+          <div class="widget-card">
+            <div class="widget-header">
+              <i class="fas fa-info-circle"></i> বিদ্যালয় এক নজরে
+            </div>
+            <div class="widget-body">
+              <table class="fast-facts-table">
+                <tbody>
+                  <tr>
+                    <td>EIIN নম্বর:</td>
+                    <td>১০৫৬৯৯</td>
+                  </tr>
+                  <tr>
+                    <td>বিদ্যালয় কোড:</td>
+                    <td>৭৮১২</td>
+                  </tr>
+                  <tr>
+                    <td>প্রতিষ্ঠার সন:</td>
+                    <td>১৯৪৭ খ্রিষ্টাব্দ</td>
+                  </tr>
+                  <tr>
+                    <td>শিক্ষার স্তর:</td>
+                    <td>মাধ্যমিক (৬ষ্ঠ - ১০ম)</td>
+                  </tr>
+                  <tr>
+                    <td>শিফট:</td>
+                    <td>দিবা</td>
+                  </tr>
+                  <tr>
+                    <td>শাখা / ভার্সন:</td>
+                    <td>বাংলা মাধ্যম</td>
+                  </tr>
+                  <tr>
+                    <td>শিক্ষা বোর্ড:</td>
+                    <td>কুমিল্লা শিক্ষা বোর্ড</td>
+                  </tr>
+                  <tr>
+                    <td>উপজেলা / জেলা:</td>
+                    <td>সদর দক্ষিণ, কুমিল্লা</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Widget 2: Important External Links -->
+          <div class="widget-card">
+            <div class="widget-header">
+              <i class="fas fa-external-link-alt"></i> প্রয়োজনীয় লিংক
+            </div>
+            <div class="widget-body">
+              <ul class="quick-links-list">
+                <li><a href="https://comillaboard.portal.gov.bd/" target="_blank"><i class="fas fa-chevron-right"></i>
+                    কুমিল্লা শিক্ষা বোর্ড</a></li>
+                <li><a href="https://moedu.gov.bd/" target="_blank"><i class="fas fa-chevron-right"></i> শিক্ষা
+                    মন্ত্রণালয় (MoEdu)</a></li>
+                <li><a href="http://dshe.gov.bd/" target="_blank"><i class="fas fa-chevron-right"></i> মাধ্যমিক ও
+                    উচ্চশিক্ষা অধিদপ্তর (মাউশি)</a></li>
+                <li><a href="http://nctb.gov.bd/" target="_blank"><i class="fas fa-chevron-right"></i> জাতীয় শিক্ষাক্রম
+                    ও পাঠ্যপুস্তক বোর্ড (NCTB)</a></li>
+                <li><a href="https://teachers.gov.bd/" target="_blank"><i class="fas fa-chevron-right"></i> শিক্ষক
+                    বাতায়ন (Shikkhok Batayan)</a></li>
+                <li><a href="https://bangladesh.gov.bd/" target="_blank"><i class="fas fa-chevron-right"></i> বাংলাদেশ
+                    জাতীয় তথ্য বাতায়ন</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Widget 3: Emergency Helpline -->
+          <div class="widget-card">
+            <div class="widget-header" style="border-bottom-color: var(--primary-red);">
+              <i class="fas fa-headset"></i> জরুরি হটলাইন
+            </div>
+            <div class="widget-body">
+              <div class="helpline-box">
+                <span style="font-size: 0.85rem; color: var(--navy-slate); font-weight: 600;">অফিস ও ভর্তি
+                  হেল্পলাইন</span>
+                <span class="helpline-number">+880 1712-345678</span>
+                <span style="font-size: 0.78rem; color: var(--text-muted);">রবি থেকে বৃহস্পতি (সকাল ৯:০০ - বিকাল
+                  ৪:০০)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       10. WHY KALIR BAZAR / INSTITUTIONAL FEATURES ("Why are we ideal?")
+       ========================================================================== -->
+  <section class="section-padding features-section" id="why-choose">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">আমাদের শ্রেষ্ঠত্ব</span>
+        <h2 class="section-title">কেন কালী বাজার মাধ্যমিক বিদ্যালয় অনন্য?</h2>
+        <p class="section-subtitle">শিক্ষার্থীদের সার্বিক বিকাশ, মেধার লালন ও চারিত্রিক দৃঢ়তা বিনির্মাণে আমাদের মূল
+          শক্তিসমূহ</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-box">
+          <div class="feature-icon-wrap"><i class="fas fa-chalkboard-teacher"></i></div>
+          <h3>দক্ষ ও অভিজ্ঞ শিক্ষক</h3>
+          <p>বিষয়ভিত্তিক উচ্চশিক্ষিত, প্রশিক্ষণপ্রাপ্ত ও আন্তরিক শিক্ষকমণ্ডলী দ্বারা নিয়মিত পাঠদান ও সার্বক্ষণিক
+            তত্ত্বাবধান নিশ্চিত করা হয়।</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-box">
+          <div class="feature-icon-wrap"><i class="fas fa-desktop"></i></div>
+          <h3>শেখ রাসেল ডিজিটাল ল্যাব</h3>
+          <p>আধুনিক কম্পিউটার, দ্রুতগতির ইন্টারনেট এবং মাল্টিমিডিয়া প্রজেক্টরের মাধ্যমে বাস্তবমুখী আইসিটি শিক্ষা প্রদান
+            করা হয়।</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-box">
+          <div class="feature-icon-wrap"><i class="fas fa-flask"></i></div>
+          <h3>উন্নত বিজ্ঞানাগার</h3>
+          <p>পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞানের পর্যাপ্ত যন্ত্রপাতি সমৃদ্ধ পৃথক ল্যাব যেখানে প্রতিটি শিক্ষার্থী
+            হাতে-কলমে ব্যবহারিক শেখে।</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-box">
+          <div class="feature-icon-wrap"><i class="fas fa-book-open"></i></div>
+          <h3>সমৃদ্ধ কেন্দ্রীয় লাইব্রেরি</h3>
+          <p>৬,৫০০+ পাঠ্য ও রেফারেন্স বই, সাহিত্য, বিজ্ঞান কল্পকাহিনী ও দৈনিক পত্রিকা সমৃদ্ধ মনোরম পাঠকক্ষ ও লাইব্রেরি
+            কার্ড সুবিধা।</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-box">
+          <div class="feature-icon-wrap"><i class="fas fa-futbol"></i></div>
+          <h3>খেলাধুলা ও স্কাউটিং</h3>
+          <p>বিশাল নিজস্ব খেলার মাঠ, সক্রিয় বাংলাদেশ স্কাউটস ও গার্লস গাইড দল, বার্ষিক ক্রীড়া প্রতিযোগিতা ও
+            ফুটবল-ক্রিকেট টুর্নামেন্ট।</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-box">
+          <div class="feature-icon-wrap"><i class="fas fa-shield-alt"></i></div>
+          <h3>নিরাপদ ও সুশৃঙ্খল পরিবেশ</h3>
+          <p>সিসিটিভি ক্যামেরা পরিবেষ্টিত সম্পূর্ণ গ্রিন ক্যাম্পাস, সুপেয় পানির ফিল্টার, ডিজিটাল হাজিরা ও অভিভাবকের
+            মোবাইলে তাৎক্ষণিক এসএমএস সেবা।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       11. ANIMATED STATISTICS COUNTER SECTION
+       ========================================================================== -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-icon"><i class="fas fa-history"></i></div>
+          <div class="stat-number" data-target="1947" data-suffix="">0</div>
+          <div class="stat-title">প্রতিষ্ঠা সাল</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+          <div class="stat-number" data-target="680" data-suffix="+">0</div>
+          <div class="stat-title">বর্তমান শিক্ষার্থী</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <div class="stat-number" data-target="23" data-suffix="+">0</div>
+          <div class="stat-title">শিক্ষক ও স্টাফ</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+          <div class="stat-number" data-target="99.2" data-suffix="%">0</div>
+          <div class="stat-title">এসএসসি গড় পাসের হার</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       12. ACADEMIC CURRICULUM (Science, Business, Humanities)
+       ========================================================================== -->
+  <section class="section-padding academic-section" id="academic">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">পাঠ্যক্রম ও বিভাগ</span>
+        <h2 class="section-title">মাধ্যমিক শিক্ষার শাখাসমূহ (৯ম ও ১০ম)</h2>
+        <p class="section-subtitle">জাতীয় শিক্ষাক্রম অনুযায়ী বিষয়ভিত্তিক শিক্ষা এবং শিক্ষার্থীদের আগ্রহ অনুযায়ী
+          সুনির্দিষ্ট দিকনির্দেশনা</p>
+      </div>
+
+      <div class="academic-grid">
+        <!-- Science Card -->
+        <div class="academic-card science">
+          <div class="academic-card-header">
+            <i class="fas fa-atom"></i>
+            <h3>বিজ্ঞান বিভাগ (Science)</h3>
+            <p>ভবিষ্যতের প্রকৌশলী ও চিকিৎসকদের ভিত্তি</p>
+          </div>
+          <div class="academic-card-body">
+            <ul class="academic-subject-list">
+              <li><i class="fas fa-check"></i> পদার্থবিজ্ঞান ও রসায়ন তত্ত্ব ও ব্যবহারিক</li>
+              <li><i class="fas fa-check"></i> জীববিজ্ঞান ও উচ্চতর গণিত</li>
+              <li><i class="fas fa-check"></i> তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</li>
+              <li><i class="fas fa-check"></i> বাংলা, ইংরেজি ও বাংলাদেশ ও বিশ্বপরিচয়</li>
+              <li><i class="fas fa-check"></i> আধুনিক ল্যাব ও হাতে-কলমে প্রজেক্ট</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Business Studies Card -->
+        <div class="academic-card business">
+          <div class="academic-card-header">
+            <i class="fas fa-chart-line"></i>
+            <h3>ব্যবসায় শিক্ষা (Business Studies)</h3>
+            <p>উদ্যোক্তা ও করপোরেট নেতৃত্বের উন্মেষ</p>
+          </div>
+          <div class="academic-card-body">
+            <ul class="academic-subject-list">
+              <li><i class="fas fa-check"></i> হিসাববিজ্ঞান ও ফিন্যান্স-ব্যাংকিং</li>
+              <li><i class="fas fa-check"></i> ব্যবসায় উদ্যোগ ও সাধারণ গণিত</li>
+              <li><i class="fas fa-check"></i> তথ্য ও যোগাযোগ প্রযুক্তি</li>
+              <li><i class="fas fa-check"></i> বাংলা, ইংরেজি ও বিজ্ঞান</li>
+              <li><i class="fas fa-check"></i> বাস্তবসম্মত ব্যবসায়িক কেস স্টাডি</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Humanities Card -->
+        <div class="academic-card humanities">
+          <div class="academic-card-header">
+            <i class="fas fa-landmark"></i>
+            <h3>মানবিক বিভাগ (Humanities)</h3>
+            <p>সামাজিক ন্যায়বিচার, প্রশাসন ও সাহিত্যের চর্চা</p>
+          </div>
+          <div class="academic-card-body">
+            <ul class="academic-subject-list">
+              <li><i class="fas fa-check"></i> বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা</li>
+              <li><i class="fas fa-check"></i> ভূগোল ও পরিবেশ এবং পৌরনীতি</li>
+              <li><i class="fas fa-check"></i> অর্থনীতি / সমাজবিজ্ঞান</li>
+              <li><i class="fas fa-check"></i> বাংলা, ইংরেজি ও সাধারণ বিজ্ঞান</li>
+              <li><i class="fas fa-check"></i> বিসিএস ও উচ্চশিক্ষার মজবুত ভিত্তি</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       13. INTERACTIVE ONLINE RESULT PORTAL SECTION
+       ========================================================================== -->
+  <section class="section-padding results-section" id="results" style="background: #f1f5f9;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">অনলাইন সেবা</span>
+        <h2 class="section-title">অনলাইন ফলাফল ও মার্কশিট অনুসন্ধান</h2>
+        <p class="section-subtitle">বিদ্যালয়ের অভ্যন্তরীণ ও নির্বাচনী পরীক্ষার গ্রেডশিট অনলাইনে তাৎক্ষণিকভাবে যাচাই ও
+          প্রিন্ট করুন</p>
+      </div>
+
+      <div
+        style="max-width: 760px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 30px; box-shadow: var(--shadow-md); border: 1px solid var(--border-color);">
+        <form id="resultSearchForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-award"></i> পরীক্ষার নাম নির্বাচন করুন</label>
+              <select class="form-control" id="resultExamSelect" required>
+                <option value="এসএসসি মডেল টেস্ট ২০২৬">এসএসসি মডেল টেস্ট ২০২৬ (SSC Model Test)</option>
+                <option value="অর্ধবার্ষিক পরীক্ষা ২০২৬">অর্ধবার্ষিক পরীক্ষা ২০২৬ (Half Yearly)</option>
+                <option value="বার্ষিক পরীক্ষা ২০২৫">বার্ষিক পরীক্ষা ২০২৫ (Annual Exam)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-layer-group"></i> শ্রেণি</label>
+              <select class="form-control" id="resultClassSelect" required>
+                <option value="10">১০ম শ্রেণি (Class 10)</option>
+                <option value="9">৯ম শ্রেণি (Class 9)</option>
+                <option value="8">৮ম শ্রেণি (Class 8)</option>
+                <option value="7">৭ম শ্রেণি (Class 7)</option>
+                <option value="6">৬ষ্ঠ শ্রেণি (Class 6)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-id-badge"></i> ক্লাস রোল নম্বর</label>
+              <input type="text" class="form-control" id="resultRollInput" placeholder="যেমন: 105699 অথবা 2401"
+                value="105699" required>
+              <small style="color: var(--text-muted); font-size: 0.76rem;">ডেমো টেস্টের জন্য রোল:
+                <strong>105699</strong> অথবা <strong>2401</strong> ব্যবহার করতে পারেন।</small>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-fingerprint"></i> রেজিস্ট্রেশন নং (ঐচ্ছিক)</label>
+              <input type="text" class="form-control" id="resultRegInput" placeholder="যেমন: 1910248812">
+            </div>
+          </div>
+
+          <div style="text-align: center; margin-top: 10px;">
+            <button type="submit" class="btn-primary-red" style="padding: 12px 32px; font-size: 1rem;">
+              <i class="fas fa-search"></i> ফলাফল দেখুন (Search Result)
+            </button>
+          </div>
+        </form>
+
+        <!-- Result Display Area -->
+        <div id="resultSheetContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       14. PHOTO & VIDEO GALLERY (With Lightbox Zoom)
+       ========================================================================== -->
+  <section class="section-padding gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">চিত্রশালা</span>
+        <h2 class="section-title">ক্যাম্পাস ফটো ও ভিডিও গ্যালারি</h2>
+        <p class="section-subtitle">বিদ্যালয়ের বর্ণাঢ্য আয়োজন, খেলাধুলা, বিজ্ঞান মেলা ও প্রিয় ক্যাম্পাসের রঙিন
+          মুহূর্তসমূহ</p>
+      </div>
+
+      <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all">সকল ছবি</button>
+        <button class="filter-btn" data-filter="campus">ক্যাম্পাস ভবন</button>
+        <button class="filter-btn" data-filter="lab">ল্যাব ও ক্লাসরুম</button>
+        <button class="filter-btn" data-filter="sports">খেলাধুলা ও পুরস্কার</button>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Item 1: Real School Building 1 -->
+        <div class="gallery-item" data-category="campus">
+          <img src="assets/images/building1.jpg" alt="Academic Building" class="gallery-thumb">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-search-plus"></i></div>
+            <h4>প্রধান বহুতল একাডেমিক ভবন ও খেলার মাঠ</h4>
+            <p>কালী বাজার মাধ্যমিক বিদ্যালয় ক্যাম্পাস ভিউ</p>
+          </div>
+        </div>
+
+        <!-- Item 2: Real School Entrance Gate -->
+        <div class="gallery-item" data-category="campus">
+          <img src="assets/images/gate.jpg" alt="School Gate" class="gallery-thumb">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-search-plus"></i></div>
+            <h4>বিদ্যালয়ের প্রধান ফটক ও তোরণ</h4>
+            <p>প্রতিষ্ঠাতা- মরহুম তৈয়ব আলী মাস্টার তোরণ</p>
+          </div>
+        </div>
+
+        <!-- Item 3: Real School Building 2 -->
+        <div class="gallery-item" data-category="campus">
+          <img src="assets/images/building2.jpg" alt="Campus Greenery & Academic Building" class="gallery-thumb">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-search-plus"></i></div>
+            <h4>দ্বীতল একাডেমিক ভবন ও সবুজ প্রাঙ্গণ</h4>
+            <p>গাছপালা শোভিত সুশৃঙ্খল মনোরম অঙ্গন</p>
+          </div>
+        </div>
+
+        <!-- Item 4: Real Official Logo Crest -->
+        <div class="gallery-item" data-category="campus">
+          <img src="assets/images/kbss_logo.png" alt="School Emblem Crest" class="gallery-thumb"
+            style="object-fit: contain; background: #ffffff; padding: 14px;">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-search-plus"></i></div>
+            <h4>বিদ্যালয়ের অফিশিয়াল মনোগ্রাম ও প্রতীক</h4>
+            <p>স্থাপিত ১৯৪৭ খ্রিস্টাব্দ | শিক্ষাই আলো</p>
+          </div>
+        </div>
+
+        <!-- Item 5: STEM Lab -->
+        <div class="gallery-item" data-category="lab">
+          <img src="assets/images/hero-lab.jpg" alt="Computer Lab" class="gallery-thumb">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-search-plus"></i></div>
+            <h4>শেখ রাসেল ডিজিটাল ল্যাব ক্লাস</h4>
+            <p>আইসিটি ও রোবোটিক্স ক্লাসে শিক্ষার্থীগণ</p>
+          </div>
+        </div>
+
+        <!-- Item 6: Sports & Extracurricular -->
+        <div class="gallery-item" data-category="sports">
+          <img src="assets/images/hero-sports.jpg" alt="Annual Sports" class="gallery-thumb">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-icon"><i class="fas fa-search-plus"></i></div>
+            <h4>বার্ষিক ক্রীড়া প্রতিযোগিতা ও সাংস্কৃতিক উৎসব</h4>
+            <p>খেলাধুলা ও সহশিক্ষা কার্যক্রমে অনন্য অর্জন</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       15. FACULTY / TEACHERS DIRECTORY SECTION
+       ========================================================================== -->
+  <section class="section-padding faculty-section" id="faculty">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">শিক্ষক পরিচিতি</span>
+        <h2 class="section-title">সম্মানিত শিক্ষকমণ্ডলী ও কর্মকর্তাবৃন্দ</h2>
+        <p class="section-subtitle">আমাদের অভিজ্ঞ, দূরদর্শী ও নিবেদিতপ্রাণ শিক্ষকবৃন্দ যারা শিক্ষার্থীদের সার্বক্ষণিক
+          পথপ্রদর্শক</p>
+      </div>
+
+      <div class="faculty-grid" id="facultyGridContainer">
+        <!-- Faculty 1 -->
+        <div class="teacher-card">
+          <div class="teacher-thumb-wrap">
+            <img src="assets/images/headmaster.jpg" alt="Md. Shahjahan Mia" class="teacher-thumb">
+          </div>
+          <div class="teacher-info">
+            <h4 class="teacher-name">মো: আবুল বশার </h4>
+            <div class="teacher-role">প্রধান শিক্ষক</div>
+            <div class="teacher-edu">এম.এ, বি.এড (১ম শ্রেণি) | অভিজ্ঞতা: ২২ বছর</div>
+          </div>
+        </div>
+
+        <!-- Faculty 2 -->
+        <div class="teacher-card">
+          <div class="teacher-thumb-wrap">
+            <img src="assets/images/asst_headmaster.jpg" alt="Assistant Headmaster" class="teacher-thumb">
+          </div>
+          <div class="teacher-info">
+            <h4 class="teacher-name">মো: খোরশেদ আলম </h4>
+            <div class="teacher-role">সহকারী প্রধান শিক্ষক</div>
+            <div class="teacher-edu">এম.এস.সি (গণিত), বি.এড | অভিজ্ঞতা: ১৮ বছর</div>
+          </div>
+        </div>
+
+        <!-- Faculty 3 -->
+        <div class="teacher-card">
+          <div class="teacher-thumb-wrap">
+            <img src="assets/images/senior_teacher.jpg" alt="Senior Teacher English" class="teacher-thumb">
+          </div>
+          <div class="teacher-info">
+            <h4 class="teacher-name">আমির উন নিসা আলো</h4>
+            <div class="teacher-role">সিনিয়র শিক্ষক (ইংরেজি)</div>
+            <div class="teacher-edu">এম.এ (ইংরেজি সাহিত্য), বি.এড | অভিজ্ঞতা: ১৫ বছর</div>
+          </div>
+        </div>
+
+        <!-- Faculty 4 -->
+        <div class="teacher-card">
+          <div class="teacher-thumb-wrap">
+            <img src="assets/images/chairman.jpg" alt="Senior Teacher Science" class="teacher-thumb">
+          </div>
+          <div class="teacher-info">
+            <h4 class="teacher-name"> ফজলুর রহমান </h4>
+            <div class="teacher-role">সিনিয়র শিক্ষক (বিজ্ঞান ও পদার্থ)</div>
+            <div class="teacher-edu">এম.এস.সি (পদার্থবিজ্ঞান), বি.এড | অভিজ্ঞতা: ১৪ বছর</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       16. CONTACT US & LOCATION SECTION
+       ========================================================================== -->
+  <section class="section-padding contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">যোগাযোগের ঠিকানা</span>
+        <h2 class="section-title">আমাদের সাথে সরাসরি যোগাযোগ করুন</h2>
+        <p class="section-subtitle">বিদ্যালয়ে আগমন, ভর্তি পরামর্শ অথবা যে কোনো প্রাতিষ্ঠানিক তথ্যের জন্য আমাদের সাথে
+          যোগাযোগ করতে পারেন</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Information -->
+        <div class="contact-info-card">
+          <h3>কার্যালয় ও ক্যাম্পাস অবস্থান</h3>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marked-alt"></i></div>
+            <div class="contact-text">
+              <h4>ক্যাম্পাসের ঠিকানা</h4>
+              <p>গ্রাম: মণিপুর, ডাকঘর: কালীবাজার (৩৫০৪), উপজেলা: কুমিল্লা সদর দক্ষিণ, জেলা: কুমিল্লা, চট্টগ্রাম বিভাগ,
+                বাংলাদেশ।</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone-volume"></i></div>
+            <div class="contact-text">
+              <h4>টেলিফোন ও মোবাইল</h4>
+              <p><a href="tel:+8801712345678">+880 1712-345678</a> (অফিস)<br><a href="tel:+8801819876543">+880
+                  1819-876543</a> (প্রধান শিক্ষক)</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope-open-text"></i></div>
+            <div class="contact-text">
+              <h4>ইমেইল ও ওয়েবসাইট</h4>
+              <p><a href="mailto:info@kalibazarss.edu.bd">info@kalibazarss.edu.bd</a><br><a
+                  href="#home">www.kalibazarss.edu.bd</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div class="contact-text">
+              <h4>অফিস কার্যসময়</h4>
+              <p>রবিবার হতে বৃহস্পতিবার: সকাল ৯:০০ ঘটিকা হতে বিকাল ৪:০০ ঘটিকা পর্যন্ত (শুক্রবার ও শনিবার সাপ্তাহিক
+                ছুটি)।</p>
+            </div>
+          </div>
+
+          <!-- Embedded Map Card -->
+          <div
+            style="margin-top: 20px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); height: 180px; position: relative; background: #e2e8f0;">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117070.78502594246!2d91.1065175!3d23.447547!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x37547f2495b28203%3A0x9597bb3eebeaa64!2sComilla%20Sadar%20Dakshin%20Upazila!5e0!3m2!1sen!2sbd!4v1714000000000!5m2!1sen!2sbd"
+              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title="Kalibazar Secondary School Map Location">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrap">
+          <h3>বার্তা পাঠান (Send Message)</h3>
+          <form id="schoolContactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">আপনার নাম <span style="color:red">*</span></label>
+                <input type="text" class="form-control" placeholder="পূর্ণ নাম লিখুন" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">মোবাইল নম্বর <span style="color:red">*</span></label>
+                <input type="tel" class="form-control" placeholder="০১৭১xxxxxxx" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">ইমেইল ঠিকানা</label>
+              <input type="email" class="form-control" placeholder="example@email.com">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">বার্তার বিষয় <span style="color:red">*</span></label>
+              <select class="form-control" required>
+                <option value="">নির্বাচন করুন</option>
+                <option value="ভর্তি সংক্রান্ত">ভর্তি সংক্রান্ত অনুসন্ধান</option>
+                <option value="ফলাফল ও মার্কশিট">ফলাফল ও প্রত্যয়নপত্র</option>
+                <option value="অভিযোগ বা পরামর্শ">অভিযোগ বা পরামর্শ</option>
+                <option value="অন্যান্য">অন্যান্য প্রাতিষ্ঠানিক বিষয়</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">আপনার বার্তা লিখুন <span style="color:red">*</span></label>
+              <textarea class="form-control" rows="4" placeholder="আপনার বক্তব্য বিস্তারিতভাবে লিখুন..."
+                required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary-red" style="width: 100%; justify-content: center;">
+              <i class="fas fa-paper-plane"></i> বার্তা জমা দিন
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       17. COMPREHENSIVE INSTITUTIONAL FOOTER
+       ========================================================================== -->
+  <footer class="footer-wrap">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: School Identity -->
+        <div class="footer-col">
+          <div class="footer-logo-row">
+            <img src="assets/images/kbss_logo.png" alt="Kalibazar Secondary School Logo" class="footer-logo-img">
+            <div class="footer-school-name">
+              কালী বাজার মাধ্যমিক বিদ্যালয়
+              <small>Kalibazar Secondary School (EIIN: 105699)</small>
+            </div>
+          </div>
+          <p class="footer-bio">
+            ১৯৪৭ সালে প্রতিষ্ঠিত অত্র অঞ্চলের শীর্ষস্থানীয় ঐতিহ্যবাহী শিক্ষা প্রতিষ্ঠান। নৈতিক শিক্ষা, শৃঙ্খলা ও আধুনিক
+            প্রযুক্তিনির্ভর পাঠদানের মাধ্যমে আমরা গড়ে তুলছি আগামীর যোগ্য নেতৃত্ব।
+          </p>
+          <div class="footer-socials">
+            <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="mailto:info@kalibazarss.edu.bd" title="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Government & Board Links -->
+        <div class="footer-col">
+          <h4>সরকারি ও শিক্ষা বোর্ড</h4>
+          <ul class="footer-links-list">
+            <li><a href="https://comillaboard.portal.gov.bd/" target="_blank"><i class="fas fa-angle-right"></i>
+                কুমিল্লা শিক্ষা বোর্ড</a></li>
+            <li><a href="https://moedu.gov.bd/" target="_blank"><i class="fas fa-angle-right"></i> শিক্ষা
+                মন্ত্রণালয়</a></li>
+            <li><a href="http://dshe.gov.bd/" target="_blank"><i class="fas fa-angle-right"></i> মাউশি অধিদপ্তর</a></li>
+            <li><a href="http://www.banbeis.gov.bd/" target="_blank"><i class="fas fa-angle-right"></i> ব্যানবেইস
+                (BANBEIS)</a></li>
+            <li><a href="https://bangladesh.gov.bd/" target="_blank"><i class="fas fa-angle-right"></i> জাতীয় ওয়েব
+                পোর্টাল</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Academic & Quick Links -->
+        <div class="footer-col">
+          <h4>একাডেমিক লিংক</h4>
+          <ul class="footer-links-list">
+            <li><a href="#about"><i class="fas fa-angle-right"></i> বিদ্যালয়ের পরিচিতি</a></li>
+            <li><a href="javascript:void(0)" onclick="openModal('admissionModal')"><i class="fas fa-angle-right"></i>
+                অনলাইন ভর্তি ফরম</a></li>
+            <li><a href="#results"><i class="fas fa-angle-right"></i> অনলাইন ফলাফল যাচাই</a></li>
+            <li><a href="#notices"><i class="fas fa-angle-right"></i> পরীক্ষার সময়সূচি</a></li>
+            <li><a href="#faculty"><i class="fas fa-angle-right"></i> শিক্ষক ও কর্মচারীবৃন্দ</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact & Office Hours -->
+        <div class="footer-col">
+          <h4>ক্যাম্পাস ঠিকানা</h4>
+          <div class="footer-contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>কালীবাজার, মণিপর, কুমিল্লা সদর দক্ষিণ, কুমিল্লা - ৩৫০৪</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <span>+880 1712-345678, +880 1819-876543</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>info@kalibazarss.edu.bd</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-door-open"></i>
+            <span>রবি-বৃহস্পতি: সকাল ৯:০০ - বিকাল ৪:০০</span>
+          </div>
+        </div>
+
+        <!-- Col 5: Developer Section -->
+        <div class="footer-col">
+          <h4> Developer </h4>
+          <div class="dev-profile-card">
+            <div class="dev-header">
+              <div class="dev-avatar-wrap">
+                <img id="footerDevPhoto" src="assets/images/dev_profile.jpg" alt="Robiul Alam" class="dev-avatar-img">
+              </div>
+              <div>
+                <div class="dev-name" id="footerDevName">Robiul Alam</div>
+                <div class="dev-role" id="footerDevRole">Software Engineer</div>
+              </div>
+            </div>
+
+            <div class="dev-company-badge" id="footerDevCompany">
+              <i class="fas fa-laptop-code"></i> soft-Tech BD
+            </div>
+
+            <div class="dev-contact-details">
+              <a href="tel:1245689652" class="dev-contact-link" id="footerDevPhone">
+                <i class="fas fa-phone-alt"></i>
+                <span>1245689652</span>
+              </a>
+              <a href="mailto:robi@gmail.com" class="dev-contact-link" id="footerDevEmail">
+                <i class="fas fa-envelope"></i>
+                <span>robi@gmail.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="copyright-bar">
+        <div class="copyright-inner">
+          <div>
+            © ২০২৬ কালী বাজার মাধ্যমিক বিদ্যালয়। সর্বস্বত্ব সংরক্ষিত। | EIIN: 105699 | কেন্দ্র কোড: ৪১২
+          </div>
+          <div class="developed-by-credit" id="copyrightDevCredit">
+            <i class="fas fa-code" style="color: var(--accent-gold);"></i> কারিগরি সহায়তা ও ডেভেলপমেন্ট:
+            <strong style="color: #ffffff;">Robiul Alam</strong>
+            <span style="color: var(--accent-gold); font-size: 0.82rem;">(Software Engineer, sofTech BD)</span>
+          </div>
+          <div class="copyright-links">
+            <a href="javascript:void(0)" onclick="showToast('গোপনীয়তা নীতিমালা সক্রিয়')">গোপনীয়তা নীতি</a>
+            <a href="javascript:void(0)" onclick="showToast('ব্যবহারের শর্তাবলী সক্রিয়')">ব্যবহারের শর্তাবলী</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       18. INTERACTIVE MODALS
+       ========================================================================== -->
+
+  <!-- Modal 1: Online Admission Form Modal -->
+  <div class="modal-backdrop" id="admissionModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-user-plus"></i> ২০২৬ শিক্ষাবর্ষে অনলাইনে ভর্তি আবেদন
+        </div>
+        <button class="modal-close-btn" aria-label="Close Modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+          সঠিক তথ্য দিয়ে নিচের আবেদন ফরমটি পূরণ করুন। আবেদন জমা দেওয়ার পর একটি ট্র্যাকিং রসিদ প্রদান করা হবে।
+        </p>
+        <form id="onlineAdmissionForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">শিক্ষার্থীর নাম (ইংরেজিতে ক্যাপিটাল) <span style="color:red">*</span></label>
+              <input type="text" class="form-control" id="admStudentName" placeholder="e.g. MD. RAKIB HASAN" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">শিক্ষার্থীর নাম (বাংলায়) <span style="color:red">*</span></label>
+              <input type="text" class="form-control" id="admBanglaName" placeholder="যেমন: মো: রাকিব হাসান" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">আবেদনকৃত শ্রেণি <span style="color:red">*</span></label>
+              <select class="form-control" id="admDesiredClass" required>
+                <option value="৬ষ্ঠ শ্রেণি (Class 6)">৬ষ্ঠ শ্রেণি (Class 6)</option>
+                <option value="৭ম শ্রেণি (Class 7)">৭ম শ্রেণি (Class 7)</option>
+                <option value="৮ম শ্রেণি (Class 8)">৮ম শ্রেণি (Class 8)</option>
+                <option value="৯ম শ্রেণি - বিজ্ঞান (Class 9 Science)">৯ম শ্রেণি - বিজ্ঞান (Science)</option>
+                <option value="৯ম শ্রেণি - ব্যবসায় শিক্ষা (Class 9 Business)">৯ম শ্রেণি - ব্যবসায় শিক্ষা (Business)
+                </option>
+                <option value="৯ম শ্রেণি - মানবিক (Class 9 Humanities)">৯ম শ্রেণি - মানবিক (Humanities)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">জন্ম তারিখ <span style="color:red">*</span></label>
+              <input type="date" class="form-control" id="admDob" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">পিতার নাম <span style="color:red">*</span></label>
+              <input type="text" class="form-control" id="admFatherName" placeholder="পিতার পূর্ণ নাম" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">মাতার নাম <span style="color:red">*</span></label>
+              <input type="text" class="form-control" id="admMotherName" placeholder="মাতার পূর্ণ নাম" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">অভিভাবকের মোবাইল নম্বর <span style="color:red">*</span></label>
+              <input type="tel" class="form-control" id="admMobile" placeholder="০১৭১xxxxxxx" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">পূর্বে অধ্যয়নরত বিদ্যালয়</label>
+              <input type="text" class="form-control" id="admPrevSchool" placeholder="পূর্ববর্তী বিদ্যালয়ের নাম">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">স্থায়ী ঠিকানা</label>
+            <textarea class="form-control" id="admAddress" rows="2"
+              placeholder="গ্রাম, ডাকঘর, উপজেলা, জেলা..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary-red" style="width: 100%; justify-content: center;">
+            <i class="fas fa-check-circle"></i> আবেদন সম্পন্ন করুন ও রসিদ ডাউনলোড করুন
+          </button>
+        </form>
+
+        <div id="admissionSlipPreview"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2C: Admin Add/Edit Teacher & Staff Modal -->
+  <div class="modal-backdrop" id="teacherEditModal" style="z-index: 2500;">
+    <div class="modal-dialog" style="max-width: 600px;">
+      <div class="modal-header">
+        <div class="modal-title" id="teacherModalTitle">
+          <i class="fas fa-user-edit"></i> শিক্ষক/কর্মচারীর তথ্য ও ছবি সম্পাদনা
+        </div>
+        <button class="modal-close-btn" onclick="closeTeacherEditModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="teacherDataForm">
+          <input type="hidden" id="editTeacherId" value="">
+          <input type="hidden" id="editTeacherPhotoData" value="">
+
+          <!-- Picture Upload & Live Preview Card -->
+          <div
+            style="display: flex; gap: 18px; align-items: center; margin-bottom: 20px; background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid var(--border-color);">
+            <div style="position: relative; flex-shrink: 0;">
+              <img id="teacherPhotoPreview" src="assets/images/headmaster.jpg" alt="Teacher Preview"
+                style="width: 85px; height: 100px; object-fit: cover; border-radius: 8px; border: 2px solid var(--accent-gold); box-shadow: var(--shadow-sm); display: block; background: #e2e8f0;">
+              <span
+                style="position: absolute; bottom: 2px; right: 2px; background: var(--primary-red); color: #fff; font-size: 0.65rem; padding: 2px 5px; border-radius: 3px; font-weight: 600;">ছবি</span>
+            </div>
+            <div style="flex: 1;">
+              <label class="form-label" style="margin-bottom: 4px; font-size: 0.88rem;">
+                <i class="fas fa-camera"></i> শিক্ষক / কর্মচারীর ছবি আপলোড করুন
+              </label>
+              <input type="file" id="teacherPhotoInput" accept="image/*" class="form-control"
+                style="font-size: 0.82rem; padding: 6px; cursor: pointer;">
+              <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">কম্পিউটার বা মোবাইল থেকে যে কোনো
+                ছবি (JPG/PNG) নির্বাচন করুন</p>
+
+              <div style="display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center;">
+                <span style="font-size: 0.76rem; color: var(--navy-slate); font-weight: 600;">প্রিসেট ছবি:</span>
+                <button type="button" class="btn-fill-demo"
+                  onclick="setPresetPhoto('assets/images/headmaster.jpg')">প্রধান শিক্ষক</button>
+                <button type="button" class="btn-fill-demo"
+                  onclick="setPresetPhoto('assets/images/asst_headmaster.jpg')">সহকারী প্র. শি.</button>
+                <button type="button" class="btn-fill-demo"
+                  onclick="setPresetPhoto('assets/images/senior_teacher.jpg')">শিক্ষিকা</button>
+                <button type="button" class="btn-fill-demo"
+                  onclick="setPresetPhoto('assets/images/chairman.jpg')">সিনিয়র শিক্ষক</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">পূর্ণ নাম <span style="color:red">*</span></label>
+              <input type="text" class="form-control" id="editTeacherName" placeholder="যেমন: মো: আবুল বশার" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">পদবি / দায়িত্ব <span style="color:red">*</span></label>
+              <input type="text" class="form-control" id="editTeacherRole"
+                placeholder="যেমন: প্রধান শিক্ষক / সিনিয়র শিক্ষক" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">বিষয় / বিভাগ <span style="color:red">*</span></label>
+              <input type="text" class="form-control" id="editTeacherSubject"
+                placeholder="যেমন: গণিত / ইংরেজি / বিজ্ঞান" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">মোবাইল নম্বর</label>
+              <input type="tel" class="form-control" id="editTeacherPhone" placeholder="০১৭১xxxxxxx">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">শিক্ষাগত যোগ্যতা ও অভিজ্ঞতা</label>
+            <input type="text" class="form-control" id="editTeacherEdu"
+              placeholder="যেমন: এম.এ, বি.এড (১ম শ্রেণি) | অভিজ্ঞতা: ২২ বছর">
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+            <button type="button" class="btn-outline-white"
+              style="background:#e2e8f0; color:var(--navy-slate); border:none; padding: 10px 18px;"
+              onclick="closeTeacherEditModal()">
+              বাতিল
+            </button>
+            <button type="submit" class="btn-primary-red" style="padding: 10px 22px;">
+              <i class="fas fa-save"></i> তথ্য ও ছবি সংরক্ষণ করুন
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Notice Viewer Modal -->
+  <div class="modal-backdrop" id="noticeViewerModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-file-alt"></i> অফিশিয়াল নোটিশ ও আদেশপত্র
+        </div>
+        <button class="modal-close-btn" aria-label="Close Modal">&times;</button>
+      </div>
+      <div class="modal-body" id="noticeModalBody">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Chairman Speech Modal -->
+  <div class="modal-backdrop" id="chairmanSpeechModal">
+    <div class="modal-dialog" style="max-width: 650px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-award"></i> সভাপতির পূর্ণাঙ্গ শুভেচ্ছা বক্তব্য
+        </div>
+        <button class="modal-close-btn" aria-label="Close Modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div
+          style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 18px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+          <img src="assets/images/chairman.jpg" alt="Chairman"
+            style="width: 100px; height: 120px; object-fit: cover; border-radius: 8px; border: 2px solid var(--border-color);">
+          <div>
+            <h3 style="margin: 0; color: var(--navy-slate); font-size: 1.2rem;">মো: আব্দুস সুবহান </h3>
+            <p style="color: var(--primary-red); font-weight: 600; font-size: 0.88rem; margin: 3px 0;">সভাপতি, বিদ্যালয়
+              পরিচালনা পর্ষদ (SMC)</p>
+            <p style="color: var(--text-muted); font-size: 0.8rem;">কালী বাজার মাধ্যমিক বিদ্যালয়, কুমিল্লা সদর দক্ষিণ,
+              কুমিল্লা</p>
+          </div>
+        </div>
+        <div style="font-size: 0.95rem; line-height: 1.8; color: var(--navy-slate);">
+          <p>বিসমিল্লাহির রাহমানির রাহিম।</p>
+          <p>সম্মানিত অভিভাবকবৃন্দ, স্নেহের শিক্ষার্থীবৃন্দ এবং এলাকাবাসী,</p>
+          <p>১৯৪৭ সালে ভারত বিভাগের সেই উত্তাল সময়ে প্রতিষ্ঠিত আমাদের প্রাণপ্রিয় কালী বাজার মাধ্যমিক বিদ্যালয় আজ
+            দীর্ঘ পথ পাড়ি দিয়ে আধুনিক শিক্ষার আলোকবর্তিকায় রূপ নিয়েছে। আমাদের মূল লক্ষ্য শিক্ষার্থীদের কেবল ভালো
+            রেজাল্ট করানো নয়, বরং সুশিক্ষিত, আত্মবিশ্বাসী এবং দেশপ্রেমিক খাঁটি মানুষ হিসেবে গড়ে তোলা।</p>
+          <p>বর্তমান পরিচালনা পর্ষদ বিদ্যালয়ের অবকাঠামোগত উন্নয়ন, আইসিটি ল্যাব সম্প্রসারণ, পর্যাপ্ত শ্রেণিকক্ষ ও
+            বিশুদ্ধ খাবার পানির সুব্যবস্থা নিশ্চিত করেছে। শিক্ষক ও অভিভাবকদের সম্মিলিত প্রচেষ্টায় এই বিদ্যালয় ভবিষ্যতে
+            দেশের অন্যতম শীর্ষ বিদ্যাপিঠ হিসেবে স্বীকৃতি পাবে বলে আমার দৃঢ় বিশ্বাস।</p>
+          <p>সবার সার্বিক মঙ্গল ও দীর্ঘায়ু কামনা করি। আল্লাহ হাফেজ।</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Headmaster Speech Modal -->
+  <div class="modal-backdrop" id="headmasterSpeechModal">
+    <div class="modal-dialog" style="max-width: 650px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-graduation-cap"></i> প্রধান শিক্ষকের পূর্ণাঙ্গ বার্তা
+        </div>
+        <button class="modal-close-btn" aria-label="Close Modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div
+          style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 18px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+          <img src="assets/images/headmaster.jpg" alt="Headmaster"
+            style="width: 100px; height: 120px; object-fit: cover; border-radius: 8px; border: 2px solid var(--border-color);">
+          <div>
+            <h3 style="margin: 0; color: var(--navy-slate); font-size: 1.2rem;">মো: আবুল বশার</h3>
+            <p style="color: var(--primary-red); font-weight: 600; font-size: 0.88rem; margin: 3px 0;">প্রধান শিক্ষক
+              (এম.এ, বি.এড)</p>
+            <p style="color: var(--text-muted); font-size: 0.8rem;">কালী বাজার মাধ্যমিক বিদ্যালয়, কুমিল্লা সদর দক্ষিণ,
+              কুমিল্লা</p>
+          </div>
+        </div>
+        <div style="font-size: 0.95rem; line-height: 1.8; color: var(--navy-slate);">
+          <p>আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ।</p>
+          <p>ঐতিহ্য ও আধুনিকতার মেলবন্ধনে কালী বাজার মাধ্যমিক বিদ্যালয় কুমিল্লা অঞ্চলের অন্যতম শ্রেষ্ঠ শিক্ষা
+            প্রতিষ্ঠান। বিজ্ঞান ও প্রযুক্তির এই স্বর্ণযুগে আমরা গতানুগতিক মুখস্থ বিদ্যার বাইরে বেরিয়ে প্র্যাকটিক্যাল
+            শিক্ষা এবং সৃজনশীল মেধা বিকাশের ওপর সর্বোচ্চ জোর দিয়েছি।</p>
+          <p>আমাদের নিবেদিতপ্রাণ শিক্ষকবৃন্দ পাঠদানে যত্নশীল এবং দুর্বল শিক্ষার্থীদের জন্য বিশেষ ক্লাসের ব্যবস্থা করে
+            থাকেন। আমাদের ডিজিটাল শ্রেণিকক্ষ, সমৃদ্ধ পাঠাগার এবং সুসজ্জিত ল্যাব শিক্ষার্থীদের বিশ্বমানের দক্ষতা অর্জনে
+            সহায়তা করছে।</p>
+          <p>আসুন, আমরা সবাই মিলে একটি আলোকিত সমাজ গড়ি। ধন্যবাদান্তে— প্রধান শিক্ষক।</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Photo Lightbox Modal -->
+  <div class="modal-backdrop lightbox-modal" id="galleryLightboxModal">
+    <div class="modal-dialog">
+      <div style="text-align: right; padding-bottom: 8px;">
+        <button class="modal-close-btn" aria-label="Close Lightbox" style="margin-left: auto;">&times;</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxModalImg" src="" alt="Enlarged Campus View">
+      </div>
+      <div class="lightbox-caption" id="lightboxCaptionText"></div>
+    </div>
+  </div>
+
+
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" aria-label="Back to Top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- JavaScript -->
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
