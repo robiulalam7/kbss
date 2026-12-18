@@ -53,9 +53,10 @@ export default function StudentRegisterPage() {
 
     setLoading(true);
     try {
+      const normalizedEmail = form.email.trim().toLowerCase();
       const supabase = createClient();
       const { data, error: signUpError } = await supabase.auth.signUp({
-        email: form.email.trim(),
+        email: normalizedEmail,
         password: form.password,
         options: {
           data: {
@@ -71,7 +72,20 @@ export default function StudentRegisterPage() {
       });
 
       if (signUpError || !data.user) {
-        setError(signUpError?.message || 'অ্যাকাউন্ট তৈরি করতে সমস্যা হয়েছে।');
+        const raw = (signUpError?.message || '').toLowerCase();
+        if (raw.includes('rate limit') || raw.includes('too many')) {
+          setError(
+            'ইমেইল পাঠানোর সীমা অতিক্রম হয়েছে (Supabase Free Tier limit)। সমাধান: Supabase Dashboard → Authentication → Sign In / Providers → Email → "Confirm email" বন্ধ (OFF) করে Save করুন, তারপর আবার চেষ্টা করুন।'
+          );
+        } else if (raw.includes('already registered') || raw.includes('already exists')) {
+          setError(
+            'এই ইমেইলটি দিয়ে ইতিমধ্যে একটি অ্যাকাউন্ট তৈরি করা আছে। অনুগ্রহ করে লগইন পেজ থেকে প্রবেশ করুন।'
+          );
+        } else if (raw.includes('invalid') && raw.includes('email')) {
+          setError('অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা লিখুন (যেমন: student@gmail.com)।');
+        } else {
+          setError(signUpError?.message || 'অ্যাকাউন্ট তৈরি করতে সমস্যা হয়েছে।');
+        }
         setLoading(false);
         return;
       }

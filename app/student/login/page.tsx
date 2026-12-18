@@ -24,12 +24,21 @@ export default function StudentLoginPage() {
     try {
       const supabase = createClient();
       const { data, error: authError } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
+        email: email.trim().toLowerCase(),
         password,
       });
 
       if (authError || !data.user) {
-        setError(authError?.message || 'ভুল ইমেইল বা পাসওয়ার্ড!');
+        const raw = (authError?.message || '').toLowerCase();
+        if (raw.includes('email not confirmed')) {
+          setError(
+            'আপনার ইমেইল এখনো নিশ্চিত (Confirm) করা হয়নি। ইমেইলের লিঙ্কে ক্লিক করুন অথবা Supabase Dashboard-এ "Confirm email" বন্ধ করে নিন।'
+          );
+        } else if (raw.includes('invalid login credentials')) {
+          setError('ভুল ইমেইল বা পাসওয়ার্ড! অনুগ্রহ করে সঠিক তথ্য দিন।');
+        } else {
+          setError(authError?.message || 'ভুল ইমেইল বা পাসওয়ার্ড!');
+        }
         setLoading(false);
         return;
       }
