@@ -55,6 +55,52 @@ export default function StudentRegisterPage() {
     try {
       const normalizedEmail = form.email.trim().toLowerCase();
       const supabase = createClient();
+
+      // 1. Primary path: server-side instant registration (no confirmation email -> zero rate limit errors!)
+      const apiRes = await fetch('/api/student/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: normalizedEmail,
+          password: form.password,
+          fullName: form.fullName.trim(),
+          roll: form.roll.trim(),
+          reg: form.reg.trim(),
+          className: form.className,
+          studentGroup: form.studentGroup,
+          session: form.session.trim(),
+          phone: form.phone.trim(),
+        }),
+      });
+      const apiJson = await apiRes.json().catch(() => null);
+
+      if (apiRes.ok && apiJson?.success) {
+        const { error: loginError } = await supabase.auth.signInWithPassword({
+          email: normalizedEmail,
+          password: form.password,
+        });
+
+        if (loginError) {
+          setSuccessMsg(
+            'অ্যাকাউন্ট ও প্রোফাইল সফলভাবে তৈরি হয়েছে! এখন লগইন পেজ থেকে প্রবেশ করুন।'
+          );
+          setLoading(false);
+          return;
+        }
+
+        router.push('/student');
+        router.refresh();
+        return;
+      }
+
+      // If server returned a real validation/duplicate error, show it immediately
+      if (!apiJson?.fallback) {
+        setError(apiJson?.error || 'অ্যাকাউন্ট তৈরি করতে সমস্যা হয়েছে।');
+        setLoading(false);
+        return;
+      }
+
+      // 2. Fallback path (local dev without server key): standard Supabase Auth signup
       const { data, error: signUpError } = await supabase.auth.signUp({
         email: normalizedEmail,
         password: form.password,
