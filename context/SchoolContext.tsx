@@ -51,6 +51,7 @@ interface SchoolContextType {
   addTeacher: (teacher: Omit<Teacher, 'id'>) => void;
   updateTeacher: (id: string, teacher: Partial<Teacher>) => void;
   deleteTeacher: (id: string) => void;
+  reorderTeachers: (orderedTeachers: Teacher[]) => Promise<boolean>;
 
   slides: HeroSlide[];
   updateSlide: (id: string | number, slide: Partial<HeroSlide>) => void;
@@ -432,9 +433,11 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
   };
 
   const addTeacher = (teacherData: Omit<Teacher, 'id'>) => {
+    const maxOrder = teachers.reduce((max, t) => Math.max(max, t.order ?? 0), 0);
     const newTeacher: Teacher = {
       ...teacherData,
       id: 't_' + Date.now(),
+      order: teacherData.order ?? maxOrder + 1,
     };
     setTeachers((prev) => {
       const updated = [...prev, newTeacher];
@@ -460,6 +463,21 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
       return updated;
     });
     syncApi(`/api/teachers?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+  };
+
+  const reorderTeachers = async (orderedTeachers: Teacher[]): Promise<boolean> => {
+    const normalized = orderedTeachers.map((t, idx) => ({
+      ...t,
+      order: idx + 1,
+    }));
+    setTeachers(normalized);
+    safeSetItem(STORAGE_KEYS.TEACHERS, JSON.stringify(normalized));
+
+    const result = await syncApi('/api/teachers', {
+      method: 'PUT',
+      body: JSON.stringify({ orderedIds: normalized.map((t) => t.id) }),
+    });
+    return result !== null;
   };
 
   const updateSlide = (id: string | number, slideData: Partial<HeroSlide>) => {
@@ -804,6 +822,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
         addTeacher,
         updateTeacher,
         deleteTeacher,
+        reorderTeachers,
         slides,
         updateSlide,
         addSlide,

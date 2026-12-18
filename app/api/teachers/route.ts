@@ -65,6 +65,39 @@ export async function PATCH(req: NextRequest) {
   }
 }
 
+export async function PUT(req: NextRequest) {
+  const { supabase, errorResponse } = await requireAdminClient();
+  if (errorResponse || !supabase) return errorResponse!;
+  try {
+    const body = await req.json();
+    const orderedIds = body?.orderedIds;
+    if (!Array.isArray(orderedIds) || orderedIds.length === 0 || !orderedIds.every((id) => typeof id === 'string' && id.trim().length > 0)) {
+      return NextResponse.json(
+        { success: false, error: 'orderedIds must be a non-empty array of teacher IDs' },
+        { status: 400 }
+      );
+    }
+
+    const results = await Promise.all(
+      orderedIds.map((id: string, index: number) =>
+        supabase
+          .from('teachers')
+          .update({ sort_order: index + 1 })
+          .eq('id', id)
+      )
+    );
+
+    const firstError = results.find((r) => r.error)?.error;
+    if (firstError) {
+      return NextResponse.json({ success: false, error: firstError.message }, { status: 400 });
+    }
+
+    return NextResponse.json({ success: true, data: { orderedIds } });
+  } catch (err: any) {
+    return NextResponse.json({ success: false, error: err?.message || 'Invalid payload' }, { status: 400 });
+  }
+}
+
 export async function DELETE(req: NextRequest) {
   const { supabase, errorResponse } = await requireAdminClient();
   if (errorResponse || !supabase) return errorResponse!;

@@ -32,9 +32,15 @@ const QUICK_ROLES = [
 ];
 
 export default function AdminTeachersPage() {
-  const { teachers, addTeacher, updateTeacher, deleteTeacher } = useSchool();
+  const { teachers, addTeacher, updateTeacher, deleteTeacher, reorderTeachers } = useSchool();
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'teachers' | 'staff'>('all');
+
+  // Drag-and-drop reorder state
+  const [draggedId, setDraggedId] = useState<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
+  const [dropPosition, setDropPosition] = useState<'above' | 'below'>('below');
+  const [reorderStatus, setReorderStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -103,6 +109,80 @@ export default function AdminTeachersPage() {
       addTeacher(form);
     }
     setIsModalOpen(false);
+  };
+
+  const applyReorder = async (nextList: Teacher[]) => {
+    setReorderStatus('saving');
+    const ok = await reorderTeachers(nextList);
+    if (ok) {
+      setReorderStatus('saved');
+      setTimeout(() => setReorderStatus((cur) => (cur === 'saved' ? 'idle' : cur)), 2500);
+    } else {
+      setReorderStatus('error');
+    }
+  };
+
+  const moveTeacherByIds = (sourceId: string, targetId: string, position: 'above' | 'below') => {
+    if (sourceId === targetId) return;
+    const sourceIndex = teachers.findIndex((t) => t.id === sourceId);
+    const targetIndex = teachers.findIndex((t) => t.id === targetId);
+    if (sourceIndex === -1 || targetIndex === -1) return;
+
+    const updated = [...teachers];
+    const [moved] = updated.splice(sourceIndex, 1);
+
+    let insertIndex = updated.findIndex((t) => t.id === targetId);
+    if (insertIndex === -1) return;
+    if (position === 'below') insertIndex += 1;
+
+    updated.splice(insertIndex, 0, moved);
+    applyReorder(updated);
+  };
+
+  const moveVisibleStep = (teacherId: string, direction: 'up' | 'down') => {
+    const visibleIndex = filteredTeachers.findIndex((t) => t.id === teacherId);
+    if (visibleIndex === -1) return;
+    const neighborIndex = direction === 'up' ? visibleIndex - 1 : visibleIndex + 1;
+    if (neighborIndex < 0 || neighborIndex >= filteredTeachers.length) return;
+
+    const targetTeacher = filteredTeachers[neighborIndex];
+    moveTeacherByIds(teacherId, targetTeacher.id, direction === 'up' ? 'above' : 'below');
+  };
+
+  const handleDragStart = (e: React.DragEvent<HTMLTableRowElement>, id: string) => {
+    setDraggedId(id);
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', id);
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLTableRowElement>, targetId: string) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    if (!draggedId || draggedId === targetId) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const midpoint = rect.top + rect.height / 2;
+    const position: 'above' | 'below' = e.clientY < midpoint ? 'above' : 'below';
+
+    if (dragOverId !== targetId || dropPosition !== position) {
+      setDragOverId(targetId);
+      setDropPosition(position);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLTableRowElement>, targetId: string) => {
+    e.preventDefault();
+    const sourceId = draggedId || e.dataTransfer.getData('text/plain');
+    if (sourceId && sourceId !== targetId) {
+      moveTeacherByIds(sourceId, targetId, dropPosition);
+    }
+    setDraggedId(null);
+    setDragOverId(null);
+  };
+
+  const handleDragEnd = () => {
+    setDraggedId(null);
+    setDragOverId(null);
   };
 
   const staffCount = teachers.filter((t) => isStaffRole(t.role)).length;
@@ -208,8 +288,75 @@ export default function AdminTeachersPage() {
             </div>
           </div>
 
-          <span style={{ fontSize: '0.85rem', color: '#64748b' }}>
-            প্রদর্শিত: <strong>{filteredTeachers.length}</strong> জন
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            {reorderStatus === 'saving' && (
+              <span
+                style={{
+                  fontSize: '0.8rem',
+                  color: '#1d4ed8',
+                  background: '#dbeafe',
+                  padding: '4px 10px',
+                  borderRadius: '6px',
+                  fontWeight: 600,
+                }}
+              >
+                <i className="fas fa-spinner fa-spin" style={{ marginRight: '5px' }}></i>
+                ক্রম সংরক্ষণ হচ্ছে...
+              </span>
+            )}
+            {reorderStatus === 'saved' && (
+              <span
+                style={{
+                  fontSize: '0.8rem',
+                  color: '#15803d',
+                  background: '#dcfce7',
+                  padding: '4px 10px',
+                  borderRadius: '6px',
+                  fontWeight: 600,
+                }}
+              >
+                <i className="fas fa-check-circle" style={{ marginRight: '5px' }}></i>
+                ক্রম Supabase-এ সংরক্ষিত!
+              </span>
+            )}
+            {reorderStatus === 'error' && (
+              <span
+                style={{
+                  fontSize: '0.8rem',
+                  color: '#b91c1c',
+                  background: '#fee2e2',
+                  padding: '4px 10px',
+                  borderRadius: '6px',
+                  fontWeight: 600,
+                }}
+              >
+                <i className="fas fa-exclamation-circle" style={{ marginRight: '5px' }}></i>
+                ক্রম সংরক্ষণ ব্যর্থ হয়েছে
+              </span>
+            )}
+            <span style={{ fontSize: '0.85rem', color: '#64748b' }}>
+              প্রদর্শিত: <strong>{filteredTeachers.length}</strong> জন
+            </span>
+          </div>
+        </div>
+
+        {/* Drag-and-drop reorder hint bar */}
+        <div
+          style={{
+            padding: '10px 20px',
+            background: '#f8fafc',
+            borderBottom: '1px solid #e2e8f0',
+            fontSize: '0.8rem',
+            color: '#475569',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+          }}
+        >
+          <i className="fas fa-grip-vertical" style={{ color: '#ea2027' }}></i>
+          <span>
+            যেকোনো সারি <strong>ড্র্যাগ অ্যান্ড ড্রপ</strong> করে অথবা পাশে থাকা <strong>↑ ↓</strong> বাটনে ক্লিক করে
+            শিক্ষক ও স্টাফদের ক্রম পরিবর্তন করুন — এটি মূল ওয়েবসাইটেও একই ক্রমে প্রদর্শিত হবে।
           </span>
         </div>
 
@@ -218,6 +365,7 @@ export default function AdminTeachersPage() {
           <table className="admin-table">
             <thead>
               <tr>
+                <th style={{ width: '92px', textAlign: 'center' }}>ক্রম</th>
                 <th style={{ width: '70px' }}>ছবি</th>
                 <th>নাম ও পদবি</th>
                 <th>বিভাগ / বিষয়</th>
@@ -229,20 +377,116 @@ export default function AdminTeachersPage() {
             <tbody>
               {filteredTeachers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '30px', color: '#64748b' }}>
+                  <td colSpan={7} style={{ textAlign: 'center', padding: '30px', color: '#64748b' }}>
                     <i className="fas fa-users-slash" style={{ fontSize: '1.8rem', marginBottom: '8px', color: '#cbd5e1' }}></i>
                     <div>কোনো শিক্ষক বা কর্মচারীর তথ্য পাওয়া যায়নি</div>
                   </td>
                 </tr>
               ) : (
-                filteredTeachers.map((teacher) => {
+                filteredTeachers.map((teacher, idx) => {
                   const isStaff = isStaffRole(teacher.role);
+                  const isDragging = draggedId === teacher.id;
+                  const isDragOver = dragOverId === teacher.id && draggedId !== teacher.id;
+                  const globalOrder = teachers.findIndex((t) => t.id === teacher.id) + 1;
                   return (
-                    <tr key={teacher.id}>
+                    <tr
+                      key={teacher.id}
+                      draggable
+                      onDragStart={(e) => handleDragStart(e, teacher.id)}
+                      onDragOver={(e) => handleDragOver(e, teacher.id)}
+                      onDrop={(e) => handleDrop(e, teacher.id)}
+                      onDragEnd={handleDragEnd}
+                      style={{
+                        opacity: isDragging ? 0.45 : 1,
+                        background: isDragOver ? '#fff5f5' : isDragging ? '#f8fafc' : undefined,
+                        borderTop: isDragOver && dropPosition === 'above' ? '3px solid #ea2027' : undefined,
+                        borderBottom: isDragOver && dropPosition === 'below' ? '3px solid #ea2027' : undefined,
+                        cursor: isDragging ? 'grabbing' : 'grab',
+                        transition: 'background 0.15s ease, opacity 0.15s ease',
+                      }}
+                    >
+                      <td style={{ textAlign: 'center', userSelect: 'none' }}>
+                        <div
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '6px',
+                          }}
+                        >
+                          <span
+                            title="টেনে ক্রম পরিবর্তন করুন"
+                            style={{
+                              color: '#94a3b8',
+                              cursor: 'grab',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              fontSize: '0.95rem',
+                            }}
+                          >
+                            <i className="fas fa-grip-vertical"></i>
+                          </span>
+                          <span
+                            style={{
+                              fontSize: '0.78rem',
+                              fontWeight: 700,
+                              color: '#334155',
+                              minWidth: '22px',
+                            }}
+                          >
+                            #{globalOrder}
+                          </span>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                moveVisibleStep(teacher.id, 'up');
+                              }}
+                              disabled={idx === 0}
+                              title="উপরে নিন"
+                              style={{
+                                border: '1px solid #e2e8f0',
+                                background: '#ffffff',
+                                color: idx === 0 ? '#cbd5e1' : '#475569',
+                                borderRadius: '3px',
+                                padding: '0 4px',
+                                lineHeight: '14px',
+                                fontSize: '0.62rem',
+                                cursor: idx === 0 ? 'not-allowed' : 'pointer',
+                              }}
+                            >
+                              <i className="fas fa-chevron-up"></i>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                moveVisibleStep(teacher.id, 'down');
+                              }}
+                              disabled={idx === filteredTeachers.length - 1}
+                              title="নিচে নিন"
+                              style={{
+                                border: '1px solid #e2e8f0',
+                                background: '#ffffff',
+                                color: idx === filteredTeachers.length - 1 ? '#cbd5e1' : '#475569',
+                                borderRadius: '3px',
+                                padding: '0 4px',
+                                lineHeight: '14px',
+                                fontSize: '0.62rem',
+                                cursor: idx === filteredTeachers.length - 1 ? 'not-allowed' : 'pointer',
+                              }}
+                            >
+                              <i className="fas fa-chevron-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </td>
                       <td>
                         <img
                           src={teacher.photo || '/assets/images/headmaster.jpg'}
                           alt={teacher.name}
+                          draggable={false}
                           onError={(e) => {
                             (e.currentTarget as HTMLImageElement).src = '/assets/images/headmaster.jpg';
                           }}

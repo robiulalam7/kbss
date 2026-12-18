@@ -5,6 +5,9 @@ import { useSchool } from '@/context/SchoolContext';
 
 export default function FacultySection() {
   const { teachers } = useSchool();
+  const sortedTeachers = [...teachers].sort(
+    (a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER)
+  );
 
   return (
     <section className="section-padding faculty-section" id="faculty">
@@ -18,7 +21,7 @@ export default function FacultySection() {
         </div>
 
         <div className="faculty-grid" id="facultyGridContainer">
-          {teachers.map((teacher) => (
+          {sortedTeachers.map((teacher) => (
             <div key={teacher.id} className="teacher-card">
               <div className="teacher-thumb-wrap">
                 <img
