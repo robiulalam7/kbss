@@ -42,11 +42,14 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  if (
-    pathname.startsWith('/student') &&
-    pathname !== '/student/login' &&
-    pathname !== '/student/register'
-  ) {
+  const publicStudentPaths = [
+    '/student/login',
+    '/student/register',
+    '/student/forgot-password',
+    '/student/reset-password',
+  ];
+
+  if (pathname.startsWith('/student') && !publicStudentPaths.includes(pathname)) {
     if (!user) {
       const loginUrl = request.nextUrl.clone();
       loginUrl.pathname = '/student/login';

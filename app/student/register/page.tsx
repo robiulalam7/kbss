@@ -90,6 +90,15 @@ export default function StudentRegisterPage() {
         return;
       }
 
+      // Supabase returns an obfuscated user with empty identities[] when the email is already registered
+      if (Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        setError(
+          'এই ইমেইলটি দিয়ে ইতিমধ্যে একটি অ্যাকাউন্ট আছে (যেমন: আপনার অ্যাডমিন অ্যাকাউন্ট)। অনুগ্রহ করে শিক্ষার্থীর জন্য নতুন একটি আলাদা ইমেইল ব্যবহার করুন অথবা লগইন করুন।'
+        );
+        setLoading(false);
+        return;
+      }
+
       // If email auto-confirmation is ON, save profile immediately and enter dashboard
       if (data.session) {
         const res = await fetch('/api/student/profile', {

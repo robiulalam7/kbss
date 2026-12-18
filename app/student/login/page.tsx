@@ -140,9 +140,17 @@ export default function StudentLoginPage() {
           </div>
 
           <div style={{ marginBottom: '22px' }}>
-            <label style={{ display: 'block', fontSize: '0.86rem', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
-              পাসওয়ার্ড
-            </label>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+              <label style={{ fontSize: '0.86rem', fontWeight: 600, color: '#334155', margin: 0 }}>
+                পাসওয়ার্ড
+              </label>
+              <Link
+                href="/student/forgot-password"
+                style={{ fontSize: '0.8rem', color: '#ea2027', fontWeight: 600 }}
+              >
+                পাসওয়ার্ড ভুলে গেছেন?
+              </Link>
+            </div>
             <div style={{ position: 'relative' }}>
               <input
                 type={showPassword ? 'text' : 'password'}

@@ -49,6 +49,15 @@ export default function StudentDashboardPage() {
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileMessage, setProfileMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
+  // Update password form
+  const [passwordForm, setPasswordForm] = useState({
+    newPassword: '',
+    confirmPassword: '',
+  });
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [savingPassword, setSavingPassword] = useState(false);
+  const [passwordMessage, setPasswordMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
   const loadStudentData = async () => {
     setLoading(true);
     try {
@@ -129,6 +138,49 @@ export default function StudentDashboardPage() {
       setProfileMessage({ type: 'error', text: err?.message || 'নেটওয়ার্ক সমস্যা হয়েছে।' });
     } finally {
       setSavingProfile(false);
+    }
+  };
+
+  const handleUpdatePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordMessage(null);
+
+    if (passwordForm.newPassword.length < 6) {
+      setPasswordMessage({ type: 'error', text: 'নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।' });
+      return;
+    }
+
+    if (passwordForm.newPassword !== passwordForm.confirmPassword) {
+      setPasswordMessage({ type: 'error', text: 'দুটি পাসওয়ার্ড এক নয়! অনুগ্রহ করে একই পাসওয়ার্ড লিখুন।' });
+      return;
+    }
+
+    setSavingPassword(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.updateUser({
+        password: passwordForm.newPassword,
+      });
+
+      if (error) {
+        setPasswordMessage({
+          type: 'error',
+          text: error.message || 'পাসওয়ার্ড পরিবর্তন ব্যর্থ হয়েছে।',
+        });
+      } else {
+        setPasswordForm({ newPassword: '', confirmPassword: '' });
+        setPasswordMessage({
+          type: 'success',
+          text: 'আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!',
+        });
+      }
+    } catch (err: any) {
+      setPasswordMessage({
+        type: 'error',
+        text: err?.message || 'নেটওয়ার্ক সমস্যা হয়েছে।',
+      });
+    } finally {
+      setSavingPassword(false);
     }
   };
 
@@ -711,146 +763,252 @@ export default function StudentDashboardPage() {
 
         {/* TAB 3: STUDENT PROFILE */}
         {activeTab === 'profile' && (
-          <div
-            style={{
-              background: '#ffffff',
-              borderRadius: '14px',
-              padding: '28px',
-              border: '1px solid #e2e8f0',
-              boxShadow: '0 6px 20px rgba(0,0,0,0.04)',
-              maxWidth: '720px',
-            }}
-          >
-            <h3 style={{ margin: '0 0 6px 0', color: '#0f172a', fontWeight: 700 }}>
-              <i className="fas fa-user-cog" style={{ color: '#ea2027', marginRight: '8px' }}></i>
-              আমার শিক্ষার্থী প্রোফাইল
-            </h3>
-            <p style={{ margin: '0 0 20px 0', fontSize: '0.84rem', color: '#64748b' }}>
-              সঠিক রোল নম্বর সংরক্ষণ করলে আপনার মার্কশিট স্বয়ংক্রিয়ভাবে এখানে প্রদর্শিত হবে।
-            </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '720px' }}>
+            <div
+              style={{
+                background: '#ffffff',
+                borderRadius: '14px',
+                padding: '28px',
+                border: '1px solid #e2e8f0',
+                boxShadow: '0 6px 20px rgba(0,0,0,0.04)',
+              }}
+            >
+              <h3 style={{ margin: '0 0 6px 0', color: '#0f172a', fontWeight: 700 }}>
+                <i className="fas fa-user-cog" style={{ color: '#ea2027', marginRight: '8px' }}></i>
+                আমার শিক্ষার্থী প্রোফাইল
+              </h3>
+              <p style={{ margin: '0 0 20px 0', fontSize: '0.84rem', color: '#64748b' }}>
+                সঠিক রোল নম্বর সংরক্ষণ করলে আপনার মার্কশিট স্বয়ংক্রিয়ভাবে এখানে প্রদর্শিত হবে।
+              </p>
 
-            {profileMessage && (
-              <div
-                style={{
-                  background: profileMessage.type === 'success' ? '#dcfce7' : '#fee2e2',
-                  color: profileMessage.type === 'success' ? '#15803d' : '#dc2626',
-                  padding: '10px 14px',
-                  borderRadius: '8px',
-                  fontSize: '0.85rem',
-                  marginBottom: '16px',
-                }}
-              >
-                {profileMessage.text}
-              </div>
-            )}
+              {profileMessage && (
+                <div
+                  style={{
+                    background: profileMessage.type === 'success' ? '#dcfce7' : '#fee2e2',
+                    color: profileMessage.type === 'success' ? '#15803d' : '#dc2626',
+                    padding: '10px 14px',
+                    borderRadius: '8px',
+                    fontSize: '0.85rem',
+                    marginBottom: '16px',
+                  }}
+                >
+                  {profileMessage.text}
+                </div>
+              )}
 
-            <form onSubmit={handleSaveProfile}>
-              <div className="form-row">
-                <div className="form-group">
-                  <label className="form-label">
-                    পূর্ণ নাম <span style={{ color: 'red' }}>*</span>
-                  </label>
+              <form onSubmit={handleSaveProfile}>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label className="form-label">
+                      পূর্ণ নাম <span style={{ color: 'red' }}>*</span>
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      value={profileForm.fullName}
+                      onChange={(e) => setProfileForm({ ...profileForm, fullName: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">
+                      রোল নম্বর <span style={{ color: 'red' }}>*</span>
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      value={profileForm.roll}
+                      onChange={(e) => setProfileForm({ ...profileForm, roll: e.target.value })}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group">
+                    <label className="form-label">শ্রেণি</label>
+                    <select
+                      className="form-control"
+                      value={profileForm.className}
+                      onChange={(e) => setProfileForm({ ...profileForm, className: e.target.value })}
+                    >
+                      {CLASS_OPTIONS.map((cls) => (
+                        <option key={cls} value={cls}>
+                          {cls}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">বিভাগ (Group)</label>
+                    <select
+                      className="form-control"
+                      value={profileForm.studentGroup}
+                      onChange={(e) => setProfileForm({ ...profileForm, studentGroup: e.target.value })}
+                    >
+                      {GROUP_OPTIONS.map((grp) => (
+                        <option key={grp} value={grp}>
+                          {grp}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group">
+                    <label className="form-label">রেজিস্ট্রেশন নম্বর</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      value={profileForm.reg}
+                      onChange={(e) => setProfileForm({ ...profileForm, reg: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">সেশন / শিক্ষাবর্ষ</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      value={profileForm.session}
+                      onChange={(e) => setProfileForm({ ...profileForm, session: e.target.value })}
+                    />
+                  </div>
+                </div>
+
+                <div className="form-group" style={{ marginBottom: '20px' }}>
+                  <label className="form-label">মোবাইল নম্বর</label>
                   <input
-                    type="text"
+                    type="tel"
                     className="form-control"
-                    value={profileForm.fullName}
-                    onChange={(e) => setProfileForm({ ...profileForm, fullName: e.target.value })}
-                    required
+                    value={profileForm.phone}
+                    onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
                   />
                 </div>
-                <div className="form-group">
-                  <label className="form-label">
-                    রোল নম্বর <span style={{ color: 'red' }}>*</span>
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    value={profileForm.roll}
-                    onChange={(e) => setProfileForm({ ...profileForm, roll: e.target.value })}
-                    required
-                  />
-                </div>
-              </div>
 
-              <div className="form-row">
-                <div className="form-group">
-                  <label className="form-label">শ্রেণি</label>
-                  <select
-                    className="form-control"
-                    value={profileForm.className}
-                    onChange={(e) => setProfileForm({ ...profileForm, className: e.target.value })}
-                  >
-                    {CLASS_OPTIONS.map((cls) => (
-                      <option key={cls} value={cls}>
-                        {cls}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="form-group">
-                  <label className="form-label">বিভাগ (Group)</label>
-                  <select
-                    className="form-control"
-                    value={profileForm.studentGroup}
-                    onChange={(e) => setProfileForm({ ...profileForm, studentGroup: e.target.value })}
-                  >
-                    {GROUP_OPTIONS.map((grp) => (
-                      <option key={grp} value={grp}>
-                        {grp}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
+                <button
+                  type="submit"
+                  disabled={savingProfile}
+                  className="btn-admin-primary"
+                  style={{ opacity: savingProfile ? 0.75 : 1 }}
+                >
+                  {savingProfile ? (
+                    <>
+                      <i className="fas fa-spinner fa-spin"></i> সংরক্ষণ হচ্ছে...
+                    </>
+                  ) : (
+                    <>
+                      <i className="fas fa-save"></i> প্রোফাইল আপডেট করুন
+                    </>
+                  )}
+                </button>
+              </form>
+            </div>
 
-              <div className="form-row">
-                <div className="form-group">
-                  <label className="form-label">রেজিস্ট্রেশন নম্বর</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    value={profileForm.reg}
-                    onChange={(e) => setProfileForm({ ...profileForm, reg: e.target.value })}
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label">সেশন / শিক্ষাবর্ষ</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    value={profileForm.session}
-                    onChange={(e) => setProfileForm({ ...profileForm, session: e.target.value })}
-                  />
-                </div>
-              </div>
+            {/* Update Password Card */}
+            <div
+              style={{
+                background: '#ffffff',
+                borderRadius: '14px',
+                padding: '28px',
+                border: '1px solid #e2e8f0',
+                boxShadow: '0 6px 20px rgba(0,0,0,0.04)',
+              }}
+            >
+              <h3 style={{ margin: '0 0 6px 0', color: '#0f172a', fontWeight: 700 }}>
+                <i className="fas fa-key" style={{ color: '#0284c7', marginRight: '8px' }}></i>
+                পাসওয়ার্ড পরিবর্তন (Update Password)
+              </h3>
+              <p style={{ margin: '0 0 18px 0', fontSize: '0.84rem', color: '#64748b' }}>
+                আপনার শিক্ষার্থী অ্যাকাউন্টের নিরাপত্তার জন্য কমপক্ষে ৬ অক্ষরের একটি শক্তিশালী পাসওয়ার্ড ব্যবহার করুন।
+              </p>
 
-              <div className="form-group" style={{ marginBottom: '20px' }}>
-                <label className="form-label">মোবাইল নম্বর</label>
-                <input
-                  type="tel"
-                  className="form-control"
-                  value={profileForm.phone}
-                  onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
-                />
-              </div>
+              {passwordMessage && (
+                <div
+                  style={{
+                    background: passwordMessage.type === 'success' ? '#dcfce7' : '#fee2e2',
+                    color: passwordMessage.type === 'success' ? '#15803d' : '#dc2626',
+                    padding: '10px 14px',
+                    borderRadius: '8px',
+                    fontSize: '0.85rem',
+                    marginBottom: '16px',
+                  }}
+                >
+                  {passwordMessage.text}
+                </div>
+              )}
 
-              <button
-                type="submit"
-                disabled={savingProfile}
-                className="btn-admin-primary"
-                style={{ opacity: savingProfile ? 0.75 : 1 }}
-              >
-                {savingProfile ? (
-                  <>
-                    <i className="fas fa-spinner fa-spin"></i> সংরক্ষণ হচ্ছে...
-                  </>
-                ) : (
-                  <>
-                    <i className="fas fa-save"></i> প্রোফাইল আপডেট করুন
-                  </>
-                )}
-              </button>
-            </form>
+              <form onSubmit={handleUpdatePassword}>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label className="form-label">
+                      নতুন পাসওয়ার্ড <span style={{ color: 'red' }}>*</span>
+                    </label>
+                    <div style={{ position: 'relative' }}>
+                      <input
+                        type={showNewPassword ? 'text' : 'password'}
+                        className="form-control"
+                        placeholder="কমপক্ষে ৬ অক্ষর"
+                        value={passwordForm.newPassword}
+                        onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
+                        required
+                        minLength={6}
+                        autoComplete="new-password"
+                        style={{ paddingRight: '36px' }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowNewPassword(!showNewPassword)}
+                        style={{
+                          position: 'absolute',
+                          right: '10px',
+                          top: '10px',
+                          background: 'none',
+                          border: 'none',
+                          cursor: 'pointer',
+                          color: '#64748b',
+                        }}
+                        aria-label="Toggle password visibility"
+                      >
+                        <i className={showNewPassword ? 'far fa-eye-slash' : 'far fa-eye'}></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">
+                      নতুন পাসওয়ার্ড নিশ্চিত করুন <span style={{ color: 'red' }}>*</span>
+                    </label>
+                    <input
+                      type={showNewPassword ? 'text' : 'password'}
+                      className="form-control"
+                      placeholder="আবার একই পাসওয়ার্ড লিখুন"
+                      value={passwordForm.confirmPassword}
+                      onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })}
+                      required
+                      minLength={6}
+                      autoComplete="new-password"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={savingPassword}
+                  className="btn-admin-primary"
+                  style={{ background: '#0284c7', borderColor: '#0284c7', opacity: savingPassword ? 0.75 : 1 }}
+                >
+                  {savingPassword ? (
+                    <>
+                      <i className="fas fa-spinner fa-spin"></i> পরিবর্তন হচ্ছে...
+                    </>
+                  ) : (
+                    <>
+                      <i className="fas fa-lock"></i> পাসওয়ার্ড পরিবর্তন করুন
+                    </>
+                  )}
+                </button>
+              </form>
+            </div>
           </div>
         )}
       </main>
