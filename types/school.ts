@@ -164,3 +164,34 @@ export interface ContactMessage {
   date: string;
   isRead: boolean;
 }
+
+export interface StudentProfile {
+  id: string;
+  email: string;
+  fullName: string;
+  roll: string;
+  reg: string;
+  className: string;
+  studentGroup: string;
+  session: string;
+  phone: string;
+  avatarUrl?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface StudyResource {
+  id: string;
+  title: string;
+  subject: string;
+  className: string;
+  studentGroup: string;
+  fileUrl: string;
+  fileName: string;
+  fileType: 'pdf' | 'doc' | 'docx' | 'link';
+  fileSize: string;
+  storagePath?: string;
+  description: string;
+  uploadedBy?: string;
+  createdAt: string;
+}

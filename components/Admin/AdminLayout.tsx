@@ -48,6 +48,7 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
       badge: pendingAdmissions > 0 ? pendingAdmissions : undefined,
     },
     { href: '/admin/results', icon: 'fas fa-poll', label: 'ফলাফল ও মার্কশিট' },
+    { href: '/admin/resources', icon: 'fas fa-book-open', label: 'স্টাডি রিসোর্স (PDF/DOC)' },
     { href: '/admin/slides', icon: 'fas fa-sliders-h', label: 'স্লাইডার ও জরুরি নোটিশ' },
     { href: '/admin/speeches', icon: 'fas fa-quote-left', label: 'সভাপতি ও প্রধান শিক্ষক বাণী' },
     { href: '/admin/gallery', icon: 'fas fa-images', label: 'ফটো গ্যালারি' },

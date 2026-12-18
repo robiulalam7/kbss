@@ -8,6 +8,8 @@ import {
   TickerItem,
   GalleryItem,
   ContactMessage,
+  StudentProfile,
+  StudyResource,
 } from '@/types/school';
 
 export function mapNoticeFromDb(row: any): Notice {
@@ -263,5 +265,40 @@ export function mapMessageToDb(msg: Partial<ContactMessage>) {
   if (msg.date !== undefined) payload.date = msg.date;
   if (msg.isRead !== undefined) payload.is_read = msg.isRead;
   return payload;
+}
+
+export function mapStudentProfileFromDb(row: any): StudentProfile {
+  return {
+    id: row.id,
+    email: row.email,
+    fullName: row.full_name,
+    roll: row.roll,
+    reg: row.reg || '',
+    className: row.class_name,
+    studentGroup: row.student_group || 'সাধারণ',
+    session: row.session || '2026',
+    phone: row.phone || '',
+    avatarUrl: row.avatar_url || '',
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+export function mapStudyResourceFromDb(row: any): StudyResource {
+  return {
+    id: row.id,
+    title: row.title,
+    subject: row.subject || '',
+    className: row.class_name || 'সকল শ্রেণি',
+    studentGroup: row.student_group || 'সকল বিভাগ',
+    fileUrl: row.file_url,
+    fileName: row.file_name,
+    fileType: row.file_type,
+    fileSize: row.file_size || '',
+    storagePath: row.storage_path || '',
+    description: row.description || '',
+    uploadedBy: row.uploaded_by || '',
+    createdAt: row.created_at,
+  };
 }
 

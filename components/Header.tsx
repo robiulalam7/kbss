@@ -53,6 +53,9 @@ export default function Header() {
                   <i className="fas fa-envelope"></i>
                 </a>
               </div>
+              <Link href="/student" className="portal-quick-btn" style={{ background: '#0284c7', color: '#ffffff', fontWeight: 'bold' }}>
+                <i className="fas fa-user-graduate"></i> শিক্ষার্থী পোর্টাল
+              </Link>
               <Link href="/admin" className="portal-quick-btn" style={{ background: '#ffc000', color: '#0f172a', fontWeight: 'bold' }}>
                 <i className="fas fa-user-shield"></i> সুপার অ্যাডমিন প্যানেল
               </Link>

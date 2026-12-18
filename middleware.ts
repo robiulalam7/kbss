@@ -42,10 +42,22 @@ export async function middleware(request: NextRequest) {
     }
   }
 
+  if (
+    pathname.startsWith('/student') &&
+    pathname !== '/student/login' &&
+    pathname !== '/student/register'
+  ) {
+    if (!user) {
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = '/student/login';
+      return NextResponse.redirect(loginUrl);
+    }
+  }
+
   return supabaseResponse;
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/:path*'],
+  matcher: ['/admin/:path*', '/student/:path*', '/api/:path*'],
 };
 

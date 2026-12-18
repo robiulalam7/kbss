@@ -1,4 +1,4 @@
-import { createClient as createSupabaseClient, SupabaseClient } from '@supabase/supabase-js';
+import { createClient as createSupabaseClient, SupabaseClient, User } from '@supabase/supabase-js';
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
@@ -67,15 +67,22 @@ export interface AdminAuthResult {
   errorResponse: NextResponse | null;
 }
 
+export interface UserAuthResult {
+  supabase: SupabaseClient | null;
+  user: User | null;
+  errorResponse: NextResponse | null;
+}
+
 /**
- * Verifies the current request belongs to a signed-in Supabase Auth admin
- * (checks server-validated getUser() and app_metadata.role === 'admin').
+ * Verifies the current request belongs to any signed-in Supabase Auth user
+ * (student or admin) using server-validated getUser().
  */
-export async function requireAdminClient(): Promise<AdminAuthResult> {
+export async function requireAuthUser(): Promise<UserAuthResult> {
   const supabase = createAuthServerClient();
   if (!supabase) {
     return {
       supabase: null,
+      user: null,
       errorResponse: NextResponse.json(
         { success: false, error: 'Supabase is not configured' },
         { status: 503 }
@@ -91,10 +98,32 @@ export async function requireAdminClient(): Promise<AdminAuthResult> {
   if (error || !user) {
     return {
       supabase: null,
+      user: null,
       errorResponse: NextResponse.json(
-        { success: false, error: 'অ্যাডমিন লগইন প্রয়োজন (Please sign in to /admin/login)' },
+        { success: false, error: 'অনুগ্রহ করে শিক্ষার্থী অ্যাকাউন্টে লগইন করুন' },
         { status: 401 }
       ),
+    };
+  }
+
+  return { supabase, user, errorResponse: null };
+}
+
+/**
+ * Verifies the current request belongs to a signed-in Supabase Auth admin
+ * (checks server-validated getUser() and app_metadata.role === 'admin').
+ */
+export async function requireAdminClient(): Promise<AdminAuthResult> {
+  const { supabase, user, errorResponse } = await requireAuthUser();
+  if (errorResponse || !supabase || !user) {
+    return {
+      supabase: null,
+      errorResponse:
+        errorResponse ||
+        NextResponse.json(
+          { success: false, error: 'অ্যাডমিন লগইন প্রয়োজন (Please sign in to /admin/login)' },
+          { status: 401 }
+        ),
     };
   }
 
