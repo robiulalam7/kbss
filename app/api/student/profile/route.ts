@@ -53,6 +53,14 @@ export async function PUT(req: NextRequest) {
   const { supabase, user, errorResponse } = await requireAuthUser();
   if (errorResponse || !supabase || !user) return errorResponse!;
 
+  // Prevent admin accounts from being mixed into public.student_profiles
+  if (user.app_metadata?.role === 'admin') {
+    return NextResponse.json(
+      { success: false, error: 'অ্যাডমিন অ্যাকাউন্ট student_profiles-এ সংরক্ষণ করা যাবে না।' },
+      { status: 403 }
+    );
+  }
+
   try {
     const body = await req.json();
     const fullName = String(body?.fullName || '').trim();

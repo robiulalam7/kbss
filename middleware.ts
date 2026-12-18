@@ -55,6 +55,11 @@ export async function middleware(request: NextRequest) {
       loginUrl.pathname = '/student/login';
       return NextResponse.redirect(loginUrl);
     }
+    if (user.app_metadata?.role === 'admin') {
+      const adminUrl = request.nextUrl.clone();
+      adminUrl.pathname = '/admin';
+      return NextResponse.redirect(adminUrl);
+    }
   }
 
   return supabaseResponse;

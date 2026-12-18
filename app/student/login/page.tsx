@@ -43,6 +43,14 @@ export default function StudentLoginPage() {
         return;
       }
 
+      // Keep admin and student logins separated
+      if (data.user.app_metadata?.role === 'admin') {
+        await supabase.auth.signOut();
+        setError('এটি একটি সুপার অ্যাডমিন অ্যাকাউন্ট! অনুগ্রহ করে /admin/login থেকে অ্যাডমিন প্যানেলে প্রবেশ করুন।');
+        setLoading(false);
+        return;
+      }
+
       router.push('/student');
       router.refresh();
     } catch (err: any) {
