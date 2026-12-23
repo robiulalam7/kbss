@@ -59,6 +59,7 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
       badge: unreadMessages > 0 ? unreadMessages : undefined,
     },
     { href: '/admin/settings', icon: 'fas fa-cogs', label: 'ওয়েবসাইট সেটিংস' },
+    { href: '/admin/admins', icon: 'fas fa-user-shield', label: 'সুপার অ্যাডমিন' },
   ];
 
   const handleLogout = async () => {
