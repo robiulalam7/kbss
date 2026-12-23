@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getPublicServerClient, requireAdminClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
 
 export async function GET() {
   const supabase = getPublicServerClient();
@@ -19,11 +20,14 @@ export async function GET() {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({
-    success: true,
-    data: data?.data ?? null,
-    updatedAt: data?.updated_at ?? null,
-  });
+  return NextResponse.json(
+    {
+      success: true,
+      data: data?.data ?? null,
+      updatedAt: data?.updated_at ?? null,
+    },
+    { headers: { 'Cache-Control': 'no-store, no-cache, must-revalidate' } }
+  );
 }
 
 export async function PUT(req: NextRequest) {

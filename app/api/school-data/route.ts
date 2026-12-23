@@ -12,6 +12,7 @@ import {
 import { StudentResult } from '@/types/school';
 
 export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
 
 export async function GET() {
   const supabase = getPublicServerClient();
@@ -72,20 +73,23 @@ export async function GET() {
       resultsMap[mapped.roll] = mapped;
     }
 
-    return NextResponse.json({
-      success: true,
-      adminWritesEnabled: isAdmin,
-      data: {
-        schoolInfo: settingsRes.data?.data ?? null,
-        notices: (noticesRes.data || []).map(mapNoticeFromDb),
-        teachers: (teachersRes.data || []).map(mapTeacherFromDb),
-        slides: (slidesRes.data || []).map(mapSlideFromDb),
-        ticker: (tickerRes.data || []).map(mapTickerFromDb),
-        results: resultsMap,
-        sscResults: (sscRes.data || []).map(mapSscResultFromDb),
-        gallery: (galleryRes.data || []).map(mapGalleryFromDb),
+    return NextResponse.json(
+      {
+        success: true,
+        adminWritesEnabled: isAdmin,
+        data: {
+          schoolInfo: settingsRes.data?.data ?? null,
+          notices: (noticesRes.data || []).map(mapNoticeFromDb),
+          teachers: (teachersRes.data || []).map(mapTeacherFromDb),
+          slides: (slidesRes.data || []).map(mapSlideFromDb),
+          ticker: (tickerRes.data || []).map(mapTickerFromDb),
+          results: resultsMap,
+          sscResults: (sscRes.data || []).map(mapSscResultFromDb),
+          gallery: (galleryRes.data || []).map(mapGalleryFromDb),
+        },
       },
-    });
+      { headers: { 'Cache-Control': 'no-store, no-cache, must-revalidate' } }
+    );
   } catch (err: any) {
     return NextResponse.json(
       { success: false, error: err?.message || 'Failed to load school data' },

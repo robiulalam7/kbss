@@ -29,6 +29,9 @@ export function getPublicServerClient(): SupabaseClient | null {
 
   return createSupabaseClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
+    global: {
+      fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }),
+    },
   });
 }
 
@@ -44,6 +47,9 @@ export function createAuthServerClient(): SupabaseClient | null {
   const cookieStore = cookies();
 
   return createServerClient(url, key, {
+    global: {
+      fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }),
+    },
     cookies: {
       getAll() {
         return cookieStore.getAll();
