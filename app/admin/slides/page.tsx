@@ -36,6 +36,8 @@ export default function AdminSlidesPage() {
 
   // Ticker form
   const [newTickerText, setNewTickerText] = useState('');
+  const [editingTickerId, setEditingTickerId] = useState<string | number | null>(null);
+  const [editingTickerText, setEditingTickerText] = useState('');
 
   const openAddSlideModal = () => {
     setEditingSlide(null);
@@ -159,6 +161,24 @@ export default function AdminSlidesPage() {
     setNewTickerText('');
   };
 
+  const startEditTicker = (id: string | number, currentText: string) => {
+    setEditingTickerId(id);
+    setEditingTickerText(currentText);
+  };
+
+  const cancelEditTicker = () => {
+    setEditingTickerId(null);
+    setEditingTickerText('');
+  };
+
+  const saveEditTicker = (id: string | number) => {
+    const trimmed = editingTickerText.trim();
+    if (!trimmed) return;
+    updateTickerItem(id, { text: trimmed });
+    setEditingTickerId(null);
+    setEditingTickerText('');
+  };
+
   return (
     <AdminLayout
       title="স্লাইডার ও জরুরি নোটিশ টিকার"
@@ -269,39 +289,101 @@ export default function AdminSlidesPage() {
               <thead>
                 <tr>
                   <th>ঘোষণা টেক্সট</th>
-                  <th>স্ট্যাটাস</th>
-                  <th style={{ width: '100px', textAlign: 'center' }}>অ্যাকশন</th>
+                  <th style={{ width: '140px' }}>স্ট্যাটাস</th>
+                  <th style={{ width: '130px', textAlign: 'center' }}>অ্যাকশন</th>
                 </tr>
               </thead>
               <tbody>
-                {ticker.map((item) => (
-                  <tr key={item.id}>
-                    <td>
-                      <i className="fas fa-star" style={{ color: '#ffc000', marginRight: '8px' }}></i>
-                      <span style={{ fontWeight: 500 }}>{item.text}</span>
-                    </td>
-                    <td>
-                      <button
-                        type="button"
-                        onClick={() => updateTickerItem(item.id, { active: !item.active })}
-                        className={`admin-badge ${item.active ? 'admin-badge-success' : 'admin-badge-neutral'}`}
-                        style={{ border: 'none', cursor: 'pointer' }}
-                      >
-                        {item.active ? 'সক্রিয় (Active)' : 'নিষ্ক্রিয়'}
-                      </button>
-                    </td>
-                    <td style={{ textAlign: 'center' }}>
-                      <button
-                        type="button"
-                        onClick={() => deleteTickerItem(item.id)}
-                        className="btn-action-icon btn-action-delete"
-                        title="মুছুন"
-                      >
-                        <i className="fas fa-trash-alt"></i>
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                {ticker.map((item) => {
+                  const isEditing = editingTickerId === item.id;
+                  return (
+                    <tr key={item.id}>
+                      <td>
+                        {isEditing ? (
+                          <input
+                            type="text"
+                            className="form-control"
+                            value={editingTickerText}
+                            onChange={(e) => setEditingTickerText(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                e.preventDefault();
+                                saveEditTicker(item.id);
+                              } else if (e.key === 'Escape') {
+                                cancelEditTicker();
+                              }
+                            }}
+                            autoFocus
+                            style={{ fontSize: '0.88rem', padding: '6px 10px' }}
+                          />
+                        ) : (
+                          <>
+                            <i className="fas fa-star" style={{ color: '#ffc000', marginRight: '8px' }}></i>
+                            <span style={{ fontWeight: 500 }}>{item.text}</span>
+                          </>
+                        )}
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          onClick={() => updateTickerItem(item.id, { active: !item.active })}
+                          className={`admin-badge ${item.active ? 'admin-badge-success' : 'admin-badge-neutral'}`}
+                          style={{ border: 'none', cursor: 'pointer' }}
+                        >
+                          {item.active ? 'সক্রিয় (Active)' : 'নিষ্ক্রিয়'}
+                        </button>
+                      </td>
+                      <td style={{ textAlign: 'center' }}>
+                        <div style={{ display: 'flex', gap: '6px', justifyContent: 'center' }}>
+                          {isEditing ? (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => saveEditTicker(item.id)}
+                                className="btn-action-icon btn-action-edit"
+                                style={{ background: '#dcfce7', color: '#15803d', borderColor: '#86efac' }}
+                                title="সংরক্ষণ করুন"
+                              >
+                                <i className="fas fa-check"></i>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={cancelEditTicker}
+                                className="btn-action-icon"
+                                title="বাতিল করুন"
+                              >
+                                <i className="fas fa-times"></i>
+                              </button>
+                            </>
+                          ) : (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => startEditTicker(item.id, item.text)}
+                                className="btn-action-icon btn-action-edit"
+                                title="সম্পাদনা করুন"
+                              >
+                                <i className="fas fa-edit"></i>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (confirm('আপনি কি এই জরুরি নোটিশটি মুছে ফেলতে চান?')) {
+                                    deleteTickerItem(item.id);
+                                  }
+                                }}
+                                className="btn-action-icon btn-action-delete"
+                                title="মুছুন"
+                              >
+                                <i className="fas fa-trash-alt"></i>
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
