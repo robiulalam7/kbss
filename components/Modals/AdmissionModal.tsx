@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useSchool } from '@/context/SchoolContext';
 import { AdmissionApplication } from '@/types/school';
 
@@ -9,6 +9,8 @@ export default function AdmissionModal() {
   const [submittedApp, setSubmittedApp] = useState<AdmissionApplication | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const slipRef = useRef<HTMLDivElement>(null);
 
   const [form, setForm] = useState({
     studentNameEn: '',
@@ -38,14 +40,89 @@ export default function AdmissionModal() {
     }
   };
 
+  const handleDownloadPdf = async () => {
+    if (!slipRef.current || !submittedApp) return;
+    setDownloadingPdf(true);
+    try {
+      // Wait for Bangla webfont to finish loading so ligatures render sharply
+      if (typeof document !== 'undefined' && document.fonts?.ready) {
+        await document.fonts.ready;
+      }
+
+      const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+        import('html2canvas'),
+        import('jspdf'),
+      ]);
+
+      const canvas = await html2canvas(slipRef.current, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        logging: false,
+      });
+
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4',
+      });
+
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const margin = 12;
+      const printableWidth = pageWidth - margin * 2;
+      const imgHeight = (canvas.height * printableWidth) / canvas.width;
+
+      // Scale down proportionally if taller than a single A4 page
+      const maxHeight = pageHeight - margin * 2;
+      const finalHeight = imgHeight > maxHeight ? maxHeight : imgHeight;
+      const finalWidth = imgHeight > maxHeight ? (canvas.width * maxHeight) / canvas.height : printableWidth;
+      const xOffset = (pageWidth - finalWidth) / 2;
+
+      pdf.addImage(imgData, 'PNG', xOffset, margin, finalWidth, finalHeight);
+      pdf.save(`${submittedApp.trackingNo}.pdf`);
+    } catch (err) {
+      console.error('PDF generation failed:', err);
+      alert('PDF তৈরি করতে সমস্যা হয়েছে। অনুগ্রহ করে "প্রিন্ট করুন" → Save as PDF ব্যবহার করুন।');
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
+
   const handlePrintSlip = () => {
     window.print();
   };
 
   return (
-    <div className="modal-backdrop active" onClick={closeModal}>
-      <div className="modal-dialog" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '650px' }}>
-        <div className="modal-header">
+    <div className="modal-backdrop active admission-modal-backdrop" onClick={closeModal}>
+      <style jsx global>{`
+        @media print {
+          body * {
+            visibility: hidden !important;
+          }
+          #admissionSlipPreview,
+          #admissionSlipPreview * {
+            visibility: visible !important;
+          }
+          #admissionSlipPreview {
+            position: fixed !important;
+            left: 0 !important;
+            top: 0 !important;
+            width: 100% !important;
+            background: #ffffff !important;
+            padding: 16px !important;
+            margin: 0 !important;
+            z-index: 99999 !important;
+          }
+          .slip-no-print {
+            display: none !important;
+          }
+        }
+      `}</style>
+
+      <div className="modal-dialog" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '680px' }}>
+        <div className="modal-header slip-no-print">
           <div className="modal-title">
             <i className="fas fa-user-plus"></i> ২০২৬ শিক্ষাবর্ষে অনলাইনে ভর্তি আবেদন
           </div>
@@ -58,7 +135,8 @@ export default function AdmissionModal() {
           {!submittedApp ? (
             <>
               <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
-                সঠিক তথ্য দিয়ে নিচের আবেদন ফরমটি পূরণ করুন। আবেদন জমা দেওয়ার পর একটি ট্র্যাকিং রসিদ প্রদান করা হবে।
+                সঠিক তথ্য দিয়ে নিচের আবেদন ফরমটি পূরণ করুন। আবেদন জমা দেওয়ার পর একটি ট্র্যাকিং রসিদ প্রদান করা হবে যা
+                PDF হিসেবে ডাউনলোড করতে পারবেন।
               </p>
               <form onSubmit={handleSubmit}>
                 <div className="form-row">
@@ -218,7 +296,7 @@ export default function AdmissionModal() {
                     </>
                   ) : (
                     <>
-                      <i className="fas fa-check-circle"></i> আবেদন সম্পন্ন করুন ও রসিদ ডাউনলোড করুন
+                      <i className="fas fa-check-circle"></i> আবেদন সম্পন্ন করুন ও রসিদ পান
                     </>
                   )}
                 </button>
@@ -226,85 +304,205 @@ export default function AdmissionModal() {
             </>
           ) : (
             <div id="admissionSlipPreview">
+              {/* Printable & PDF-capturable Official Admission Slip */}
               <div
+                ref={slipRef}
                 style={{
-                  border: '2px dashed var(--primary-red)',
-                  padding: '24px',
+                  border: '2px solid #0f172a',
+                  padding: '28px',
                   borderRadius: '10px',
-                  background: '#f8fafc',
-                  marginTop: '10px',
+                  background: '#ffffff',
+                  color: '#0f172a',
+                  fontFamily: "'Hind Siliguri', 'Poppins', sans-serif",
                 }}
               >
-                <div style={{ textAlign: 'center', borderBottom: '1px solid #e2e8f0', paddingBottom: '14px' }}>
-                  <h3 style={{ margin: 0, color: 'var(--primary-red)' }}>{schoolInfo.schoolNameBn}</h3>
-                  <p style={{ margin: '3px 0', fontSize: '0.85rem', fontWeight: 600 }}>
-                    অনলাইন ভর্তি আবেদন স্বীকৃতিপত্র (২০২৬ সেশন)
-                  </p>
-                  <span
-                    style={{
-                      background: 'var(--accent-gold)',
-                      color: '#000',
-                      padding: '3px 12px',
-                      borderRadius: '4px',
-                      fontSize: '0.82rem',
-                      fontWeight: 700,
-                    }}
-                  >
-                    ট্র্যাকিং নং: {submittedApp.trackingNo}
-                  </span>
-                </div>
-
+                {/* School Header */}
                 <div
                   style={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
-                    gap: '12px',
-                    margin: '18px 0',
-                    fontSize: '0.88rem',
+                    textAlign: 'center',
+                    borderBottom: '2px solid #ea2027',
+                    paddingBottom: '14px',
+                    marginBottom: '18px',
                   }}
                 >
-                  <div>
-                    <strong>শিক্ষার্থীর নাম:</strong> {submittedApp.studentNameBn}
-                  </div>
-                  <div>
-                    <strong>আবেদনকৃত শ্রেণি:</strong> {submittedApp.desiredClass}
-                  </div>
-                  <div>
-                    <strong>পিতার নাম:</strong> {submittedApp.fatherName}
-                  </div>
-                  <div>
-                    <strong>মোবাইল:</strong> {submittedApp.mobile}
-                  </div>
-                  <div>
-                    <strong>আবেদনের সময়:</strong> {submittedApp.submittedAt}
-                  </div>
-                  <div>
-                    <strong>স্ট্যাটাস:</strong>{' '}
-                    <span style={{ color: 'var(--warning-amber)', fontWeight: 600 }}>যাচাই প্রক্রিয়াধীন (Pending)</span>
-                  </div>
-                </div>
-
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textAlign: 'center' }}>
-                  উক্ত ট্র্যাকিং নম্বরটি সংরক্ষণ করুন। মূল সনদপত্র ও পাসপোর্ট সাইজের ২ কপি ছবিসহ ভর্তি পরীক্ষার পূর্বে
-                  বিদ্যালয় অফিসে যোগাযোগ করুন।
-                </p>
-
-                <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', marginTop: '16px' }}>
-                  <button type="button" className="btn-primary-red" onClick={handlePrintSlip}>
-                    <i className="fas fa-print"></i> স্বীকৃতিপত্র প্রিন্ট করুন
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-outline-white"
-                    style={{ background: '#e2e8f0', color: 'var(--navy-slate)', border: 'none' }}
-                    onClick={() => {
-                      setSubmittedApp(null);
-                      closeModal();
+                  <img
+                    src="/assets/images/kbss_logo.png"
+                    alt="KBSS Logo"
+                    crossOrigin="anonymous"
+                    style={{ width: '62px', height: '62px', objectFit: 'contain', margin: '0 auto 8px', display: 'block' }}
+                  />
+                  <h2 style={{ margin: 0, color: '#0f172a', fontSize: '1.35rem', fontWeight: 700 }}>
+                    {schoolInfo.schoolNameBn}
+                  </h2>
+                  <p style={{ margin: '2px 0', fontSize: '0.85rem', color: '#475569' }}>
+                    {schoolInfo.schoolNameEn} | EIIN: {schoolInfo.eiin} | স্থাপিত: {schoolInfo.estYear}
+                  </p>
+                  <p style={{ margin: '2px 0 10px 0', fontSize: '0.8rem', color: '#64748b' }}>
+                    {schoolInfo.village}, {schoolInfo.postOffice}, {schoolInfo.upazila}, {schoolInfo.district}
+                  </p>
+                  <div
+                    style={{
+                      display: 'inline-block',
+                      background: '#0f172a',
+                      color: '#ffc000',
+                      padding: '5px 18px',
+                      borderRadius: '20px',
+                      fontSize: '0.88rem',
+                      fontWeight: 700,
+                      marginBottom: '8px',
                     }}
                   >
-                    বন্ধ করুন
-                  </button>
+                    অনলাইন ভর্তি আবেদন স্বীকৃতিপত্র
+                  </div>
+                  <div style={{ marginTop: '6px' }}>
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        background: '#ffc000',
+                        color: '#0f172a',
+                        padding: '4px 16px',
+                        borderRadius: '6px',
+                        fontSize: '0.96rem',
+                        fontWeight: 700,
+                        letterSpacing: '0.5px',
+                      }}
+                    >
+                      ট্র্যাকিং নং: {submittedApp.trackingNo}
+                    </span>
+                  </div>
                 </div>
+
+                {/* Applicant Details Table */}
+                <table
+                  style={{
+                    width: '100%',
+                    borderCollapse: 'collapse',
+                    fontSize: '0.9rem',
+                    marginBottom: '18px',
+                  }}
+                >
+                  <tbody>
+                    {[
+                      ['শিক্ষার্থীর নাম (বাংলা)', submittedApp.studentNameBn],
+                      ['শিক্ষার্থীর নাম (ইংরেজি)', submittedApp.studentNameEn],
+                      ['আবেদনকৃত শ্রেণি', submittedApp.desiredClass],
+                      ['জন্ম তারিখ', submittedApp.dob],
+                      ['পিতার নাম', submittedApp.fatherName],
+                      ['মাতার নাম', submittedApp.motherName],
+                      ['অভিভাবকের মোবাইল', submittedApp.mobile],
+                      ['পূর্ববর্তী বিদ্যালয়', submittedApp.prevSchool || '—'],
+                      ['স্থায়ী ঠিকানা', submittedApp.address || '—'],
+                      ['আবেদনের সময়', submittedApp.submittedAt],
+                      ['আবেদনের অবস্থা', 'যাচাই প্রক্রিয়াধীন (Pending)'],
+                    ].map(([label, value]) => (
+                      <tr key={label}>
+                        <td
+                          style={{
+                            border: '1px solid #cbd5e1',
+                            padding: '8px 12px',
+                            background: '#f8fafc',
+                            fontWeight: 600,
+                            width: '38%',
+                            color: '#334155',
+                          }}
+                        >
+                          {label}
+                        </td>
+                        <td
+                          style={{
+                            border: '1px solid #cbd5e1',
+                            padding: '8px 12px',
+                            color: '#0f172a',
+                            fontWeight: label === 'শিক্ষার্থীর নাম (বাংলা)' ? 700 : 500,
+                          }}
+                        >
+                          {value}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+
+                {/* Note */}
+                <div
+                  style={{
+                    background: '#fffbeb',
+                    border: '1px solid #fde68a',
+                    borderRadius: '6px',
+                    padding: '10px 14px',
+                    fontSize: '0.78rem',
+                    color: '#92400e',
+                    textAlign: 'center',
+                    marginBottom: '26px',
+                  }}
+                >
+                  উক্ত ট্র্যাকিং নম্বরটি (<strong>{submittedApp.trackingNo}</strong>) সংরক্ষণ করুন। মূল সনদপত্র ও পাসপোর্ট
+                  সাইজের ২ কপি ছবিসহ ভর্তি পরীক্ষার পূর্বে বিদ্যালয় অফিসে যোগাযোগ করুন।
+                </div>
+
+                {/* Signatures */}
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    marginTop: '32px',
+                    paddingTop: '8px',
+                    fontSize: '0.82rem',
+                    color: '#334155',
+                  }}
+                >
+                  <div style={{ textAlign: 'center', borderTop: '1px solid #64748b', paddingTop: '6px', minWidth: '150px' }}>
+                    আবেদনকারী / অভিভাবকের স্বাক্ষর
+                  </div>
+                  <div style={{ textAlign: 'center', borderTop: '1px solid #64748b', paddingTop: '6px', minWidth: '150px' }}>
+                    অফিস কর্তৃপক্ষ / প্রধান শিক্ষক
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons (excluded from PDF & Print) */}
+              <div
+                className="slip-no-print"
+                data-html2canvas-ignore="true"
+                style={{
+                  display: 'flex',
+                  gap: '10px',
+                  justifyContent: 'center',
+                  flexWrap: 'wrap',
+                  marginTop: '18px',
+                }}
+              >
+                <button
+                  type="button"
+                  className="btn-primary-red"
+                  onClick={handleDownloadPdf}
+                  disabled={downloadingPdf}
+                  style={{ background: '#0284c7', borderColor: '#0284c7', opacity: downloadingPdf ? 0.75 : 1 }}
+                >
+                  {downloadingPdf ? (
+                    <>
+                      <i className="fas fa-spinner fa-spin"></i> PDF তৈরি হচ্ছে...
+                    </>
+                  ) : (
+                    <>
+                      <i className="fas fa-file-pdf"></i> PDF ডাউনলোড করুন ({submittedApp.trackingNo}.pdf)
+                    </>
+                  )}
+                </button>
+                <button type="button" className="btn-primary-red" onClick={handlePrintSlip}>
+                  <i className="fas fa-print"></i> প্রিন্ট করুন
+                </button>
+                <button
+                  type="button"
+                  className="btn-outline-white"
+                  style={{ background: '#e2e8f0', color: 'var(--navy-slate)', border: 'none' }}
+                  onClick={() => {
+                    setSubmittedApp(null);
+                    closeModal();
+                  }}
+                >
+                  বন্ধ করুন
+                </button>
               </div>
             </div>
           )}
