@@ -42,7 +42,10 @@ export default function AdmissionModal() {
     desiredClass: '৬ষ্ঠ শ্রেণি (Class 6)',
     dob: '',
     fatherName: '',
+    fatherNameEn: '',
     motherName: '',
+    motherNameEn: '',
+    class5Result: '',
     mobile: '',
     prevSchool: '',
     address: '',
@@ -480,12 +483,12 @@ export default function AdmissionModal() {
                 <div className="form-row">
                   <div className="form-group">
                     <label className="form-label">
-                      পিতার নাম <span style={{ color: 'red' }}>*</span>
+                      পিতার নাম (বাংলায়) <span style={{ color: 'red' }}>*</span>
                     </label>
                     <input
                       type="text"
                       className="form-control"
-                      placeholder="পিতার পূর্ণ নাম"
+                      placeholder="পিতার পূর্ণ নাম (বাংলায়)"
                       value={form.fatherName}
                       onChange={(e) => setForm({ ...form, fatherName: e.target.value })}
                       required
@@ -493,20 +496,62 @@ export default function AdmissionModal() {
                   </div>
                   <div className="form-group">
                     <label className="form-label">
-                      মাতার নাম <span style={{ color: 'red' }}>*</span>
+                      পিতার নাম (ইংরেজিতে ক্যাপিটাল) <span style={{ color: 'red' }}>*</span>
                     </label>
                     <input
                       type="text"
                       className="form-control"
-                      placeholder="মাতার পূর্ণ নাম"
-                      value={form.motherName}
-                      onChange={(e) => setForm({ ...form, motherName: e.target.value })}
+                      placeholder="e.g. MD. DELOWAR HOSSAIN"
+                      value={form.fatherNameEn}
+                      onChange={(e) => setForm({ ...form, fatherNameEn: e.target.value })}
                       required
                     />
                   </div>
                 </div>
 
                 <div className="form-row">
+                  <div className="form-group">
+                    <label className="form-label">
+                      মাতার নাম (বাংলায়) <span style={{ color: 'red' }}>*</span>
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="মাতার পূর্ণ নাম (বাংলায়)"
+                      value={form.motherName}
+                      onChange={(e) => setForm({ ...form, motherName: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">
+                      মাতার নাম (ইংরেজিতে ক্যাপিটাল) <span style={{ color: 'red' }}>*</span>
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="e.g. MST. PARVIN AKTER"
+                      value={form.motherNameEn}
+                      onChange={(e) => setForm({ ...form, motherNameEn: e.target.value })}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group">
+                    <label className="form-label">
+                      ৫ম শ্রেণির ফলাফল (Class 5 Result) <span style={{ color: 'red' }}>*</span>
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="যেমন: GPA 5.00 / উত্তীর্ণ"
+                      value={form.class5Result}
+                      onChange={(e) => setForm({ ...form, class5Result: e.target.value })}
+                      required
+                    />
+                  </div>
                   <div className="form-group">
                     <label className="form-label">
                       অভিভাবকের মোবাইল নম্বর <span style={{ color: 'red' }}>*</span>
@@ -520,16 +565,17 @@ export default function AdmissionModal() {
                       required
                     />
                   </div>
-                  <div className="form-group">
-                    <label className="form-label">পূর্বে অধ্যয়নরত বিদ্যালয়</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      placeholder="পূর্ববর্তী বিদ্যালয়ের নাম"
-                      value={form.prevSchool}
-                      onChange={(e) => setForm({ ...form, prevSchool: e.target.value })}
-                    />
-                  </div>
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label">পূর্বে অধ্যয়নরত বিদ্যালয়</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="পূর্ববর্তী বিদ্যালয়ের নাম"
+                    value={form.prevSchool}
+                    onChange={(e) => setForm({ ...form, prevSchool: e.target.value })}
+                  />
                 </div>
 
                 <div className="form-group">
@@ -661,8 +707,11 @@ export default function AdmissionModal() {
                       ['শিক্ষার্থীর নাম (ইংরেজি)', submittedApp.studentNameEn],
                       ['আবেদনকৃত শ্রেণি', submittedApp.desiredClass],
                       ['জন্ম তারিখ', submittedApp.dob],
-                      ['পিতার নাম', submittedApp.fatherName],
-                      ['মাতার নাম', submittedApp.motherName],
+                      ['পিতার নাম (বাংলা)', submittedApp.fatherName],
+                      ['পিতার নাম (ইংরেজি)', submittedApp.fatherNameEn || '—'],
+                      ['মাতার নাম (বাংলা)', submittedApp.motherName],
+                      ['মাতার নাম (ইংরেজি)', submittedApp.motherNameEn || '—'],
+                      ['৫ম শ্রেণির ফলাফল', submittedApp.class5Result || '—'],
                       ['অভিভাবকের মোবাইল', submittedApp.mobile],
                       ['পূর্ববর্তী বিদ্যালয়', submittedApp.prevSchool || '—'],
                       ['স্থায়ী ঠিকানা', submittedApp.address || '—'],

@@ -68,7 +68,10 @@ export interface AdmissionApplication {
   desiredClass: string;
   dob: string;
   fatherName: string;
+  fatherNameEn?: string;
   motherName: string;
+  motherNameEn?: string;
+  class5Result?: string;
   mobile: string;
   prevSchool: string;
   address: string;

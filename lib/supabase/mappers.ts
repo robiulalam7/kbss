@@ -194,7 +194,10 @@ export function mapAdmissionFromDb(row: any): AdmissionApplication {
     desiredClass: row.desired_class,
     dob: row.dob,
     fatherName: row.father_name,
+    fatherNameEn: row.father_name_en || '',
     motherName: row.mother_name,
+    motherNameEn: row.mother_name_en || '',
+    class5Result: row.class5_result || '',
     mobile: row.mobile,
     prevSchool: row.prev_school || '',
     address: row.address || '',
@@ -212,7 +215,10 @@ export function mapAdmissionToDb(app: Partial<AdmissionApplication>) {
   if (app.desiredClass !== undefined) payload.desired_class = app.desiredClass;
   if (app.dob !== undefined) payload.dob = app.dob;
   if (app.fatherName !== undefined) payload.father_name = app.fatherName;
+  if (app.fatherNameEn !== undefined) payload.father_name_en = app.fatherNameEn;
   if (app.motherName !== undefined) payload.mother_name = app.motherName;
+  if (app.motherNameEn !== undefined) payload.mother_name_en = app.motherNameEn;
+  if (app.class5Result !== undefined) payload.class5_result = app.class5Result;
   if (app.mobile !== undefined) payload.mobile = app.mobile;
   if (app.prevSchool !== undefined) payload.prev_school = app.prevSchool;
   if (app.address !== undefined) payload.address = app.address;

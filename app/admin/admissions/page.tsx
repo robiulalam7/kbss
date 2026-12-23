@@ -275,10 +275,19 @@ export default function AdminAdmissionsPage() {
                     <strong>জন্ম তারিখ:</strong> {viewingApp.dob}
                   </div>
                   <div>
-                    <strong>পিতার নাম:</strong> {viewingApp.fatherName}
+                    <strong>পিতার নাম (বাংলা):</strong> {viewingApp.fatherName}
                   </div>
                   <div>
-                    <strong>মাতার নাম:</strong> {viewingApp.motherName}
+                    <strong>পিতার নাম (ইংরেজি):</strong> {viewingApp.fatherNameEn || '—'}
+                  </div>
+                  <div>
+                    <strong>মাতার নাম (বাংলা):</strong> {viewingApp.motherName}
+                  </div>
+                  <div>
+                    <strong>মাতার নাম (ইংরেজি):</strong> {viewingApp.motherNameEn || '—'}
+                  </div>
+                  <div>
+                    <strong>৫ম শ্রেণির ফলাফল:</strong> {viewingApp.class5Result || '—'}
                   </div>
                   <div>
                     <strong>অভিভাবকের মোবাইল:</strong> {viewingApp.mobile}
