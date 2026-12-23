@@ -6,7 +6,6 @@ import { useSchool } from '@/context/SchoolContext';
 
 export default function Footer() {
   const { schoolInfo, openModal } = useSchool();
-  const { developer } = schoolInfo;
 
   return (
     <footer className="footer-wrap">
@@ -152,46 +151,6 @@ export default function Footer() {
               <span>{schoolInfo.officeHours}</span>
             </div>
           </div>
-
-          {/* Col 5: Developer Section */}
-          <div className="footer-col">
-            <h4> Developer </h4>
-            <div className="dev-profile-card">
-              <div className="dev-header">
-                <div className="dev-avatar-wrap">
-                  <img
-                    id="footerDevPhoto"
-                    src={developer.avatar || '/assets/images/dev_profile.jpg'}
-                    alt={developer.name}
-                    className="dev-avatar-img"
-                  />
-                </div>
-                <div>
-                  <div className="dev-name" id="footerDevName">
-                    {developer.name}
-                  </div>
-                  <div className="dev-role" id="footerDevRole">
-                    {developer.role}
-                  </div>
-                </div>
-              </div>
-
-              <div className="dev-company-badge" id="footerDevCompany">
-                <i className="fas fa-laptop-code"></i> {developer.company}
-              </div>
-
-              <div className="dev-contact-details">
-                <a href={`tel:${developer.phone}`} className="dev-contact-link" id="footerDevPhone">
-                  <i className="fas fa-phone-alt"></i>
-                  <span>{developer.phone}</span>
-                </a>
-                <a href={`mailto:${developer.email}`} className="dev-contact-link" id="footerDevEmail">
-                  <i className="fas fa-envelope"></i>
-                  <span>{developer.email}</span>
-                </a>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Copyright Bar */}
@@ -199,13 +158,6 @@ export default function Footer() {
           <div className="copyright-inner">
             <div>
               © ২০২৬ {schoolInfo.schoolNameBn}। সর্বস্বত্ব সংরক্ষিত। | EIIN: {schoolInfo.eiin} | কেন্দ্র কোড: ৭৮১২
-            </div>
-            <div className="developed-by-credit" id="copyrightDevCredit">
-              <i className="fas fa-code" style={{ color: 'var(--accent-gold)' }}></i> কারিগরি সহায়তা ও ডেভেলপমেন্ট:{' '}
-              <strong style={{ color: '#ffffff' }}>{developer.name}</strong>{' '}
-              <span style={{ color: 'var(--accent-gold)', fontSize: '0.82rem' }}>
-                ({developer.role}, {developer.company})
-              </span>
             </div>
             <div className="copyright-links">
               <Link href="/admin" style={{ color: '#ffc000', fontWeight: 'bold' }}>
