@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useSchool } from '@/context/SchoolContext';
 import { createClient } from '@/lib/supabase/client';
 
@@ -173,6 +174,29 @@ export default function AdminLoginPage() {
             )}
           </button>
         </form>
+
+        <div style={{ marginTop: '18px', borderTop: '1px solid #e2e8f0', paddingTop: '16px' }}>
+          <Link
+            href="/"
+            style={{
+              width: '100%',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              padding: '10px 14px',
+              borderRadius: '8px',
+              border: '1px solid #cbd5e1',
+              background: '#f8fafc',
+              color: '#0f172a',
+              fontSize: '0.9rem',
+              fontWeight: 600,
+              textDecoration: 'none',
+            }}
+          >
+            <i className="fas fa-arrow-left"></i> মূল ওয়েবসাইটে ফিরে যান
+          </Link>
+        </div>
       </div>
     </div>
   );
