@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useSchool } from '@/context/SchoolContext';
-import { createClient } from '@/lib/supabase/client';
+import { createClient, markActiveTabSession } from '@/lib/supabase/client';
 
 export default function StudentLoginPage() {
   const router = useRouter();
@@ -51,6 +51,7 @@ export default function StudentLoginPage() {
         return;
       }
 
+      markActiveTabSession();
       router.push('/student');
       router.refresh();
     } catch (err: any) {

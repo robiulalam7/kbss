@@ -112,7 +112,11 @@ interface SchoolContextType {
 }
 
 import { idbGet, idbSet, idbClear } from '@/lib/idbStorage';
-import { createClient as createSupabaseBrowserClient } from '@/lib/supabase/client';
+import {
+  createClient as createSupabaseBrowserClient,
+  hasActiveTabSession,
+  clearActiveTabSession,
+} from '@/lib/supabase/client';
 
 const SchoolContext = createContext<SchoolContextType | undefined>(undefined);
 
@@ -344,12 +348,27 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
       }
       await loadFromSupabase();
 
-      // Verify live Supabase Auth session for admin writes
+      // Verify live Supabase Auth session (auto-logout if user reopened site in a fresh tab/browser)
       try {
         const supabase = createSupabaseBrowserClient();
+        const isRecoveryPage =
+          typeof window !== 'undefined' &&
+          window.location.pathname.startsWith('/student/reset-password');
+
         const {
           data: { user },
         } = await supabase.auth.getUser();
+
+        if (user && !isRecoveryPage && !hasActiveTabSession()) {
+          await supabase.auth.signOut();
+          setAdminWritesEnabled(false);
+          setCurrentUser(null);
+          if (typeof window !== 'undefined') {
+            localStorage.removeItem(STORAGE_KEYS.AUTH);
+          }
+          return;
+        }
+
         if (user && user.app_metadata?.role === 'admin') {
           const adminSession: UserSession = {
             role: 'superadmin',
@@ -791,6 +810,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logoutUser = async () => {
+    clearActiveTabSession();
     try {
       const supabase = createSupabaseBrowserClient();
       await supabase.auth.signOut();

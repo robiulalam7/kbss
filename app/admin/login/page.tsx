@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useSchool } from '@/context/SchoolContext';
-import { createClient } from '@/lib/supabase/client';
+import { createClient, markActiveTabSession } from '@/lib/supabase/client';
 
 export default function AdminLoginPage() {
   const { loginUser, schoolInfo } = useSchool();
@@ -38,6 +38,7 @@ export default function AdminLoginPage() {
         return;
       }
 
+      markActiveTabSession();
       loginUser('superadmin', data.user.email || email.trim(), 'সুপার অ্যাডমিনিস্ট্রেটর');
       window.location.href = '/admin';
     } catch {

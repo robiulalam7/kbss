@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useSchool } from '@/context/SchoolContext';
-import { createClient } from '@/lib/supabase/client';
+import { createClient, clearActiveTabSession } from '@/lib/supabase/client';
 import { StudentProfile, StudentResult, StudyResource } from '@/types/school';
 
 const CLASS_OPTIONS = [
@@ -185,6 +185,7 @@ export default function StudentDashboardPage() {
   };
 
   const handleLogout = async () => {
+    clearActiveTabSession();
     const supabase = createClient();
     await supabase.auth.signOut();
     router.push('/student/login');

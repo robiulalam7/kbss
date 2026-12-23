@@ -56,9 +56,13 @@ export function createAuthServerClient(): SupabaseClient | null {
       },
       setAll(cookiesToSet) {
         try {
-          cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options)
-          );
+          cookiesToSet.forEach(({ name, value, options }) => {
+            // Strip persistent expiry so auth cookies become session-only cookies
+            const sessionOptions = { ...options };
+            delete sessionOptions.maxAge;
+            delete sessionOptions.expires;
+            cookieStore.set(name, value, sessionOptions);
+          });
         } catch {
           // Called from a Server Component where cookies are read-only;
           // middleware handles session refresh.

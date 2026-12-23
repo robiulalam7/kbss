@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useSchool } from '@/context/SchoolContext';
-import { createClient } from '@/lib/supabase/client';
+import { createClient, markActiveTabSession } from '@/lib/supabase/client';
 
 const CLASS_OPTIONS = [
   '৬ষ্ঠ শ্রেণি',
@@ -88,6 +88,7 @@ export default function StudentRegisterPage() {
           return;
         }
 
+        markActiveTabSession();
         router.push('/student');
         router.refresh();
         return;
