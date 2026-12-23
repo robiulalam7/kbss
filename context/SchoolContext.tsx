@@ -80,6 +80,7 @@ interface SchoolContextType {
 
   gallery: GalleryItem[];
   addGalleryItem: (item: Omit<GalleryItem, 'id'>) => void;
+  updateGalleryItem: (id: string | number, item: Partial<GalleryItem>) => void;
   deleteGalleryItem: (id: string | number) => void;
 
   messages: ContactMessage[];
@@ -700,6 +701,15 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
     syncApi('/api/gallery', { method: 'POST', body: JSON.stringify(newItem) });
   };
 
+  const updateGalleryItem = (id: string | number, itemData: Partial<GalleryItem>) => {
+    setGallery((prev) => {
+      const updated = prev.map((g) => (g.id === id ? { ...g, ...itemData } : g));
+      safeSetItem(STORAGE_KEYS.GALLERY, JSON.stringify(updated));
+      return updated;
+    });
+    syncApi('/api/gallery', { method: 'PATCH', body: JSON.stringify({ id: String(id), ...itemData }) });
+  };
+
   const deleteGalleryItem = (id: string | number) => {
     setGallery((prev) => {
       const updated = prev.filter((g) => g.id !== id);
@@ -847,6 +857,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
         deleteAdmission,
         gallery,
         addGalleryItem,
+        updateGalleryItem,
         deleteGalleryItem,
         messages,
         sendMessage,

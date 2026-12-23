@@ -12,9 +12,10 @@ const STORAGE_BUCKET = 'kbss-media';
 const MAX_VIDEO_BYTES = 50 * 1024 * 1024; // 50 MB
 
 export default function AdminGalleryPage() {
-  const { gallery, addGalleryItem, deleteGalleryItem } = useSchool();
+  const { gallery, addGalleryItem, updateGalleryItem, deleteGalleryItem } = useSchool();
   const [filter, setFilter] = useState<'all' | 'campus' | 'lab' | 'sports' | 'video'>('all');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingItem, setEditingItem] = useState<GalleryItem | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
@@ -32,6 +33,7 @@ export default function AdminGalleryPage() {
   });
 
   const openModal = (initialType: 'image' | 'video' = 'image') => {
+    setEditingItem(null);
     setUploadStats(null);
     setUploadError(null);
     setShowUrlInput(false);
@@ -41,6 +43,21 @@ export default function AdminGalleryPage() {
       category: 'campus',
       mediaType: initialType,
       image: initialType === 'image' ? '/assets/images/building1.jpg' : '',
+    });
+    setIsModalOpen(true);
+  };
+
+  const openEditModal = (item: GalleryItem) => {
+    setEditingItem(item);
+    setUploadStats(null);
+    setUploadError(null);
+    setShowUrlInput(false);
+    setForm({
+      title: item.title,
+      caption: item.caption || '',
+      category: item.category,
+      mediaType: item.mediaType === 'video' ? 'video' : 'image',
+      image: item.image,
     });
     setIsModalOpen(true);
   };
@@ -153,13 +170,19 @@ export default function AdminGalleryPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.title.trim() || !form.image.trim() || isUploading) return;
-    addGalleryItem({
+    const payload = {
       title: form.title.trim(),
       caption: form.caption.trim(),
       category: form.category,
       mediaType: form.mediaType,
       image: form.image.trim(),
-    });
+    };
+    if (editingItem) {
+      updateGalleryItem(editingItem.id, payload);
+    } else {
+      addGalleryItem(payload);
+    }
+    setEditingItem(null);
     setIsModalOpen(false);
   };
 
@@ -286,7 +309,15 @@ export default function AdminGalleryPage() {
                 <div style={{ padding: '14px' }}>
                   <h4 style={{ margin: '0 0 4px 0', fontSize: '0.95rem', color: '#0f172a' }}>{item.title}</h4>
                   <p style={{ margin: '0 0 12px 0', fontSize: '0.8rem', color: '#64748b' }}>{item.caption}</p>
-                  <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+                    <button
+                      type="button"
+                      className="btn-action-icon btn-action-edit"
+                      onClick={() => openEditModal(item)}
+                      title="শিরোনাম ও ক্যাপশন সম্পাদনা করুন"
+                    >
+                      <i className="fas fa-edit"></i>
+                    </button>
                     <button
                       type="button"
                       className="btn-action-icon btn-action-delete"
@@ -313,8 +344,12 @@ export default function AdminGalleryPage() {
           <div className="admin-modal-card" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '600px' }}>
             <div className="admin-card-header">
               <div className="admin-card-title">
-                <i className={form.mediaType === 'video' ? 'fas fa-video' : 'fas fa-camera'} style={{ color: '#ea2027' }}></i>{' '}
-                {form.mediaType === 'video' ? 'গ্যালারিতে ভিডিও যোগ করুন' : 'গ্যালারিতে ছবি যোগ করুন'}
+                <i className={editingItem ? 'fas fa-edit' : form.mediaType === 'video' ? 'fas fa-video' : 'fas fa-camera'} style={{ color: '#ea2027' }}></i>{' '}
+                {editingItem
+                  ? `${form.mediaType === 'video' ? 'ভিডিও' : 'ছবি'}র তথ্য সম্পাদনা করুন`
+                  : form.mediaType === 'video'
+                    ? 'গ্যালারিতে ভিডিও যোগ করুন'
+                    : 'গ্যালারিতে ছবি যোগ করুন'}
               </div>
               <button
                 type="button"

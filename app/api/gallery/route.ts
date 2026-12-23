@@ -40,6 +40,30 @@ export async function POST(req: NextRequest) {
   }
 }
 
+export async function PATCH(req: NextRequest) {
+  const { supabase, errorResponse } = await requireAdminClient();
+  if (errorResponse || !supabase) return errorResponse!;
+  try {
+    const { id, ...updates } = await req.json();
+    if (id === undefined || id === null || String(id).trim() === '') {
+      return NextResponse.json({ success: false, error: 'Gallery item id is required' }, { status: 400 });
+    }
+    const { data, error } = await supabase
+      .from('gallery_items')
+      .update(mapGalleryToDb(updates))
+      .eq('id', String(id))
+      .select('*')
+      .single();
+
+    if (error) {
+      return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+    }
+    return NextResponse.json({ success: true, data: mapGalleryFromDb(data) });
+  } catch (err: any) {
+    return NextResponse.json({ success: false, error: err?.message || 'Invalid payload' }, { status: 400 });
+  }
+}
+
 export async function DELETE(req: NextRequest) {
   const { supabase, errorResponse } = await requireAdminClient();
   if (errorResponse || !supabase) return errorResponse!;
