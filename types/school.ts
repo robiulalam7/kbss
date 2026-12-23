@@ -102,6 +102,7 @@ export interface GalleryItem {
   caption: string;
   image: string;
   category: 'campus' | 'lab' | 'sports';
+  mediaType?: 'image' | 'video';
 }
 
 export interface SchoolInfo {

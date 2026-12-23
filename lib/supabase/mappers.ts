@@ -228,6 +228,7 @@ export function mapGalleryFromDb(row: any): GalleryItem {
     caption: row.caption || '',
     image: row.image,
     category: row.category,
+    mediaType: row.media_type === 'video' ? 'video' : 'image',
   };
 }
 
@@ -238,6 +239,7 @@ export function mapGalleryToDb(item: Partial<GalleryItem>) {
   if (item.caption !== undefined) payload.caption = item.caption;
   if (item.image !== undefined) payload.image = item.image;
   if (item.category !== undefined) payload.category = item.category;
+  if (item.mediaType !== undefined) payload.media_type = item.mediaType;
   return payload;
 }
 

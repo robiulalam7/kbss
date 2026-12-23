@@ -2,12 +2,17 @@
 
 import React, { useState } from 'react';
 import { useSchool } from '@/context/SchoolContext';
+import { getYouTubeThumbnail, isVideoUrl } from '@/lib/mediaUtils';
 
 export default function GallerySection() {
   const { gallery, openModal } = useSchool();
-  const [filter, setFilter] = useState<'all' | 'campus' | 'lab' | 'sports'>('all');
+  const [filter, setFilter] = useState<'all' | 'campus' | 'lab' | 'sports' | 'video'>('all');
 
-  const filteredItems = gallery.filter((item) => filter === 'all' || item.category === filter);
+  const filteredItems = gallery.filter((item) => {
+    if (filter === 'all') return true;
+    if (filter === 'video') return item.mediaType === 'video' || isVideoUrl(item.image);
+    return item.category === filter;
+  });
 
   return (
     <section className="section-padding gallery-section" id="gallery">
@@ -25,7 +30,13 @@ export default function GallerySection() {
             className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
             onClick={() => setFilter('all')}
           >
-            সকল ছবি
+            সকল মিডিয়া
+          </button>
+          <button
+            className={`filter-btn ${filter === 'video' ? 'active' : ''}`}
+            onClick={() => setFilter('video')}
+          >
+            <i className="fas fa-video" style={{ marginRight: '5px' }}></i> ভিডিও
           </button>
           <button
             className={`filter-btn ${filter === 'campus' ? 'active' : ''}`}
@@ -48,29 +59,69 @@ export default function GallerySection() {
         </div>
 
         <div className="gallery-grid">
-          {filteredItems.map((item) => (
-            <div
-              key={item.id}
-              className="gallery-item"
-              data-category={item.category}
-              onClick={() => openModal('lightbox', item)}
-              style={{ cursor: 'pointer' }}
-            >
-              <img
-                src={item.image}
-                alt={item.title}
-                className="gallery-thumb"
-                style={item.image.includes('logo') ? { objectFit: 'contain', background: '#fff', padding: '14px' } : {}}
-              />
-              <div className="gallery-overlay">
-                <div className="gallery-overlay-icon">
-                  <i className="fas fa-search-plus"></i>
+          {filteredItems.map((item) => {
+            const isVideo = item.mediaType === 'video' || isVideoUrl(item.image);
+            const ytThumb = isVideo ? getYouTubeThumbnail(item.image) : null;
+
+            return (
+              <div
+                key={item.id}
+                className="gallery-item"
+                data-category={item.category}
+                onClick={() => openModal('lightbox', { ...item, mediaType: isVideo ? 'video' : 'image' })}
+                style={{ cursor: 'pointer', position: 'relative' }}
+              >
+                {isVideo ? (
+                  ytThumb ? (
+                    <img src={ytThumb} alt={item.title} className="gallery-thumb" />
+                  ) : (
+                    <video
+                      src={item.image}
+                      muted
+                      preload="metadata"
+                      className="gallery-thumb"
+                      style={{ objectFit: 'cover', background: '#0f172a' }}
+                    />
+                  )
+                ) : (
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="gallery-thumb"
+                    style={item.image.includes('logo') ? { objectFit: 'contain', background: '#fff', padding: '14px' } : {}}
+                  />
+                )}
+
+                {isVideo && (
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: '10px',
+                      right: '10px',
+                      background: '#ea2027',
+                      color: '#ffffff',
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      padding: '3px 9px',
+                      borderRadius: '4px',
+                      zIndex: 2,
+                      boxShadow: '0 2px 8px rgba(0,0,0,0.35)',
+                    }}
+                  >
+                    <i className="fas fa-play" style={{ marginRight: '4px' }}></i> ভিডিও
+                  </span>
+                )}
+
+                <div className="gallery-overlay">
+                  <div className="gallery-overlay-icon">
+                    <i className={isVideo ? 'fas fa-play' : 'fas fa-search-plus'}></i>
+                  </div>
+                  <h4>{item.title}</h4>
+                  <p>{item.caption}</p>
                 </div>
-                <h4>{item.title}</h4>
-                <p>{item.caption}</p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
