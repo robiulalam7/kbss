@@ -27,12 +27,8 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
   } = useSchool();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  // Server middleware enforces Supabase Auth for /admin; refresh user check is handled in SchoolContext.
-  useEffect(() => {
-    if (adminWritesEnabled === false) {
-      router.replace('/admin/login');
-    }
-  }, [adminWritesEnabled, router]);
+  // Server middleware (middleware.ts) enforces Supabase Auth for all /admin/* routes.
+  // Do NOT redirect client-side on transient adminWritesEnabled state (causes login bounce).
 
   const pendingAdmissions = admissions.filter((a) => a.status === 'Pending').length;
   const unreadMessages = messages.filter((m) => !m.isRead).length;

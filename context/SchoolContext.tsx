@@ -207,7 +207,9 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
       const json = await res.json();
       if (!json?.success || !json.data) return;
 
-      setAdminWritesEnabled(Boolean(json.adminWritesEnabled));
+      if (json.adminWritesEnabled === true) {
+        setAdminWritesEnabled(true);
+      }
       const d = json.data;
       if (d.schoolInfo && d.schoolInfo.schoolNameBn) {
         setSchoolInfo(d.schoolInfo);

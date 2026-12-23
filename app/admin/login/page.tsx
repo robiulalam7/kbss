@@ -41,8 +41,8 @@ export default function AdminLoginPage() {
       }
 
       loginUser('superadmin', data.user.email || email.trim(), 'সুপার অ্যাডমিনিস্ট্রেটর');
-      router.push('/admin');
-      router.refresh();
+      // Full navigation ensures fresh Supabase Auth cookies reach middleware & SchoolContext immediately
+      window.location.href = '/admin';
     } catch (err: any) {
       setError(err?.message || 'লগইন করতে সমস্যা হয়েছে।');
       setLoading(false);
