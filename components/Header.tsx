@@ -242,11 +242,6 @@ export default function Header() {
                 <i className="fas fa-envelope"></i> যোগাযোগ
               </a>
             </li>
-            <li className="nav-item">
-              <Link href="/admin" className="nav-link" style={{ color: '#ffc000', fontWeight: 'bold' }}>
-                <i className="fas fa-cogs"></i> সুপার অ্যাডমিন
-              </Link>
-            </li>
           </ul>
 
           <div className="nav-right-actions">

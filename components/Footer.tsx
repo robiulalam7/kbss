@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import { useSchool } from '@/context/SchoolContext';
 
 export default function Footer() {
@@ -165,14 +164,9 @@ export default function Footer() {
 
         {/* Copyright Bar */}
         <div className="copyright-bar">
-          <div className="copyright-inner">
+          <div className="copyright-inner" style={{ justifyContent: 'center', textAlign: 'center' }}>
             <div>
               © ২০২৬ {schoolInfo.schoolNameBn}। সর্বস্বত্ব সংরক্ষিত। | EIIN: {schoolInfo.eiin} | কেন্দ্র কোড: ৭৮১২
-            </div>
-            <div className="copyright-links">
-              <Link href="/admin" style={{ color: '#ffc000', fontWeight: 'bold' }}>
-                <i className="fas fa-lock"></i> সুপার অ্যাডমিন প্যানেল
-              </Link>
             </div>
           </div>
         </div>
