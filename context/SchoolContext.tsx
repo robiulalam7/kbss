@@ -355,7 +355,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
             role: 'superadmin',
             username: user.email || 'admin',
             name: 'সুপার অ্যাডমিনিস্ট্রেটর',
-            avatar: '/assets/images/dev_profile.jpg',
+            avatar: '/assets/images/kbss_logo.png',
           };
           setCurrentUser(adminSession);
           safeSetItem(STORAGE_KEYS.AUTH, JSON.stringify(adminSession));
@@ -768,7 +768,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
       role,
       username,
       name: name || (role === 'superadmin' ? 'Super Administrator' : role === 'teacher' ? 'সহকারী শিক্ষক' : 'শিক্ষার্থী'),
-      avatar: role === 'superadmin' ? '/assets/images/dev_profile.jpg' : '/assets/images/headmaster.jpg',
+      avatar: role === 'superadmin' ? '/assets/images/kbss_logo.png' : '/assets/images/headmaster.jpg',
     };
     setCurrentUser(user);
     if (role === 'superadmin') {

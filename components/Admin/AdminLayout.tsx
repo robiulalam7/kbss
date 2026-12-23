@@ -106,9 +106,9 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
         <div className="admin-sidebar-footer">
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <img
-              src="/assets/images/dev_profile.jpg"
-              alt="Admin"
-              style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '1px solid #ffc000' }}
+              src="/assets/images/kbss_logo.png"
+              alt="KBSS Logo"
+              style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'contain', background: '#ffffff', padding: '2px', border: '1px solid #ffc000' }}
             />
             <div>
               <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#fff' }}>Super Admin</div>
