@@ -63,6 +63,9 @@ export default function Header() {
                   <i className="fas fa-envelope"></i>
                 </a>
               </div>
+              <Link href="/admin" className="portal-quick-btn" style={{ background: '#ffc000', color: '#0f172a', fontWeight: 'bold' }}>
+                <i className="fas fa-user-shield"></i> সুপার অ্যাডমিন প্যানেল
+              </Link>
               <button className="lang-toggle-btn" id="langToggleBtn" onClick={toggleLang} title="Change Language">
                 {lang === 'bn' ? 'English' : 'বাংলা'}
               </button>
@@ -251,19 +254,6 @@ export default function Header() {
               }}
             >
               <i className="fas fa-user-graduate"></i> শিক্ষার্থী পোর্টাল
-            </Link>
-            <Link
-              href="/admin"
-              className="portal-quick-btn"
-              style={{
-                background: '#ffc000',
-                color: '#0f172a',
-                fontWeight: 'bold',
-                padding: '6px 12px',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              <i className="fas fa-user-shield"></i> সুপার অ্যাডমিন প্যানেল
             </Link>
             <button
               className="nav-search-trigger"
