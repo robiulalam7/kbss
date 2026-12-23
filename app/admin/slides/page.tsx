@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import AdminLayout from '@/components/Admin/AdminLayout';
 import { useSchool } from '@/context/SchoolContext';
-import { HeroSlide, TickerItem } from '@/types/school';
+import { HeroSlide } from '@/types/school';
+import { compressImage, formatKB } from '@/lib/imageUtils';
 
 export default function AdminSlidesPage() {
   const { slides, addSlide, updateSlide, deleteSlide, ticker, addTickerItem, updateTickerItem, deleteTickerItem } =
@@ -12,6 +13,14 @@ export default function AdminSlidesPage() {
   // Slide Modal State
   const [isSlideModalOpen, setIsSlideModalOpen] = useState(false);
   const [editingSlide, setEditingSlide] = useState<HeroSlide | null>(null);
+
+  // Banner upload state
+  const slideFileInputRef = useRef<HTMLInputElement>(null);
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
+  const [isDragOver, setIsDragOver] = useState(false);
+  const [uploadStats, setUploadStats] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [showUrlInput, setShowUrlInput] = useState(false);
 
   const [slideForm, setSlideForm] = useState({
     tag: '',
@@ -30,6 +39,9 @@ export default function AdminSlidesPage() {
 
   const openAddSlideModal = () => {
     setEditingSlide(null);
+    setUploadStats(null);
+    setUploadError(null);
+    setShowUrlInput(false);
     setSlideForm({
       tag: 'স্থাপিত: ১৯৪৭ খ্রি. | কুমিল্লা সদর দক্ষিণ',
       titlePrefix: 'জ্ঞানের আলোয় আলোকিত হোক',
@@ -46,6 +58,9 @@ export default function AdminSlidesPage() {
 
   const openEditSlideModal = (slide: HeroSlide) => {
     setEditingSlide(slide);
+    setUploadStats(null);
+    setUploadError(null);
+    setShowUrlInput(false);
     setSlideForm({
       tag: slide.tag,
       titlePrefix: slide.titlePrefix,
@@ -60,9 +75,74 @@ export default function AdminSlidesPage() {
     setIsSlideModalOpen(true);
   };
 
+  const handleBannerFile = async (file: File) => {
+    setUploadError(null);
+    setUploadStats(null);
+
+    if (!file.type.startsWith('image/')) {
+      setUploadError('অনুগ্রহ করে শুধুমাত্র ছবি ফাইল (JPG, PNG, WebP) নির্বাচন করুন।');
+      return;
+    }
+
+    setIsUploadingImage(true);
+    try {
+      // Optimize for crisp widescreen hero banner while keeping size lightweight for Supabase/Vercel
+      const compressed = await compressImage(file, {
+        maxWidth: 1600,
+        maxHeight: 900,
+        quality: 0.85,
+      });
+
+      const blobRes = await fetch(compressed.dataUrl);
+      const blob = await blobRes.blob();
+      const baseName = file.name.replace(/\.[^/.]+$/, '') || 'slider';
+      const uploadFile = new File([blob], `slider_${baseName}.jpg`, { type: 'image/jpeg' });
+
+      const formData = new FormData();
+      formData.append('file', uploadFile);
+
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const json = await res.json().catch(() => null);
+
+      if (!res.ok || !json?.success || !json?.url) {
+        setUploadError(json?.error || 'Supabase Storage-এ ছবি আপলোড ব্যর্থ হয়েছে।');
+        return;
+      }
+
+      setSlideForm((prev) => ({ ...prev, image: json.url }));
+      setUploadStats(
+        `আপলোড সফল! আসল: ${formatKB(compressed.originalSizeKB)} → অপ্টিমাইজড: ${formatKB(compressed.compressedSizeKB)}`
+      );
+    } catch (err: any) {
+      setUploadError(err?.message || 'ছবি প্রসেস বা আপলোড করতে সমস্যা হয়েছে।');
+    } finally {
+      setIsUploadingImage(false);
+    }
+  };
+
+  const handleSlideFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      handleBannerFile(file);
+    }
+    e.target.value = '';
+  };
+
+  const handleSlideDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragOver(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) {
+      handleBannerFile(file);
+    }
+  };
+
   const handleSlideSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!slideForm.titlePrefix) return;
+    if (!slideForm.titlePrefix || isUploadingImage) return;
 
     if (editingSlide) {
       updateSlide(editingSlide.id, slideForm);
@@ -284,49 +364,178 @@ export default function AdminSlidesPage() {
                   </div>
                 </div>
 
-                <div style={{ marginBottom: '14px' }}>
-                  <label className="form-label">স্লাইড ছবির লিঙ্ক বা পাথ</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    value={slideForm.image}
-                    onChange={(e) => setSlideForm({ ...slideForm, image: e.target.value })}
-                    required
-                  />
-                  <div style={{ display: 'flex', gap: '6px', marginTop: '6px', flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: '0.74rem', color: '#64748b' }}>প্রিসেট ছবি:</span>
-                    <button
-                      type="button"
-                      className="btn-admin-outline"
-                      style={{ padding: '2px 8px', fontSize: '0.72rem' }}
-                      onClick={() => setSlideForm({ ...slideForm, image: '/assets/images/building1.jpg' })}
+                {/* Slider Banner Upload from Device (drag & drop + Supabase Storage) */}
+                <div style={{ marginBottom: '16px' }}>
+                  <label className="form-label" style={{ fontWeight: 600 }}>
+                    <i className="fas fa-image" style={{ color: '#ea2027', marginRight: '6px' }}></i>
+                    স্লাইডার ব্যানার ছবি (ডিভাইস থেকে আপলোড করুন) <span style={{ color: 'red' }}>*</span>
+                  </label>
+
+                  <div
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setIsDragOver(true);
+                    }}
+                    onDragLeave={() => setIsDragOver(false)}
+                    onDrop={handleSlideDrop}
+                    style={{
+                      border: isDragOver ? '2px dashed #ea2027' : '1px solid #cbd5e1',
+                      background: isDragOver ? '#fef2f2' : '#f8fafc',
+                      borderRadius: '10px',
+                      padding: '12px',
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    {/* Live wide banner preview */}
+                    <div
+                      style={{
+                        position: 'relative',
+                        width: '100%',
+                        height: '150px',
+                        borderRadius: '8px',
+                        overflow: 'hidden',
+                        marginBottom: '12px',
+                        background: '#e2e8f0',
+                        border: '1px solid #e2e8f0',
+                      }}
                     >
-                      প্রধান ভবন
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-admin-outline"
-                      style={{ padding: '2px 8px', fontSize: '0.72rem' }}
-                      onClick={() => setSlideForm({ ...slideForm, image: '/assets/images/gate.jpg' })}
-                    >
-                      প্রবেশ তোরণ
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-admin-outline"
-                      style={{ padding: '2px 8px', fontSize: '0.72rem' }}
-                      onClick={() => setSlideForm({ ...slideForm, image: '/assets/images/building2.jpg' })}
-                    >
-                      ২য় ভবন ও মাঠ
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-admin-outline"
-                      style={{ padding: '2px 8px', fontSize: '0.72rem' }}
-                      onClick={() => setSlideForm({ ...slideForm, image: '/assets/images/hero-lab.jpg' })}
-                    >
-                      ডিজিটাল ল্যাব
-                    </button>
+                      <img
+                        src={slideForm.image || '/assets/images/building1.jpg'}
+                        alt="Slider preview"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = '/assets/images/building1.jpg';
+                        }}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                      />
+                      {isUploadingImage && (
+                        <div
+                          style={{
+                            position: 'absolute',
+                            inset: 0,
+                            background: 'rgba(15, 23, 42, 0.65)',
+                            color: '#ffffff',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontSize: '0.85rem',
+                            fontWeight: 600,
+                          }}
+                        >
+                          <i className="fas fa-spinner fa-spin" style={{ fontSize: '1.6rem', marginBottom: '6px' }}></i>
+                          ছবি অপ্টিমাইজ ও Supabase-এ আপলোড হচ্ছে...
+                        </div>
+                      )}
+                    </div>
+
+                    <input
+                      ref={slideFileInputRef}
+                      type="file"
+                      accept="image/png,image/jpeg,image/jpg,image/webp"
+                      onChange={handleSlideFileChange}
+                      style={{ display: 'none' }}
+                    />
+
+                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+                      <button
+                        type="button"
+                        className="btn-admin-primary"
+                        disabled={isUploadingImage}
+                        onClick={() => slideFileInputRef.current?.click()}
+                        style={{ padding: '7px 14px', fontSize: '0.84rem' }}
+                      >
+                        <i className="fas fa-cloud-upload-alt"></i> ডিভাইস থেকে ছবি আপলোড করুন
+                      </button>
+
+                      <button
+                        type="button"
+                        className="btn-admin-outline"
+                        onClick={() => setShowUrlInput(!showUrlInput)}
+                        style={{ padding: '7px 12px', fontSize: '0.8rem' }}
+                      >
+                        <i className="fas fa-link"></i> {showUrlInput ? 'লিঙ্ক লুকান' : 'ছবির URL দিন'}
+                      </button>
+                    </div>
+
+                    {uploadStats && (
+                      <div
+                        style={{
+                          marginTop: '10px',
+                          background: '#dcfce7',
+                          color: '#15803d',
+                          padding: '6px 10px',
+                          borderRadius: '6px',
+                          fontSize: '0.78rem',
+                          fontWeight: 600,
+                        }}
+                      >
+                        <i className="fas fa-check-circle" style={{ marginRight: '5px' }}></i>
+                        {uploadStats}
+                      </div>
+                    )}
+
+                    {uploadError && (
+                      <div
+                        style={{
+                          marginTop: '10px',
+                          background: '#fee2e2',
+                          color: '#b91c1c',
+                          padding: '6px 10px',
+                          borderRadius: '6px',
+                          fontSize: '0.78rem',
+                          fontWeight: 600,
+                        }}
+                      >
+                        <i className="fas fa-exclamation-circle" style={{ marginRight: '5px' }}></i>
+                        {uploadError}
+                      </div>
+                    )}
+
+                    {showUrlInput && (
+                      <input
+                        type="text"
+                        className="form-control"
+                        placeholder="https://... বা /assets/images/..."
+                        value={slideForm.image}
+                        onChange={(e) => setSlideForm({ ...slideForm, image: e.target.value })}
+                        style={{ marginTop: '10px', fontSize: '0.84rem' }}
+                        required
+                      />
+                    )}
+
+                    <div style={{ display: 'flex', gap: '6px', marginTop: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+                      <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 600 }}>প্রিসেট ছবি:</span>
+                      {[
+                        { label: 'প্রধান ভবন', path: '/assets/images/building1.jpg' },
+                        { label: 'প্রবেশ তোরণ', path: '/assets/images/gate.jpg' },
+                        { label: '২য় ভবন ও মাঠ', path: '/assets/images/building2.jpg' },
+                        { label: 'ডিজিটাল ল্যাব', path: '/assets/images/hero-lab.jpg' },
+                      ].map((preset) => (
+                        <button
+                          key={preset.path}
+                          type="button"
+                          className="btn-admin-outline"
+                          style={{
+                            padding: '2px 8px',
+                            fontSize: '0.72rem',
+                            background: slideForm.image === preset.path ? '#fee2e2' : '#ffffff',
+                            borderColor: slideForm.image === preset.path ? '#ea2027' : '#cbd5e1',
+                            color: slideForm.image === preset.path ? '#ea2027' : '#334155',
+                          }}
+                          onClick={() => {
+                            setSlideForm({ ...slideForm, image: preset.path });
+                            setUploadStats(null);
+                            setUploadError(null);
+                          }}
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '6px' }}>
+                      <i className="fas fa-info-circle"></i> ছবিটি এখানে ড্র্যাগ করেও ছাড়তে পারেন। ওয়াইডস্ক্রিন (১৬:৯) ছবি সবচেয়ে ভালো দেখাবে।
+                    </div>
                   </div>
                 </div>
 
@@ -365,7 +574,12 @@ export default function AdminSlidesPage() {
                   <button type="button" className="btn-admin-outline" onClick={() => setIsSlideModalOpen(false)}>
                     বাতিল
                   </button>
-                  <button type="submit" className="btn-admin-primary">
+                  <button
+                    type="submit"
+                    className="btn-admin-primary"
+                    disabled={isUploadingImage}
+                    style={{ opacity: isUploadingImage ? 0.65 : 1 }}
+                  >
                     <i className="fas fa-save"></i> সংরক্ষণ করুন
                   </button>
                 </div>
