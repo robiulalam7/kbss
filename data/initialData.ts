@@ -28,8 +28,8 @@ export const initialSchoolInfo: SchoolInfo = {
   officeHours: 'রবি-বৃহস্পতি: সকাল ৯:০০ - বিকাল ৪:০০ (শুক্র ও শনি বন্ধ)',
   mapEmbedUrl:
     'https://maps.google.com/maps?q=Kali+Bazar+Secondary+School,+Monipur,+Kalir+Bazar,+Cumilla&t=&z=16&ie=UTF8&iwloc=&output=embed',
-  facebookUrl: 'https://facebook.com',
-  youtubeUrl: 'https://youtube.com',
+  facebookUrl: '#',
+  youtubeUrl: '#',
   stats: {
     est: '1947',
     students: '680+',

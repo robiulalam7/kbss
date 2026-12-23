@@ -31,10 +31,20 @@ export default function Footer() {
               শৃঙ্খলা ও আধুনিক প্রযুক্তিনির্ভর পাঠদানের মাধ্যমে আমরা গড়ে তুলছি আগামীর যোগ্য নেতৃত্ব।
             </p>
             <div className="footer-socials">
-              <a href={schoolInfo.facebookUrl} target="_blank" rel="noopener noreferrer" title="Facebook">
+              <a
+                href={schoolInfo.facebookUrl && schoolInfo.facebookUrl !== '#' ? schoolInfo.facebookUrl : '#'}
+                target={schoolInfo.facebookUrl && schoolInfo.facebookUrl !== '#' ? '_blank' : undefined}
+                rel={schoolInfo.facebookUrl && schoolInfo.facebookUrl !== '#' ? 'noopener noreferrer' : undefined}
+                title="Facebook"
+              >
                 <i className="fab fa-facebook-f"></i>
               </a>
-              <a href={schoolInfo.youtubeUrl} target="_blank" rel="noopener noreferrer" title="YouTube">
+              <a
+                href={schoolInfo.youtubeUrl && schoolInfo.youtubeUrl !== '#' ? schoolInfo.youtubeUrl : '#'}
+                target={schoolInfo.youtubeUrl && schoolInfo.youtubeUrl !== '#' ? '_blank' : undefined}
+                rel={schoolInfo.youtubeUrl && schoolInfo.youtubeUrl !== '#' ? 'noopener noreferrer' : undefined}
+                title="YouTube"
+              >
                 <i className="fab fa-youtube"></i>
               </a>
               <a href={`mailto:${schoolInfo.email}`} title="Email">

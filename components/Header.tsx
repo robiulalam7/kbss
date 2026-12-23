@@ -43,10 +43,20 @@ export default function Header() {
             </div>
             <div className="top-actions">
               <div className="top-socials">
-                <a href={schoolInfo.facebookUrl} target="_blank" rel="noopener noreferrer" title="Facebook Page">
+                <a
+                  href={schoolInfo.facebookUrl && schoolInfo.facebookUrl !== '#' ? schoolInfo.facebookUrl : '#'}
+                  target={schoolInfo.facebookUrl && schoolInfo.facebookUrl !== '#' ? '_blank' : undefined}
+                  rel={schoolInfo.facebookUrl && schoolInfo.facebookUrl !== '#' ? 'noopener noreferrer' : undefined}
+                  title="Facebook Page"
+                >
                   <i className="fab fa-facebook-f"></i>
                 </a>
-                <a href={schoolInfo.youtubeUrl} target="_blank" rel="noopener noreferrer" title="YouTube Channel">
+                <a
+                  href={schoolInfo.youtubeUrl && schoolInfo.youtubeUrl !== '#' ? schoolInfo.youtubeUrl : '#'}
+                  target={schoolInfo.youtubeUrl && schoolInfo.youtubeUrl !== '#' ? '_blank' : undefined}
+                  rel={schoolInfo.youtubeUrl && schoolInfo.youtubeUrl !== '#' ? 'noopener noreferrer' : undefined}
+                  title="YouTube Channel"
+                >
                   <i className="fab fa-youtube"></i>
                 </a>
                 <a href={`mailto:${schoolInfo.email}`} title="Webmail">
