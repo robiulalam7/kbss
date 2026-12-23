@@ -65,6 +65,12 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
     router.refresh();
   };
 
+  const handleVisitLiveSite = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    await logoutUser();
+    window.location.href = '/';
+  };
+
   return (
     <div className="admin-wrapper">
       {/* Sidebar */}
@@ -98,10 +104,10 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
           <div className="admin-nav-group-title" style={{ marginTop: '16px' }}>
             দ্রুত লিঙ্ক
           </div>
-          <Link href="/" target="_blank" className="admin-nav-item">
+          <a href="/" onClick={handleVisitLiveSite} className="admin-nav-item">
             <i className="fas fa-external-link-alt" style={{ width: '20px', textAlign: 'center' }}></i>
             <span>মূল ওয়েবসাইট দেখুন</span>
-          </Link>
+          </a>
         </nav>
 
         <div className="admin-sidebar-footer">
@@ -152,14 +158,14 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
           </div>
 
           <div className="admin-topbar-right">
-            <Link
+            <a
               href="/"
-              target="_blank"
+              onClick={handleVisitLiveSite}
               className="btn-admin-outline"
               style={{ padding: '7px 14px', fontSize: '0.82rem' }}
             >
               <i className="fas fa-globe"></i> লাইভ সাইট
-            </Link>
+            </a>
 
             <button
               type="button"

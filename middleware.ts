@@ -49,6 +49,15 @@ export async function middleware(request: NextRequest) {
     '/student/reset-password',
   ];
 
+  // Auto-logout Super Admin whenever they leave /admin/* for a public page (e.g., /, /fees, etc.)
+  // Never run on /api/* so admin dashboard API calls keep working.
+  const isApiRoute = pathname.startsWith('/api');
+  const isAdminRoute = pathname.startsWith('/admin');
+  if (!isApiRoute && !isAdminRoute && user && user.app_metadata?.role === 'admin') {
+    await supabase.auth.signOut();
+    return supabaseResponse;
+  }
+
   if (pathname.startsWith('/student') && !publicStudentPaths.includes(pathname)) {
     if (!user) {
       const loginUrl = request.nextUrl.clone();
@@ -66,6 +75,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/student/:path*', '/api/:path*'],
+  matcher: ['/', '/fees/:path*', '/admin/:path*', '/student/:path*', '/api/:path*'],
 };
 
