@@ -1,16 +1,40 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useSchool } from '@/context/SchoolContext';
 import { AdmissionApplication } from '@/types/school';
 
+interface TrackedAdmission {
+  trackingNo: string;
+  studentNameBn: string;
+  studentNameEn: string;
+  desiredClass: string;
+  submittedAt: string;
+  status: 'Pending' | 'Approved' | 'Rejected';
+}
+
 export default function AdmissionModal() {
   const { modal, closeModal, submitAdmission, schoolInfo } = useSchool();
+  const [activeTab, setActiveTab] = useState<'apply' | 'track'>('apply');
   const [submittedApp, setSubmittedApp] = useState<AdmissionApplication | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const slipRef = useRef<HTMLDivElement>(null);
+
+  // Tracking lookup state
+  const [trackInput, setTrackInput] = useState('');
+  const [trackingLoading, setTrackingLoading] = useState(false);
+  const [trackError, setTrackError] = useState('');
+  const [trackedApp, setTrackedApp] = useState<TrackedAdmission | null>(null);
+
+  useEffect(() => {
+    if (modal.type === 'admission') {
+      setActiveTab(modal.data?.tab === 'track' ? 'track' : 'apply');
+      setTrackError('');
+      setSubmitError('');
+    }
+  }, [modal.type, modal.data]);
 
   const [form, setForm] = useState({
     studentNameEn: '',
@@ -94,6 +118,63 @@ export default function AdmissionModal() {
     window.print();
   };
 
+  const handleTrackLookup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = trackInput.trim();
+    if (!cleaned) return;
+
+    setTrackError('');
+    setTrackedApp(null);
+    setTrackingLoading(true);
+    try {
+      const res = await fetch(
+        `/api/admissions/track?trackingNo=${encodeURIComponent(cleaned)}`,
+        { cache: 'no-store' }
+      );
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success || !json.data) {
+        setTrackError(json?.error || 'আবেদনটি খুঁজে পাওয়া যায়নি।');
+        return;
+      }
+      setTrackedApp(json.data as TrackedAdmission);
+    } catch {
+      setTrackError('নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+    } finally {
+      setTrackingLoading(false);
+    }
+  };
+
+  const getStatusMeta = (status: TrackedAdmission['status']) => {
+    if (status === 'Approved') {
+      return {
+        bg: '#dcfce7',
+        border: '#86efac',
+        color: '#15803d',
+        icon: 'fas fa-check-circle',
+        label: 'অনুমোদিত (Approved)',
+        note: 'অভিনন্দন! আপনার ভর্তি আবেদনটি অনুমোদিত হয়েছে। মূল সনদপত্র ও ২ কপি ছবিসহ বিদ্যালয় অফিসে যোগাযোগ করুন।',
+      };
+    }
+    if (status === 'Rejected') {
+      return {
+        bg: '#fee2e2',
+        border: '#fca5a5',
+        color: '#b91c1c',
+        icon: 'fas fa-times-circle',
+        label: 'অমনোনীত / বাতিল (Rejected)',
+        note: 'দুঃখিত, এই আবেদনটি অনুমোদিত হয়নি। বিস্তারিত জানতে বিদ্যালয় অফিসে যোগাযোগ করুন।',
+      };
+    }
+    return {
+      bg: '#fffbeb',
+      border: '#fcd34d',
+      color: '#b45309',
+      icon: 'fas fa-hourglass-half',
+      label: 'যাচাই প্রক্রিয়াধীন (Pending)',
+      note: 'আপনার আবেদনটি বর্তমানে বিদ্যালয় কর্তৃপক্ষের যাচাইয়ের অপেক্ষায় আছে। পরে আবার এই নম্বর দিয়ে স্ট্যাটাস দেখুন।',
+    };
+  };
+
   return (
     <div className="modal-backdrop active admission-modal-backdrop" onClick={closeModal}>
       <style jsx global>{`
@@ -132,7 +213,200 @@ export default function AdmissionModal() {
         </div>
 
         <div className="modal-body">
-          {!submittedApp ? (
+          {/* Switcher Tabs: New Application vs Track Status */}
+          <div
+            className="slip-no-print"
+            style={{
+              display: 'flex',
+              gap: '8px',
+              background: '#f1f5f9',
+              padding: '5px',
+              borderRadius: '10px',
+              marginBottom: '18px',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setActiveTab('apply')}
+              style={{
+                flex: 1,
+                border: 'none',
+                padding: '9px 12px',
+                borderRadius: '7px',
+                fontWeight: 700,
+                fontSize: '0.88rem',
+                cursor: 'pointer',
+                background: activeTab === 'apply' ? '#ea2027' : 'transparent',
+                color: activeTab === 'apply' ? '#ffffff' : '#334155',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <i className="fas fa-file-signature" style={{ marginRight: '6px' }}></i>
+              নতুন ভর্তি আবেদন
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('track')}
+              style={{
+                flex: 1,
+                border: 'none',
+                padding: '9px 12px',
+                borderRadius: '7px',
+                fontWeight: 700,
+                fontSize: '0.88rem',
+                cursor: 'pointer',
+                background: activeTab === 'track' ? '#0284c7' : 'transparent',
+                color: activeTab === 'track' ? '#ffffff' : '#334155',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <i className="fas fa-search" style={{ marginRight: '6px' }}></i>
+              আবেদন ট্র্যাক করুন
+            </button>
+          </div>
+
+          {activeTab === 'track' ? (
+            <div>
+              <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '14px' }}>
+                আপনার আবেদন রসিদে থাকা ট্র্যাকিং নম্বর (যেমন: <strong>KBSS-2026-1</strong>) লিখে বর্তমান ভর্তির অবস্থা
+                জানুন।
+              </p>
+
+              <form onSubmit={handleTrackLookup} style={{ display: 'flex', gap: '10px', marginBottom: '18px', flexWrap: 'wrap' }}>
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder="যেমন: KBSS-2026-1"
+                  value={trackInput}
+                  onChange={(e) => setTrackInput(e.target.value.toUpperCase())}
+                  required
+                  style={{ flex: 1, minWidth: '200px', fontWeight: 600, letterSpacing: '0.4px' }}
+                />
+                <button
+                  type="submit"
+                  disabled={trackingLoading}
+                  className="btn-primary-red"
+                  style={{ background: '#0284c7', borderColor: '#0284c7', opacity: trackingLoading ? 0.75 : 1 }}
+                >
+                  {trackingLoading ? (
+                    <>
+                      <i className="fas fa-spinner fa-spin"></i> খোঁজা হচ্ছে...
+                    </>
+                  ) : (
+                    <>
+                      <i className="fas fa-search"></i> স্ট্যাটাস দেখুন
+                    </>
+                  )}
+                </button>
+              </form>
+
+              {trackError && (
+                <div
+                  style={{
+                    background: '#fee2e2',
+                    border: '1px solid #fca5a5',
+                    color: '#b91c1c',
+                    padding: '12px 16px',
+                    borderRadius: '8px',
+                    fontSize: '0.88rem',
+                    fontWeight: 500,
+                  }}
+                >
+                  <i className="fas fa-exclamation-circle" style={{ marginRight: '6px' }}></i>
+                  {trackError}
+                </div>
+              )}
+
+              {trackedApp && (() => {
+                const statusMeta = getStatusMeta(trackedApp.status);
+                return (
+                  <div
+                    style={{
+                      border: `2px solid ${statusMeta.border}`,
+                      borderRadius: '12px',
+                      padding: '20px',
+                      background: '#ffffff',
+                      boxShadow: '0 6px 18px rgba(0,0,0,0.05)',
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '10px',
+                        paddingBottom: '14px',
+                        marginBottom: '14px',
+                        borderBottom: '1px solid #e2e8f0',
+                      }}
+                    >
+                      <div>
+                        <div style={{ fontSize: '0.78rem', color: '#64748b' }}>ট্র্যাকিং নম্বর</div>
+                        <div style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a' }}>
+                          {trackedApp.trackingNo}
+                        </div>
+                      </div>
+                      <span
+                        style={{
+                          background: statusMeta.bg,
+                          color: statusMeta.color,
+                          border: `1px solid ${statusMeta.border}`,
+                          padding: '6px 14px',
+                          borderRadius: '20px',
+                          fontWeight: 700,
+                          fontSize: '0.86rem',
+                        }}
+                      >
+                        <i className={statusMeta.icon} style={{ marginRight: '6px' }}></i>
+                        {statusMeta.label}
+                      </span>
+                    </div>
+
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                        gap: '12px',
+                        fontSize: '0.9rem',
+                        marginBottom: '14px',
+                      }}
+                    >
+                      <div>
+                        <span style={{ color: '#64748b' }}>শিক্ষার্থীর নাম (বাংলা): </span>
+                        <strong>{trackedApp.studentNameBn || '—'}</strong>
+                      </div>
+                      <div>
+                        <span style={{ color: '#64748b' }}>শিক্ষার্থীর নাম (ইংরেজি): </span>
+                        <strong>{trackedApp.studentNameEn}</strong>
+                      </div>
+                      <div>
+                        <span style={{ color: '#64748b' }}>আবেদনকৃত শ্রেণি: </span>
+                        <strong>{trackedApp.desiredClass}</strong>
+                      </div>
+                      <div>
+                        <span style={{ color: '#64748b' }}>আবেদনের সময়: </span>
+                        <strong>{trackedApp.submittedAt}</strong>
+                      </div>
+                    </div>
+
+                    <div
+                      style={{
+                        background: statusMeta.bg,
+                        color: statusMeta.color,
+                        padding: '10px 14px',
+                        borderRadius: '8px',
+                        fontSize: '0.84rem',
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      {statusMeta.note}
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          ) : !submittedApp ? (
             <>
               <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
                 সঠিক তথ্য দিয়ে নিচের আবেদন ফরমটি পূরণ করুন। আবেদন জমা দেওয়ার পর একটি ট্র্যাকিং রসিদ প্রদান করা হবে যা
@@ -491,6 +765,17 @@ export default function AdmissionModal() {
                 </button>
                 <button type="button" className="btn-primary-red" onClick={handlePrintSlip}>
                   <i className="fas fa-print"></i> প্রিন্ট করুন
+                </button>
+                <button
+                  type="button"
+                  className="btn-outline-white"
+                  style={{ background: '#f0f9ff', color: '#0369a1', border: '1px solid #7dd3fc' }}
+                  onClick={() => {
+                    setTrackInput(submittedApp.trackingNo);
+                    setActiveTab('track');
+                  }}
+                >
+                  <i className="fas fa-search"></i> স্ট্যাটাস ট্র্যাক করুন
                 </button>
                 <button
                   type="button"
