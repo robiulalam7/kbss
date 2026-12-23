@@ -43,6 +43,7 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
       label: 'অনলাইন ভর্তি আবেদন',
       badge: pendingAdmissions > 0 ? pendingAdmissions : undefined,
     },
+    { href: '/admin/fees', icon: 'fas fa-money-check-alt', label: 'ফি ও ভর্তি যোগ্যতা' },
     { href: '/admin/results', icon: 'fas fa-poll', label: 'ফলাফল ও মার্কশিট' },
     { href: '/admin/resources', icon: 'fas fa-book-open', label: 'স্টাডি রিসোর্স (PDF/DOC)' },
     { href: '/admin/slides', icon: 'fas fa-sliders-h', label: 'স্লাইডার ও জরুরি নোটিশ' },

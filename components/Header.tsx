@@ -204,14 +204,9 @@ export default function Header() {
                 >
                   <i className="fas fa-edit"></i> অনলাইনে আবেদন করুন
                 </button>
-                <button
-                  type="button"
-                  onClick={() => openModal('admission')}
-                  className="dropdown-item"
-                  style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
-                >
+                <Link href="/fees" className="dropdown-item">
                   <i className="fas fa-money-check-alt"></i> ফি ও যোগ্যতা
-                </button>
+                </Link>
               </div>
             </li>
             <li className="nav-item">
