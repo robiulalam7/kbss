@@ -19,7 +19,7 @@ export async function GET() {
   return NextResponse.json({ success: true, data: (data || []).map(mapAdmissionFromDb) });
 }
 
-// Public submission allowed by RLS policy ("Public submit admissions")
+// Public submission via atomic RPC (assigns strictly sequential KBSS-YEAR-N trackingNo)
 export async function POST(req: NextRequest) {
   const supabase = getPublicServerClient();
   if (!supabase) {
@@ -27,13 +27,42 @@ export async function POST(req: NextRequest) {
   }
   try {
     const body = await req.json();
-    const payload = mapAdmissionToDb(body);
-    const { error } = await supabase.from('admissions').insert(payload);
+    const submittedAt =
+      body?.submittedAt ||
+      new Date().toLocaleString('bn-BD', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      });
 
-    if (error) {
-      return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+    const { data, error } = await supabase.rpc('submit_admission', {
+      p_student_name_en: String(body?.studentNameEn || '').trim(),
+      p_student_name_bn: String(body?.studentNameBn || '').trim(),
+      p_desired_class: String(body?.desiredClass || '').trim(),
+      p_dob: String(body?.dob || '').trim(),
+      p_father_name: String(body?.fatherName || '').trim(),
+      p_mother_name: String(body?.motherName || '').trim(),
+      p_mobile: String(body?.mobile || '').trim(),
+      p_prev_school: String(body?.prevSchool || '').trim(),
+      p_address: String(body?.address || '').trim(),
+      p_submitted_at: submittedAt,
+    });
+
+    if (error || !data) {
+      return NextResponse.json(
+        { success: false, error: error?.message || 'আবেদন জমা দিতে সমস্যা হয়েছে।' },
+        { status: 400 }
+      );
     }
-    return NextResponse.json({ success: true, data: body }, { status: 201 });
+
+    const created = {
+      ...body,
+      id: data.id,
+      trackingNo: data.trackingNo,
+      submittedAt: data.submittedAt || submittedAt,
+      status: data.status || 'Pending',
+    };
+
+    return NextResponse.json({ success: true, data: created }, { status: 201 });
   } catch (err: any) {
     return NextResponse.json({ success: false, error: err?.message || 'Invalid payload' }, { status: 400 });
   }

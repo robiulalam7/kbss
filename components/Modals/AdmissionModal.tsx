@@ -7,6 +7,8 @@ import { AdmissionApplication } from '@/types/school';
 export default function AdmissionModal() {
   const { modal, closeModal, submitAdmission, schoolInfo } = useSchool();
   const [submittedApp, setSubmittedApp] = useState<AdmissionApplication | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const [form, setForm] = useState({
     studentNameEn: '',
@@ -22,10 +24,18 @@ export default function AdmissionModal() {
 
   if (modal.type !== 'admission') return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const app = submitAdmission(form);
-    setSubmittedApp(app);
+    setSubmitError('');
+    setSubmitting(true);
+    try {
+      const app = await submitAdmission(form);
+      setSubmittedApp(app);
+    } catch (err: any) {
+      setSubmitError(err?.message || 'আবেদন জমা দিতে সমস্যা হয়েছে।');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handlePrintSlip = () => {
@@ -181,8 +191,36 @@ export default function AdmissionModal() {
                   ></textarea>
                 </div>
 
-                <button type="submit" className="btn-primary-red" style={{ width: '100%', justifyContent: 'center' }}>
-                  <i className="fas fa-check-circle"></i> আবেদন সম্পন্ন করুন ও রসিদ ডাউনলোড করুন
+                {submitError && (
+                  <div
+                    style={{
+                      background: '#fee2e2',
+                      color: '#dc2626',
+                      padding: '10px 14px',
+                      borderRadius: '8px',
+                      fontSize: '0.85rem',
+                      marginBottom: '14px',
+                    }}
+                  >
+                    {submitError}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn-primary-red"
+                  style={{ width: '100%', justifyContent: 'center', opacity: submitting ? 0.75 : 1 }}
+                >
+                  {submitting ? (
+                    <>
+                      <i className="fas fa-spinner fa-spin"></i> আবেদন জমা হচ্ছে...
+                    </>
+                  ) : (
+                    <>
+                      <i className="fas fa-check-circle"></i> আবেদন সম্পন্ন করুন ও রসিদ ডাউনলোড করুন
+                    </>
+                  )}
                 </button>
               </form>
             </>

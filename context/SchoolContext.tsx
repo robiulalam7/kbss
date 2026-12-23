@@ -74,7 +74,7 @@ interface SchoolContextType {
   deleteSscResult: (id: string) => void;
 
   admissions: AdmissionApplication[];
-  submitAdmission: (app: Omit<AdmissionApplication, 'id' | 'trackingNo' | 'submittedAt' | 'status'>) => AdmissionApplication;
+  submitAdmission: (app: Omit<AdmissionApplication, 'id' | 'trackingNo' | 'submittedAt' | 'status'>) => Promise<AdmissionApplication>;
   updateAdmissionStatus: (id: string, status: 'Pending' | 'Approved' | 'Rejected') => void;
   deleteAdmission: (id: string) => void;
 
@@ -649,24 +649,37 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
     syncApi(`/api/ssc-results?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
   };
 
-  const submitAdmission = (appData: Omit<AdmissionApplication, 'id' | 'trackingNo' | 'submittedAt' | 'status'>) => {
-    const trackingNo = 'KBSS-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+  const submitAdmission = async (
+    appData: Omit<AdmissionApplication, 'id' | 'trackingNo' | 'submittedAt' | 'status'>
+  ): Promise<AdmissionApplication> => {
+    const submittedAt = new Date().toLocaleString('bn-BD', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    });
+
+    const saved = await syncApi('/api/admissions', {
+      method: 'POST',
+      body: JSON.stringify({ ...appData, submittedAt }),
+    });
+
+    if (!saved || !saved.trackingNo) {
+      throw new Error('আবেদন সংরক্ষণ করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।');
+    }
+
     const newApp: AdmissionApplication = {
       ...appData,
-      id: 'adm_' + Date.now(),
-      trackingNo,
-      submittedAt: new Date().toLocaleString('bn-BD', {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-      }),
-      status: 'Pending',
+      id: saved.id,
+      trackingNo: saved.trackingNo,
+      submittedAt: saved.submittedAt || submittedAt,
+      status: saved.status || 'Pending',
     };
+
     setAdmissions((prev) => {
       const updated = [newApp, ...prev];
       safeSetItem(STORAGE_KEYS.ADMISSIONS, JSON.stringify(updated));
       return updated;
     });
-    syncApi('/api/admissions', { method: 'POST', body: JSON.stringify(newApp) });
+
     return newApp;
   };
 
