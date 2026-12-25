@@ -709,6 +709,7 @@ button, input, select, textarea {
   position: relative;
   overflow: hidden;
   background: var(--dark-navy);
+  touch-action: pan-y;
 }
 
 .slider-container {
@@ -1870,7 +1871,7 @@ button, input, select, textarea {
 
 .teacher-thumb-wrap {
   position: relative;
-  height: 220px;
+  height: 240px;
   overflow: hidden;
   background: #f1f5f9;
 }
@@ -1878,8 +1879,9 @@ button, input, select, textarea {
 .teacher-thumb {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
-  object-position: top center;
+  object-position: center 15%;
   transition: transform 0.4s ease;
 }
 
@@ -3120,6 +3122,10 @@ button, input, select, textarea {
 
   .faculty-grid {
     grid-template-columns: 1fr;
+  }
+
+  .teacher-thumb-wrap {
+    height: 270px;
   }
 
   .gallery-grid {

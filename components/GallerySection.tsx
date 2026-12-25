@@ -88,7 +88,19 @@ export default function GallerySection() {
                     src={item.image}
                     alt={item.title}
                     className="gallery-thumb"
+                    loading="lazy"
+                    decoding="async"
                     style={item.image.includes('logo') ? { objectFit: 'contain', background: '#fff', padding: '14px' } : {}}
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.dataset.fallbackApplied) {
+                        target.dataset.fallbackApplied = '1';
+                        target.src = '/assets/images/kbss_logo.png';
+                        target.style.objectFit = 'contain';
+                        target.style.padding = '20px';
+                        target.style.background = '#f8fafc';
+                      }
+                    }}
                   />
                 )}
 

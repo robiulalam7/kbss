@@ -44,6 +44,15 @@ export default function AboutSection() {
               src="/assets/images/building1.jpg"
               alt="Kalibazar Secondary School Campus View"
               className="welcome-main-img"
+              loading="lazy"
+              decoding="async"
+              onError={(e) => {
+                const target = e.currentTarget;
+                if (!target.dataset.fallbackApplied) {
+                  target.dataset.fallbackApplied = '1';
+                  target.src = '/assets/images/kbss_logo.png';
+                }
+              }}
             />
             <div className="welcome-floating-badge">
               <div className="number">৭৮+</div>

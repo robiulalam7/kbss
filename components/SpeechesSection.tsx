@@ -28,7 +28,20 @@ export default function SpeechesSection() {
               <i className="fas fa-award" style={{ color: 'var(--accent-gold)', fontSize: '1.3rem' }}></i>
             </div>
             <div className="message-card-body">
-              <img src={chairman.photo} alt={chairman.name} className="message-author-thumb" />
+              <img
+                src={chairman.photo || '/assets/images/kbss_logo.png'}
+                alt={chairman.name}
+                className="message-author-thumb"
+                loading="lazy"
+                decoding="async"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.dataset.fallbackApplied) {
+                    target.dataset.fallbackApplied = '1';
+                    target.src = '/assets/images/kbss_logo.png';
+                  }
+                }}
+              />
               <div className="message-content-wrap">
                 <div className="quote-icon">
                   <i className="fas fa-quote-left"></i>
@@ -54,7 +67,20 @@ export default function SpeechesSection() {
               <i className="fas fa-graduation-cap" style={{ color: 'var(--accent-gold)', fontSize: '1.3rem' }}></i>
             </div>
             <div className="message-card-body">
-              <img src={headmaster.photo} alt={headmaster.name} className="message-author-thumb" />
+              <img
+                src={headmaster.photo || '/assets/images/kbss_logo.png'}
+                alt={headmaster.name}
+                className="message-author-thumb"
+                loading="lazy"
+                decoding="async"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.dataset.fallbackApplied) {
+                    target.dataset.fallbackApplied = '1';
+                    target.src = '/assets/images/kbss_logo.png';
+                  }
+                }}
+              />
               <div className="message-content-wrap">
                 <div className="quote-icon">
                   <i className="fas fa-quote-left"></i>

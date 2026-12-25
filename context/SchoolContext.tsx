@@ -287,10 +287,20 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
       if (savedNotices) setNotices(JSON.parse(savedNotices));
 
       const savedTeachers = localStorage.getItem(STORAGE_KEYS.TEACHERS);
-      if (savedTeachers) setTeachers(JSON.parse(savedTeachers));
+      if (savedTeachers) {
+        const parsedTeachers = JSON.parse(savedTeachers);
+        if (Array.isArray(parsedTeachers) && parsedTeachers.length > 0) {
+          setTeachers(parsedTeachers);
+        }
+      }
 
       const savedSlides = localStorage.getItem(STORAGE_KEYS.SLIDES);
-      if (savedSlides) setSlides(JSON.parse(savedSlides));
+      if (savedSlides) {
+        const parsedSlides = JSON.parse(savedSlides);
+        if (Array.isArray(parsedSlides) && parsedSlides.length > 0) {
+          setSlides(parsedSlides);
+        }
+      }
 
       const savedTicker = localStorage.getItem(STORAGE_KEYS.TICKER);
       if (savedTicker) setTicker(JSON.parse(savedTicker));

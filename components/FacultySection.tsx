@@ -25,9 +25,21 @@ export default function FacultySection() {
             <div key={teacher.id} className="teacher-card">
               <div className="teacher-thumb-wrap">
                 <img
-                  src={teacher.photo || '/assets/images/headmaster.jpg'}
+                  src={teacher.photo || '/assets/images/kbss_logo.png'}
                   alt={teacher.name}
                   className="teacher-thumb"
+                  loading="lazy"
+                  decoding="async"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (!target.dataset.fallbackApplied) {
+                      target.dataset.fallbackApplied = '1';
+                      target.src = '/assets/images/kbss_logo.png';
+                      target.style.objectFit = 'contain';
+                      target.style.padding = '24px';
+                      target.style.background = '#f8fafc';
+                    }
+                  }}
                 />
               </div>
               <div className="teacher-info">
