@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useSchool } from '@/context/SchoolContext';
 import { createClient, clearActiveTabSession } from '@/lib/supabase/client';
 import { StudentProfile, StudentResult, StudyResource } from '@/types/school';
+import { ClassResultSheet, RESULT_CLASSES, normalizeClassName } from '@/lib/classUtils';
 
 const CLASS_OPTIONS = [
   '৬ষ্ঠ শ্রেণি',
@@ -26,10 +27,11 @@ export default function StudentDashboardPage() {
   const router = useRouter();
   const { schoolInfo } = useSchool();
 
-  const [activeTab, setActiveTab] = useState<'marksheet' | 'resources' | 'profile'>('marksheet');
+  const [activeTab, setActiveTab] = useState<'marksheet' | 'class_result' | 'resources' | 'profile'>('marksheet');
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<StudentProfile | null>(null);
   const [marksheet, setMarksheet] = useState<StudentResult | null>(null);
+  const [classResultSheets, setClassResultSheets] = useState<ClassResultSheet[]>([]);
   const [resources, setResources] = useState<StudyResource[]>([]);
 
   // Resource filters
@@ -61,9 +63,10 @@ export default function StudentDashboardPage() {
   const loadStudentData = async () => {
     setLoading(true);
     try {
-      const [profRes, resRes] = await Promise.all([
+      const [profRes, resRes, classResultRes] = await Promise.all([
         fetch('/api/student/profile', { cache: 'no-store' }),
         fetch('/api/resources', { cache: 'no-store' }),
+        fetch('/api/class-results', { cache: 'no-store' }),
       ]);
 
       if (profRes.status === 401) {
@@ -97,6 +100,11 @@ export default function StudentDashboardPage() {
       const resJson = await resRes.json();
       if (resJson?.success && Array.isArray(resJson.data)) {
         setResources(resJson.data);
+      }
+
+      const classResultJson = await classResultRes.json().catch(() => null);
+      if (classResultJson?.success && Array.isArray(classResultJson.data)) {
+        setClassResultSheets(classResultJson.data);
       }
     } catch (err) {
       console.error('Failed to load student dashboard:', err);
@@ -390,6 +398,7 @@ export default function StudentDashboardPage() {
         >
           {[
             { id: 'marksheet', label: 'আমার মার্কশিট', icon: 'fas fa-poll' },
+            { id: 'class_result', label: 'শ্রেণিভিত্তিক রেজাল্ট (PDF)', icon: 'fas fa-file-pdf' },
             { id: 'resources', label: `স্টাডি রিসোর্স (${resources.length})`, icon: 'fas fa-book-open' },
             { id: 'profile', label: 'আমার প্রোফাইল', icon: 'fas fa-user-edit' },
           ].map((tab) => {
@@ -594,7 +603,163 @@ export default function StudentDashboardPage() {
           </div>
         )}
 
-        {/* TAB 2: STUDY RESOURCES */}
+        {/* TAB 2: CLASS-WISE RESULT SHEET PDF (STRICTLY LOCKED TO REGISTERED CLASS) */}
+        {activeTab === 'class_result' && (() => {
+          const registeredClass = normalizeClassName(profile?.className);
+          const mySheet = registeredClass
+            ? classResultSheets.find((s) => s.className === registeredClass)
+            : undefined;
+
+          return (
+            <div
+              style={{
+                background: '#ffffff',
+                borderRadius: '14px',
+                padding: '24px',
+                border: '1px solid #e2e8f0',
+                boxShadow: '0 6px 20px rgba(0,0,0,0.04)',
+              }}
+            >
+              <div style={{ marginBottom: '18px' }}>
+                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#0f172a' }}>
+                  <i className="fas fa-file-pdf" style={{ color: '#ea2027', marginRight: '8px' }}></i>
+                  শ্রেণিভিত্তিক রেজাল্ট শিট (PDF)
+                </h3>
+                <p style={{ margin: '4px 0 0 0', fontSize: '0.84rem', color: '#64748b' }}>
+                  আপনার নিবন্ধিত শ্রেণি: <strong style={{ color: '#0284c7' }}>{registeredClass || profile?.className || 'নির্ধারিত নয়'}</strong>
+                </p>
+              </div>
+
+              {/* Class selector showing own class active and other classes locked */}
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '22px' }}>
+                {RESULT_CLASSES.map((cls) => {
+                  const isMine = cls === registeredClass;
+                  return (
+                    <button
+                      key={cls}
+                      type="button"
+                      disabled={!isMine}
+                      style={{
+                        padding: '8px 14px',
+                        borderRadius: '8px',
+                        fontSize: '0.84rem',
+                        fontWeight: 600,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        border: isMine ? '2px solid #0284c7' : '1px solid #e2e8f0',
+                        background: isMine ? '#0284c7' : '#f1f5f9',
+                        color: isMine ? '#ffffff' : '#94a3b8',
+                        cursor: isMine ? 'default' : 'not-allowed',
+                        opacity: isMine ? 1 : 0.72,
+                      }}
+                    >
+                      <i className={isMine ? 'fas fa-check-circle' : 'fas fa-lock'} style={{ fontSize: '0.78rem' }}></i>
+                      {cls}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {!registeredClass ? (
+                <div style={{ textAlign: 'center', padding: '36px 20px', color: '#64748b' }}>
+                  <i className="fas fa-user-cog" style={{ fontSize: '2.4rem', color: '#cbd5e1', marginBottom: '10px' }}></i>
+                  <div>অনুগ্রহ করে প্রথমে আপনার প্রোফাইলে শ্রেণি নির্ধারণ করুন।</div>
+                </div>
+              ) : !mySheet ? (
+                <div
+                  style={{
+                    textAlign: 'center',
+                    padding: '44px 20px',
+                    background: '#f8fafc',
+                    borderRadius: '12px',
+                    border: '1px dashed #cbd5e1',
+                    color: '#475569',
+                  }}
+                >
+                  <i className="fas fa-file-excel" style={{ fontSize: '2.6rem', color: '#cbd5e1', marginBottom: '12px' }}></i>
+                  <div style={{ fontWeight: 600, fontSize: '1rem', color: '#0f172a' }}>
+                    {registeredClass}-এর রেজাল্ট শিট এখনো প্রকাশিত হয়নি
+                  </div>
+                </div>
+              ) : (
+                <div
+                  style={{
+                    border: '1px solid #bae6fd',
+                    background: '#f0f9ff',
+                    borderRadius: '12px',
+                    padding: '22px',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '16px',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flex: '1 1 260px' }}>
+                    <div
+                      style={{
+                        width: '54px',
+                        height: '54px',
+                        borderRadius: '12px',
+                        background: '#fee2e2',
+                        color: '#dc2626',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '1.8rem',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <i className="fas fa-file-pdf"></i>
+                    </div>
+                    <div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0284c7', marginBottom: '2px' }}>
+                        {mySheet.className} • {mySheet.year}
+                      </div>
+                      <h4 style={{ margin: 0, fontSize: '1.1rem', color: '#0f172a', fontWeight: 700 }}>
+                        {mySheet.examName}
+                      </h4>
+                      <div style={{ fontSize: '0.82rem', color: '#475569', marginTop: '4px' }}>
+                        {mySheet.fileName || 'result.pdf'}
+                        {mySheet.fileSize ? ` • ${mySheet.fileSize}` : ''}
+                        {mySheet.publishDate ? ` • প্রকাশ: ${mySheet.publishDate}` : ''}
+                      </div>
+                      {mySheet.description && (
+                        <p style={{ margin: '6px 0 0 0', fontSize: '0.82rem', color: '#64748b' }}>
+                          {mySheet.description}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                    <a
+                      href={`/api/class-results/download?id=${encodeURIComponent(mySheet.id)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-admin-outline"
+                      style={{ background: '#ffffff', padding: '9px 16px', fontSize: '0.88rem' }}
+                    >
+                      <i className="fas fa-eye"></i> দেখুন
+                    </a>
+                    <a
+                      href={`/api/class-results/download?id=${encodeURIComponent(mySheet.id)}&download=1`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-admin-primary"
+                      style={{ padding: '9px 18px', fontSize: '0.88rem' }}
+                    >
+                      <i className="fas fa-download"></i> ডাউনলোড (PDF)
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })()}
+
+        {/* TAB 3: STUDY RESOURCES */}
         {activeTab === 'resources' && (
           <div
             style={{
@@ -824,11 +989,15 @@ export default function StudentDashboardPage() {
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label">শ্রেণি</label>
+                    <label className="form-label">
+                      শ্রেণি {profile ? '(পরিবর্তনযোগ্য নয়)' : ''}
+                    </label>
                     <select
                       className="form-control"
                       value={profileForm.className}
+                      disabled={Boolean(profile)}
                       onChange={(e) => setProfileForm({ ...profileForm, className: e.target.value })}
+                      style={profile ? { background: '#f1f5f9', cursor: 'not-allowed', color: '#475569' } : undefined}
                     >
                       {CLASS_OPTIONS.map((cls) => (
                         <option key={cls} value={cls}>

@@ -74,13 +74,22 @@ export async function PUT(req: NextRequest) {
       );
     }
 
+    // Once registered, lock class_name server-side so students cannot switch classes to access other classes' result PDFs
+    const { data: existingProfile } = await supabase
+      .from('student_profiles')
+      .select('class_name')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    const lockedClassName = existingProfile?.class_name || className;
+
     const payload = {
       id: user.id, // Always bind to verified session user ID
       email: user.email || '',
       full_name: fullName,
       roll,
       reg: String(body?.reg || '').trim(),
-      class_name: className,
+      class_name: lockedClassName,
       student_group: String(body?.studentGroup || 'সাধারণ').trim(),
       session: String(body?.session || '2026').trim(),
       phone: String(body?.phone || '').trim(),

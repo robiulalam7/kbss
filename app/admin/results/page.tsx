@@ -4,6 +4,7 @@ import React, { useState, useRef } from 'react';
 import AdminLayout from '@/components/Admin/AdminLayout';
 import { useSchool } from '@/context/SchoolContext';
 import { StudentResult, SubjectMark, SscYearResult } from '@/types/school';
+import ClassResultSheetsTab from '@/components/Admin/ClassResultSheetsTab';
 
 export default function AdminResultsPage() {
   const {
@@ -17,7 +18,7 @@ export default function AdminResultsPage() {
     deleteSscResult,
   } = useSchool();
 
-  const [activeMainTab, setActiveMainTab] = useState<'ssc_sheets' | 'individual_students'>('ssc_sheets');
+  const [activeMainTab, setActiveMainTab] = useState<'ssc_sheets' | 'class_sheets' | 'individual_students'>('ssc_sheets');
   const [searchTerm, setSearchTerm] = useState('');
 
   // SSC PDF Modal state
@@ -255,6 +256,15 @@ export default function AdminResultsPage() {
 
         <button
           type="button"
+          className={`btn-admin-primary ${activeMainTab === 'class_sheets' ? '' : 'btn-admin-outline'}`}
+          onClick={() => setActiveMainTab('class_sheets')}
+          style={activeMainTab !== 'class_sheets' ? { background: '#ffffff' } : {}}
+        >
+          <i className="fas fa-layer-group"></i> শ্রেণিভিত্তিক রেজাল্ট (৬ষ্ঠ–১০ম PDF)
+        </button>
+
+        <button
+          type="button"
           className={`btn-admin-primary ${activeMainTab === 'individual_students' ? '' : 'btn-admin-outline'}`}
           onClick={() => setActiveMainTab('individual_students')}
           style={activeMainTab !== 'individual_students' ? { background: '#ffffff' } : {}}
@@ -262,6 +272,11 @@ export default function AdminResultsPage() {
           <i className="fas fa-user-graduate"></i> শিক্ষার্থীদের রোলভিত্তিক মার্কশিট রেকর্ড ({resultsList.length}টি)
         </button>
       </div>
+
+      {/* =========================================================================
+          SECTION: CLASS-WISE RESULT SHEETS (CLASS 6-10 PDF)
+         ========================================================================= */}
+      {activeMainTab === 'class_sheets' && <ClassResultSheetsTab />}
 
       {/* =========================================================================
           SECTION 1: SSC YEAR RESULTS & PDF UPLOADS
