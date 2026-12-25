@@ -36,7 +36,7 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
   const navItems = [
     { href: '/admin', icon: 'fas fa-tachometer-alt', label: 'ড্যাশবোর্ড (Overview)' },
     { href: '/admin/notices', icon: 'fas fa-bullhorn', label: 'নোটিশ বোর্ড', badge: notices.length },
-    { href: '/admin/teachers', icon: 'fas fa-chalkboard-teacher', label: 'শিক্ষক ও স্টাফ' },
+    { href: '/admin/teachers', icon: 'fas fa-chalkboard-teacher', label: 'শিক্ষক, SMC ও স্টাফ' },
     {
       href: '/admin/admissions',
       icon: 'fas fa-user-graduate',

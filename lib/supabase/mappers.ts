@@ -52,6 +52,10 @@ export function mapTeacherFromDb(row: any): Teacher {
     phone: row.phone || '',
     edu: row.edu || '',
     photo: row.photo || '',
+    category:
+      row.category === 'smc' || row.category === 'staff' || row.category === 'teacher'
+        ? row.category
+        : undefined,
     order: row.sort_order ?? 0,
   };
 }
@@ -65,6 +69,7 @@ export function mapTeacherToDb(teacher: Partial<Teacher>) {
   if (teacher.phone !== undefined) payload.phone = teacher.phone;
   if (teacher.edu !== undefined) payload.edu = teacher.edu;
   if (teacher.photo !== undefined) payload.photo = teacher.photo;
+  if (teacher.category !== undefined) payload.category = teacher.category;
   if (teacher.order !== undefined) payload.sort_order = teacher.order;
   return payload;
 }

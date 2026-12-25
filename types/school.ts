@@ -12,6 +12,8 @@ export interface Notice {
   attachmentUrl?: string;
 }
 
+export type TeacherCategory = 'teacher' | 'smc' | 'staff';
+
 export interface Teacher {
   id: string;
   name: string;
@@ -20,6 +22,7 @@ export interface Teacher {
   phone: string;
   edu: string;
   photo: string;
+  category?: TeacherCategory;
   order?: number;
 }
 
