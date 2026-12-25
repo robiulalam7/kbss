@@ -92,7 +92,7 @@ export default function Header() {
                   <i className="fas fa-envelope"></i>
                 </a>
               </div>
-              <Link href="/admin" className="portal-quick-btn" style={{ background: '#ffc000', color: '#0f172a', fontWeight: 'bold' }}>
+              <Link href="/admin" prefetch={false} className="portal-quick-btn" style={{ background: '#ffc000', color: '#0f172a', fontWeight: 'bold' }}>
                 <i className="fas fa-user-shield"></i> সুপার অ্যাডমিন প্যানেল
               </Link>
               <button className="lang-toggle-btn" id="langToggleBtn" onClick={toggleLang} title="Change Language">
@@ -326,6 +326,7 @@ export default function Header() {
           <div className="nav-right-actions">
             <Link
               href="/student"
+              prefetch={false}
               className="portal-quick-btn nav-student-btn"
               style={{
                 background: '#0284c7',

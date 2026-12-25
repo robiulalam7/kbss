@@ -75,9 +75,8 @@ export default function ResetPasswordPage() {
 
       setSuccessMsg('পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে! ড্যাশবোর্ডে নিয়ে যাওয়া হচ্ছে...');
       setTimeout(() => {
-        router.push('/student');
-        router.refresh();
-      }, 1400);
+        window.location.replace('/student');
+      }, 900);
     } catch (err: any) {
       setError(err?.message || 'নেটওয়ার্ক সমস্যা হয়েছে।');
       setLoading(false);

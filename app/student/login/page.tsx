@@ -1,13 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { useSchool } from '@/context/SchoolContext';
 import { createClient, markActiveTabSession } from '@/lib/supabase/client';
 
 export default function StudentLoginPage() {
-  const router = useRouter();
   const { schoolInfo } = useSchool();
 
   const [email, setEmail] = useState('');
@@ -15,10 +13,6 @@ export default function StudentLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-
-  useEffect(() => {
-    router.prefetch('/student');
-  }, [router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,7 +48,8 @@ export default function StudentLoginPage() {
       }
 
       markActiveTabSession();
-      router.replace('/student');
+      // Use full navigation to bypass any cached middleware 307 redirect to /student/login
+      window.location.replace('/student');
     } catch (err: any) {
       setError(err?.message || 'লগইন করতে সমস্যা হয়েছে।');
       setLoading(false);

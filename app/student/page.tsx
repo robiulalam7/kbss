@@ -66,7 +66,7 @@ export default function StudentDashboardPage() {
       const res = await fetch('/api/student/dashboard', { cache: 'no-store' });
 
       if (res.status === 401) {
-        router.replace('/student/login');
+        window.location.replace('/student/login');
         return;
       }
 
@@ -183,8 +183,7 @@ export default function StudentDashboardPage() {
     clearActiveTabSession();
     const supabase = createClient();
     await supabase.auth.signOut();
-    router.push('/student/login');
-    router.refresh();
+    window.location.replace('/student/login');
   };
 
   const filteredResources = resources.filter((item) => {

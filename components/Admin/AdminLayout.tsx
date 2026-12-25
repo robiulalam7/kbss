@@ -63,8 +63,7 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
   const handleLogout = async () => {
     setIsLeaving(true);
     await logoutUser();
-    router.push('/admin/login');
-    router.refresh();
+    window.location.replace('/admin/login');
   };
 
   const handleVisitLiveSite = async (e: React.MouseEvent) => {

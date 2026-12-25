@@ -89,8 +89,7 @@ export default function StudentRegisterPage() {
         }
 
         markActiveTabSession();
-        router.push('/student');
-        router.refresh();
+        window.location.replace('/student');
         return;
       }
 
@@ -167,8 +166,7 @@ export default function StudentRegisterPage() {
           return;
         }
 
-        router.push('/student');
-        router.refresh();
+        window.location.replace('/student');
         return;
       }
 
