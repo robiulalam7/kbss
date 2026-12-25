@@ -1,17 +1,23 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useSchool } from '@/context/SchoolContext';
 import { createClient, markActiveTabSession } from '@/lib/supabase/client';
 
 export default function AdminLoginPage() {
+  const router = useRouter();
   const { loginUser, schoolInfo } = useSchool();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    router.prefetch('/admin');
+  }, [router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +46,7 @@ export default function AdminLoginPage() {
 
       markActiveTabSession();
       loginUser('superadmin', data.user.email || email.trim(), 'সুপার অ্যাডমিনিস্ট্রেটর');
-      window.location.href = '/admin';
+      router.replace('/admin');
     } catch {
       setError('লগইন করতে সমস্যা হয়েছে।');
       setLoading(false);

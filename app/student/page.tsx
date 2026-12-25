@@ -63,48 +63,35 @@ export default function StudentDashboardPage() {
   const loadStudentData = async () => {
     setLoading(true);
     try {
-      const [profRes, resRes, classResultRes] = await Promise.all([
-        fetch('/api/student/profile', { cache: 'no-store' }),
-        fetch('/api/resources', { cache: 'no-store' }),
-        fetch('/api/class-results', { cache: 'no-store' }),
-      ]);
+      const res = await fetch('/api/student/dashboard', { cache: 'no-store' });
 
-      if (profRes.status === 401) {
+      if (res.status === 401) {
         router.replace('/student/login');
         return;
       }
 
-      const profJson = await profRes.json();
-      if (profJson?.success && profJson.data) {
-        const p: StudentProfile = profJson.data;
-        setProfile(p);
-        setProfileForm({
-          fullName: p.fullName,
-          roll: p.roll,
-          reg: p.reg || '',
-          className: p.className,
-          studentGroup: p.studentGroup || 'সাধারণ',
-          session: p.session || '2026',
-          phone: p.phone || '',
-        });
-
-        const markRes = await fetch('/api/student/marksheet', { cache: 'no-store' });
-        const markJson = await markRes.json();
-        if (markJson?.success && markJson.data) {
-          setMarksheet(markJson.data.marksheet || null);
+      const json = await res.json().catch(() => null);
+      if (json?.success && json.data) {
+        const d = json.data;
+        if (d.profile) {
+          const p: StudentProfile = d.profile;
+          setProfile(p);
+          setProfileForm({
+            fullName: p.fullName,
+            roll: p.roll,
+            reg: p.reg || '',
+            className: p.className,
+            studentGroup: p.studentGroup || 'সাধারণ',
+            session: p.session || '2026',
+            phone: p.phone || '',
+          });
+        } else {
+          setActiveTab('profile');
         }
-      } else {
-        setActiveTab('profile');
-      }
 
-      const resJson = await resRes.json();
-      if (resJson?.success && Array.isArray(resJson.data)) {
-        setResources(resJson.data);
-      }
-
-      const classResultJson = await classResultRes.json().catch(() => null);
-      if (classResultJson?.success && Array.isArray(classResultJson.data)) {
-        setClassResultSheets(classResultJson.data);
+        setMarksheet(d.marksheet || null);
+        if (Array.isArray(d.resources)) setResources(d.resources);
+        if (Array.isArray(d.classResultSheets)) setClassResultSheets(d.classResultSheets);
       }
     } catch (err) {
       console.error('Failed to load student dashboard:', err);

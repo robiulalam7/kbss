@@ -356,6 +356,18 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
       } catch (err) {
         console.warn('IndexedDB secondary sync warning:', err);
       }
+      const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
+      const isAuthOnlyPage =
+        pathname === '/admin/login' ||
+        pathname === '/student/login' ||
+        pathname === '/student/register' ||
+        pathname === '/student/forgot-password';
+
+      // Skip heavy 8-table sync & session round-trip on login/register pages so login is instant
+      if (isAuthOnlyPage) {
+        return;
+      }
+
       await loadFromSupabase();
 
       // Verify live Supabase Auth session (auto-logout if user reopened site in a fresh tab/browser)

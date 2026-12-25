@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useSchool } from '@/context/SchoolContext';
@@ -15,6 +15,10 @@ export default function StudentLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    router.prefetch('/student');
+  }, [router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,8 +54,7 @@ export default function StudentLoginPage() {
       }
 
       markActiveTabSession();
-      router.push('/student');
-      router.refresh();
+      router.replace('/student');
     } catch (err: any) {
       setError(err?.message || 'লগইন করতে সমস্যা হয়েছে।');
       setLoading(false);
