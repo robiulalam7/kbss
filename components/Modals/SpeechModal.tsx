@@ -38,12 +38,14 @@ export default function SpeechModal() {
             }}
           >
             <img
-              src={person.photo}
-              alt={person.name}
+              src={person.photo || '/assets/images/kbss_logo.png'}
+              alt={person.name || 'KBSS'}
               style={{
                 width: '100px',
                 height: '120px',
-                objectFit: 'cover',
+                objectFit: person.photo ? 'cover' : 'contain',
+                background: person.photo ? undefined : '#f8fafc',
+                padding: person.photo ? undefined : '10px',
                 borderRadius: '8px',
                 border: '2px solid var(--border-color)',
               }}

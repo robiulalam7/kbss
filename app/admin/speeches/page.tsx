@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/Admin/AdminLayout';
 import { useSchool } from '@/context/SchoolContext';
 
@@ -28,6 +28,23 @@ export default function AdminSpeechesPage() {
     summary: schoolInfo.headmaster.summary,
     speechText: schoolInfo.headmaster.speech.join('\n\n'),
   });
+
+  useEffect(() => {
+    setChairmanForm({
+      name: schoolInfo.chairman.name,
+      title: schoolInfo.chairman.title,
+      photo: schoolInfo.chairman.photo,
+      summary: schoolInfo.chairman.summary,
+      speechText: schoolInfo.chairman.speech.join('\n\n'),
+    });
+    setHeadmasterForm({
+      name: schoolInfo.headmaster.name,
+      title: schoolInfo.headmaster.title,
+      photo: schoolInfo.headmaster.photo,
+      summary: schoolInfo.headmaster.summary,
+      speechText: schoolInfo.headmaster.speech.join('\n\n'),
+    });
+  }, [schoolInfo.chairman, schoolInfo.headmaster]);
 
   const handleSaveChairman = (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,12 +134,8 @@ export default function AdminSpeechesPage() {
                 label="ম্যানেজিং কমিটি সভাপতির অফিসিয়াল প্রোফাইল ছবি"
                 currentImage={chairmanForm.photo}
                 onImageChange={(newPhoto) => setChairmanForm((prev) => ({ ...prev, photo: newPhoto }))}
-                defaultPresetImage="/assets/images/chairman.jpg"
-                presets={[
-                  { label: 'বর্তমান সভাপতি', path: '/assets/images/chairman.jpg' },
-                  { label: 'প্রধান শিক্ষক', path: '/assets/images/headmaster.jpg' },
-                  { label: 'সিনিয়র শিক্ষক', path: '/assets/images/fazlur-rahman.jpg' },
-                ]}
+                defaultPresetImage="/assets/images/kbss_logo.png"
+                presets={[{ label: 'বিদ্যালয় লোগো', path: '/assets/images/kbss_logo.png' }]}
                 helpText="ডিভাইস (কম্পিউটার বা মোবাইল) থেকে সভাপতির ছবি আপলোড করুন। ফাইলটি স্বয়ংক্রিয়ভাবে কম্প্রেস হয়ে স্থায়ীভাবে সংরক্ষিত হবে।"
               />
 
@@ -196,7 +209,6 @@ export default function AdminSpeechesPage() {
                   { label: 'প্রধান শিক্ষক', path: '/assets/images/headmaster.jpg' },
                   { label: 'সহকারী প্রধান শিক্ষক', path: '/assets/images/asst_headmaster.jpg' },
                   { label: 'শিক্ষিকা', path: '/assets/images/senior_teacher.jpg' },
-                  { label: 'সভাপতি', path: '/assets/images/chairman.jpg' },
                 ]}
                 helpText="ডিভাইস থেকে প্রধান শিক্ষকের ছবি আপলোড করুন। এটি স্বয়ংক্রিয়ভাবে অপ্টিমাইজ হবে এবং হোমপেজে দৃশ্যমান হবে।"
               />

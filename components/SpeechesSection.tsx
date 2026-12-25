@@ -27,35 +27,67 @@ export default function SpeechesSection() {
               </div>
               <i className="fas fa-award" style={{ color: 'var(--accent-gold)', fontSize: '1.3rem' }}></i>
             </div>
-            <div className="message-card-body">
-              <img
-                src={chairman.photo || '/assets/images/kbss_logo.png'}
-                alt={chairman.name}
-                className="message-author-thumb"
-                loading="lazy"
-                decoding="async"
-                onError={(e) => {
-                  const target = e.currentTarget;
-                  if (!target.dataset.fallbackApplied) {
-                    target.dataset.fallbackApplied = '1';
-                    target.src = '/assets/images/kbss_logo.png';
-                  }
-                }}
-              />
-              <div className="message-content-wrap">
-                <div className="quote-icon">
-                  <i className="fas fa-quote-left"></i>
-                </div>
-                <p className="message-text">"{chairman.summary}"</p>
-                <div className="message-author-info">
-                  <div className="message-author-name">{chairman.name}</div>
-                  <div className="message-author-title">{chairman.title}</div>
-                  <button className="btn-read-speech" onClick={() => openModal('speech_chairman')}>
-                    সম্পূর্ণ বাণী পড়ুন <i className="fas fa-chevron-right"></i>
-                  </button>
+            {chairman.name ? (
+              <div className="message-card-body">
+                <img
+                  src={chairman.photo || '/assets/images/kbss_logo.png'}
+                  alt={chairman.name}
+                  className="message-author-thumb"
+                  loading="lazy"
+                  decoding="async"
+                  style={!chairman.photo ? { objectFit: 'contain', padding: '10px', background: '#f8fafc' } : undefined}
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (!target.dataset.fallbackApplied) {
+                      target.dataset.fallbackApplied = '1';
+                      target.src = '/assets/images/kbss_logo.png';
+                      target.style.objectFit = 'contain';
+                      target.style.padding = '10px';
+                      target.style.background = '#f8fafc';
+                    }
+                  }}
+                />
+                <div className="message-content-wrap">
+                  <div className="quote-icon">
+                    <i className="fas fa-quote-left"></i>
+                  </div>
+                  <p className="message-text">&ldquo;{chairman.summary}&rdquo;</p>
+                  <div className="message-author-info">
+                    <div className="message-author-name">{chairman.name}</div>
+                    <div className="message-author-title">{chairman.title}</div>
+                    {chairman.speech && chairman.speech.length > 0 && (
+                      <button className="btn-read-speech" onClick={() => openModal('speech_chairman')}>
+                        সম্পূর্ণ বাণী পড়ুন <i className="fas fa-chevron-right"></i>
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
+            ) : (
+              <div
+                className="message-card-body"
+                style={{
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  textAlign: 'center',
+                  padding: '38px 22px',
+                  color: '#64748b',
+                }}
+              >
+                <img
+                  src="/assets/images/kbss_logo.png"
+                  alt="KBSS Logo"
+                  style={{ width: '64px', height: '64px', objectFit: 'contain', opacity: 0.7, marginBottom: '12px' }}
+                />
+                <div style={{ fontWeight: 600, color: '#334155', fontSize: '0.95rem' }}>
+                  সভাপতির তথ্য ও বাণী শীঘ্রই যুক্ত করা হবে
+                </div>
+                <div style={{ fontSize: '0.82rem', marginTop: '4px' }}>
+                  সুপার অ্যাডমিন প্যানেল থেকে নতুন SMC সভাপতি যোগ করতে পারবেন।
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Headmaster Message Card */}

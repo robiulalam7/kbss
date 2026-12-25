@@ -146,7 +146,7 @@ export default function AdminTeachersPage() {
       subject: '',
       phone: '',
       edu: '',
-      photo: defaultCategory === 'smc' ? '/assets/images/chairman.jpg' : '/assets/images/headmaster.jpg',
+      photo: defaultCategory === 'smc' ? '' : '/assets/images/headmaster.jpg',
       category: defaultCategory,
     });
     setIsModalOpen(true);
@@ -354,12 +354,9 @@ export default function AdminTeachersPage() {
                     label="ম্যানেজিং কমিটি সভাপতির ছবি"
                     currentImage={chairmanForm.photo}
                     onImageChange={(newPhoto) => setChairmanForm((prev) => ({ ...prev, photo: newPhoto }))}
-                    defaultPresetImage="/assets/images/chairman.jpg"
-                    presets={[
-                      { label: 'বর্তমান সভাপতি', path: '/assets/images/chairman.jpg' },
-                      { label: 'প্রধান শিক্ষক', path: '/assets/images/headmaster.jpg' },
-                    ]}
-                    helpText="ডিভাইস থেকে সভাপতির ছবি আপলোড করুন। এটি হোমপেজের বাণী সেকশনে প্রদর্শিত হবে।"
+                    defaultPresetImage="/assets/images/kbss_logo.png"
+                    presets={[{ label: 'বিদ্যালয় লোগো', path: '/assets/images/kbss_logo.png' }]}
+                    helpText="ডিভাইস থেকে নতুন সভাপতির ছবি আপলোড করুন। এটি হোমপেজের বাণী সেকশনে প্রদর্শিত হবে।"
                   />
 
                   <div className="form-row">
@@ -407,9 +404,34 @@ export default function AdminTeachersPage() {
                     ></textarea>
                   </div>
 
-                  <button type="submit" className="btn-admin-primary">
-                    <i className="fas fa-save"></i> সভাপতির তথ্য ও বাণী সংরক্ষণ করুন
-                  </button>
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                    <button type="submit" className="btn-admin-primary">
+                      <i className="fas fa-save"></i> সভাপতির তথ্য ও বাণী সংরক্ষণ করুন
+                    </button>
+                    {schoolInfo.chairman.name && (
+                      <button
+                        type="button"
+                        className="btn-admin-outline"
+                        style={{ color: '#dc2626', borderColor: '#fca5a5' }}
+                        onClick={() => {
+                          if (confirm('বর্তমান SMC সভাপতির তথ্য ও বাণী মুছে ফেলতে চান?')) {
+                            updateSchoolInfo({
+                              chairman: {
+                                name: '',
+                                role: 'সভাপতি',
+                                title: 'সভাপতি, বিদ্যালয় পরিচালনা পর্ষদ (SMC)',
+                                photo: '',
+                                summary: '',
+                                speech: [],
+                              },
+                            });
+                          }
+                        }}
+                      >
+                        <i className="fas fa-trash-alt"></i> সভাপতি মুছে ফেলুন
+                      </button>
+                    )}
+                  </div>
                 </form>
               </div>
             </div>
@@ -890,8 +912,8 @@ export default function AdminTeachersPage() {
                   label="প্রোফাইল ছবি"
                   currentImage={form.photo}
                   onImageChange={(newPhoto) => setForm((prev) => ({ ...prev, photo: newPhoto }))}
-                  defaultPresetImage={form.category === 'smc' ? '/assets/images/chairman.jpg' : '/assets/images/headmaster.jpg'}
-                  presets={TEACHER_PRESETS}
+                  defaultPresetImage={form.category === 'smc' ? '/assets/images/kbss_logo.png' : '/assets/images/headmaster.jpg'}
+                  presets={TEACHER_PRESETS.filter((p) => p.path !== '/assets/images/chairman.jpg')}
                   helpText="আপনার ডিভাইস (মোবাইল বা পিসি) থেকে ছবি আপলোড করুন। ছবি স্বয়ংক্রিয়ভাবে অপ্টিমাইজ হয়ে দ্রুত লোড হবে।"
                 />
 
