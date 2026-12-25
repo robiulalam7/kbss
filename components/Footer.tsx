@@ -164,9 +164,28 @@ export default function Footer() {
 
         {/* Copyright Bar */}
         <div className="copyright-bar">
-          <div className="copyright-inner" style={{ justifyContent: 'center', textAlign: 'center' }}>
+          <div
+            className="copyright-inner"
+            style={{
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              textAlign: 'center',
+              gap: '6px',
+            }}
+          >
             <div>
               © ২০২৬ {schoolInfo.schoolNameBn}। সর্বস্বত্ব সংরক্ষিত। | EIIN: {schoolInfo.eiin} | কেন্দ্র কোড: ৭৮১২
+            </div>
+            <div style={{ fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.6 }}>
+              Software developed by <strong style={{ color: '#ffc000' }}>Robiul Alam</strong> | Contact:{' '}
+              <a href="tel:01741554455" style={{ color: '#e2e8f0', textDecoration: 'underline' }}>
+                01741554455
+              </a>{' '}
+              |{' '}
+              <a href="mailto:robiulbubt7@gmail.com" style={{ color: '#e2e8f0', textDecoration: 'underline' }}>
+                robiulbubt7@gmail.com
+              </a>
             </div>
           </div>
         </div>
