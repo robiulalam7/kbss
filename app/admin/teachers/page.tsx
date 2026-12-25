@@ -7,24 +7,13 @@ import { Teacher, TeacherCategory } from '@/types/school';
 import ProfileImageUpload from '@/components/Admin/ProfileImageUpload';
 import { getTeacherCategory, TEACHER_CATEGORY_META } from '@/lib/teacherCategory';
 
-const TEACHER_PRESETS = [
-  { label: 'প্রধান শিক্ষক', path: '/assets/images/headmaster.jpg' },
-  { label: 'সহকারী প্র.', path: '/assets/images/asst_headmaster.jpg' },
-  { label: 'শিক্ষিকা', path: '/assets/images/senior_teacher.jpg' },
-  { label: 'সিনিয়র শিক্ষক (ফজলুর)', path: '/assets/images/fazlur-rahman.jpg' },
-  { label: 'সহকারী শিক্ষক (খায়ের)', path: '/assets/images/khair.jpg' },
-  { label: 'সহকারী শিক্ষক (ফকরুল)', path: '/assets/images/fukrul.jpg' },
-  { label: 'সহকারী শিক্ষক (সোলাইমান)', path: '/assets/images/solaiman.jpg' },
-  { label: 'অফিস স্টাফ (সালাম)', path: '/assets/images/salam.jpg' },
-  { label: 'আইসিটি শিক্ষক (রবিউল)', path: '/assets/images/robiul_alam.jpg' },
-  { label: 'সভাপতি', path: '/assets/images/chairman.jpg' },
+const QUICK_ROLES = [
+  'প্রধান শিক্ষক',
+  'সহকারী প্রধান শিক্ষক',
+  'সিনিয়র শিক্ষক',
+  'সহকারী শিক্ষক',
+  'অফিস স্টাফ',
 ];
-
-const QUICK_ROLES_BY_CATEGORY: Record<TeacherCategory, string[]> = {
-  teacher: ['প্রধান শিক্ষক', 'সহকারী প্রধান শিক্ষক', 'সিনিয়র শিক্ষক', 'সহকারী শিক্ষক', 'আইসিটি শিক্ষক'],
-  smc: ['সভাপতি (SMC)', 'সহ-সভাপতি', 'সদস্য সচিব (প্রধান শিক্ষক)', 'শিক্ষানুরাগী সদস্য', 'অভিভাবক সদস্য', 'দাতা সদস্য'],
-  staff: ['অফিস সহকারী ও হিসাবরক্ষক', 'কম্পিউটার অপারেটর', 'ল্যাব সহকারী', 'অফিস সহায়ক', 'নিরাপত্তাকর্মী / নৈশপ্রহরী'],
-};
 
 export default function AdminTeachersPage() {
   const {
@@ -355,7 +344,6 @@ export default function AdminTeachersPage() {
                     currentImage={chairmanForm.photo}
                     onImageChange={(newPhoto) => setChairmanForm((prev) => ({ ...prev, photo: newPhoto }))}
                     defaultPresetImage="/assets/images/kbss_logo.png"
-                    presets={[{ label: 'বিদ্যালয় লোগো', path: '/assets/images/kbss_logo.png' }]}
                   />
 
                   <div className="form-row">
@@ -448,10 +436,6 @@ export default function AdminTeachersPage() {
                     currentImage={headmasterForm.photo}
                     onImageChange={(newPhoto) => setHeadmasterForm((prev) => ({ ...prev, photo: newPhoto }))}
                     defaultPresetImage="/assets/images/headmaster.jpg"
-                    presets={[
-                      { label: 'প্রধান শিক্ষক', path: '/assets/images/headmaster.jpg' },
-                      { label: 'সহকারী প্রধান শিক্ষক', path: '/assets/images/asst_headmaster.jpg' },
-                    ]}
                   />
 
                   <div className="form-row">
@@ -910,8 +894,7 @@ export default function AdminTeachersPage() {
                   label="প্রোফাইল ছবি"
                   currentImage={form.photo}
                   onImageChange={(newPhoto) => setForm((prev) => ({ ...prev, photo: newPhoto }))}
-                  defaultPresetImage={form.category === 'smc' ? '/assets/images/kbss_logo.png' : '/assets/images/headmaster.jpg'}
-                  presets={TEACHER_PRESETS.filter((p) => p.path !== '/assets/images/chairman.jpg')}
+                  defaultPresetImage="/assets/images/kbss_logo.png"
                 />
 
                 <div className="form-row">
@@ -952,10 +935,10 @@ export default function AdminTeachersPage() {
                 {/* Quick Role Suggestions */}
                 <div style={{ marginBottom: '16px' }}>
                   <div style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 600, marginBottom: '6px' }}>
-                    পদবির দ্রুত নির্বাচন ({TEACHER_CATEGORY_META[form.category].labelBn}):
+                    পদবির দ্রুত নির্বাচন:
                   </div>
                   <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                    {QUICK_ROLES_BY_CATEGORY[form.category].map((roleName, idx) => (
+                    {QUICK_ROLES.map((roleName, idx) => (
                       <button
                         key={idx}
                         type="button"
