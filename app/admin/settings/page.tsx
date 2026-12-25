@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import AdminLayout from '@/components/Admin/AdminLayout';
 import { useSchool } from '@/context/SchoolContext';
 import { SchoolInfo } from '@/types/school';
-import ProfileImageUpload from '@/components/Admin/ProfileImageUpload';
 
 export default function AdminSettingsPage() {
   const { schoolInfo, updateSchoolInfo, resetAllData } = useSchool();
@@ -366,102 +365,13 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        {/* Section 4: Developer Profile */}
-        <div className="admin-card">
-          <div className="admin-card-header">
-            <div className="admin-card-title">
-              <i className="fas fa-laptop-code" style={{ color: '#10b981' }}></i> ফুটার ডেভেলপার প্রোফাইল কার্ড
-            </div>
-          </div>
-          <div className="admin-card-body">
-            <div className="form-row">
-              <div className="form-group">
-                <label className="form-label">ডেভেলপারের নাম</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  value={form.developer.name}
-                  onChange={(e) =>
-                    setForm({ ...form, developer: { ...form.developer, name: e.target.value } })
-                  }
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label className="form-label">পদবি / Role</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  value={form.developer.role}
-                  onChange={(e) =>
-                    setForm({ ...form, developer: { ...form.developer, role: e.target.value } })
-                  }
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label className="form-label">কোম্পানি / Agency</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  value={form.developer.company}
-                  onChange={(e) =>
-                    setForm({ ...form, developer: { ...form.developer, company: e.target.value } })
-                  }
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="form-row">
-              <div className="form-group">
-                <label className="form-label">ডেভেলপার ফোন</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  value={form.developer.phone}
-                  onChange={(e) =>
-                    setForm({ ...form, developer: { ...form.developer, phone: e.target.value } })
-                  }
-                />
-              </div>
-              <div className="form-group">
-                <label className="form-label">ডেভেলপার ইমেইল</label>
-                <input
-                  type="email"
-                  className="form-control"
-                  value={form.developer.email}
-                  onChange={(e) =>
-                    setForm({ ...form, developer: { ...form.developer, email: e.target.value } })
-                  }
-                />
-              </div>
-            </div>
-
-            <div style={{ marginTop: '16px' }}>
-              <ProfileImageUpload
-                label="ডেভেলপার প্রোফাইল কার্ডের ছবি"
-                currentImage={form.developer.avatar}
-                onImageChange={(newAvatar) =>
-                  setForm({ ...form, developer: { ...form.developer, avatar: newAvatar } })
-                }
-                defaultPresetImage="/assets/images/dev_profile.jpg"
-                presets={[
-                  { label: 'ডিফল্ট ডেভেলপার ছবি', path: '/assets/images/dev_profile.jpg' },
-                ]}
-                aspectRatio="square"
-              />
-            </div>
-          </div>
-        </div>
-
         {/* Submit Actions */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '24px 0' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', margin: '24px 0' }}>
           <button type="submit" className="btn-admin-primary" style={{ padding: '12px 28px', fontSize: '1rem' }}>
             <i className="fas fa-save"></i> সকল সেটিংস সংরক্ষণ করুন
           </button>
 
-          <div style={{ display: 'flex', gap: '10px' }}>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <button type="button" className="btn-admin-outline" onClick={handleExportData}>
               <i className="fas fa-download"></i> ডাটা ব্যাকআপ ডাউনলোড (JSON)
             </button>
