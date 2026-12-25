@@ -73,15 +73,15 @@ export default function AdminAdmissionsPage() {
 
       <div className="admin-card">
         <div className="admin-card-header">
-          <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
-            <div style={{ position: 'relative' }}>
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', flex: '1 1 240px', minWidth: 0 }}>
+            <div style={{ position: 'relative', flex: '1 1 200px', maxWidth: '280px' }}>
               <input
                 type="text"
                 placeholder="শিক্ষার্থীর নাম, ট্র্যাকিং নং বা মোবাইল..."
                 className="form-control"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                style={{ width: '280px', paddingLeft: '32px', fontSize: '0.84rem' }}
+                style={{ width: '100%', paddingLeft: '32px', fontSize: '0.84rem' }}
               />
               <i
                 className="fas fa-search"
@@ -93,7 +93,7 @@ export default function AdminAdmissionsPage() {
               className="form-control"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              style={{ width: '160px', fontSize: '0.84rem' }}
+              style={{ width: '100%', maxWidth: '170px', fontSize: '0.84rem' }}
             >
               <option value="all">সকল আবেদন</option>
               <option value="Pending">বিচারাধীন (Pending)</option>
@@ -256,7 +256,7 @@ export default function AdminAdmissionsPage() {
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
                     gap: '12px',
                     margin: '18px 0',
                     fontSize: '0.88rem',
@@ -295,7 +295,7 @@ export default function AdminAdmissionsPage() {
                   <div>
                     <strong>পূর্বে অধ্যয়নরত প্রতিষ্ঠান:</strong> {viewingApp.prevSchool || 'প্রযোজ্য নয়'}
                   </div>
-                  <div style={{ gridColumn: 'span 2' }}>
+                  <div style={{ gridColumn: '1 / -1' }}>
                     <strong>স্থায়ী ঠিকানা:</strong> {viewingApp.address || 'তথ্য প্রদান করা হয়নি'}
                   </div>
                   <div>
@@ -318,8 +318,8 @@ export default function AdminAdmissionsPage() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
-                <div style={{ display: 'flex', gap: '8px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                   <button
                     type="button"
                     className="btn-admin-primary"
@@ -343,7 +343,7 @@ export default function AdminAdmissionsPage() {
                     <i className="fas fa-times"></i> বাতিল করুন
                   </button>
                 </div>
-                <div style={{ display: 'flex', gap: '8px' }}>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                   <button type="button" className="btn-admin-outline" onClick={() => window.print()}>
                     <i className="fas fa-print"></i> প্রবেশপত্র প্রিন্ট
                   </button>

@@ -391,18 +391,18 @@ export default function AdminResultsPage() {
       {activeMainTab === 'individual_students' && (
         <div className="admin-card">
           <div className="admin-card-header">
-            <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', flex: '1 1 240px', minWidth: 0 }}>
               <button type="button" className="btn-admin-primary" onClick={openAddModal}>
                 <i className="fas fa-plus-circle"></i> নতুন শিক্ষার্থী ফলাফল এন্ট্রি করুন
               </button>
-              <div style={{ position: 'relative' }}>
+              <div style={{ position: 'relative', flex: '1 1 180px', maxWidth: '240px' }}>
                 <input
                   type="text"
                   placeholder="রোল বা নাম খুঁজুন..."
                   className="form-control"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  style={{ width: '220px', paddingLeft: '32px', fontSize: '0.84rem' }}
+                  style={{ width: '100%', paddingLeft: '32px', fontSize: '0.84rem' }}
                 />
                 <i
                   className="fas fa-search"

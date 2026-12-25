@@ -127,7 +127,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* 3. RECENT ADMISSIONS & RECENT NOTICES GRID */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(460px, 1fr))', gap: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: '24px' }}>
         {/* Recent Admissions */}
         <div className="admin-card">
           <div className="admin-card-header">

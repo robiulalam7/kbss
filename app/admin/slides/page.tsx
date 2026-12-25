@@ -196,7 +196,7 @@ export default function AdminSlidesPage() {
         </div>
 
         <div className="admin-card-body">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '20px' }}>
             {slides.map((slide, idx) => (
               <div
                 key={slide.id}

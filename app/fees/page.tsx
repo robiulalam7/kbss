@@ -59,6 +59,17 @@ export default function FeesAndQualificationPage() {
   return (
     <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: "'Hind Siliguri', 'Poppins', sans-serif" }}>
       <style jsx global>{`
+        @media (max-width: 640px) {
+          .fees-header-inner h1 {
+            font-size: 1.1rem !important;
+          }
+          .fees-header-inner p {
+            font-size: 0.78rem !important;
+          }
+          .fees-main {
+            padding: 18px 12px 44px !important;
+          }
+        }
         @media print {
           .fees-no-print {
             display: none !important;
@@ -74,11 +85,12 @@ export default function FeesAndQualificationPage() {
         style={{
           background: 'linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)',
           color: '#ffffff',
-          padding: '22px 16px',
+          padding: '20px 14px',
           boxShadow: '0 4px 14px rgba(0,0,0,0.14)',
         }}
       >
         <div
+          className="fees-header-inner"
           style={{
             maxWidth: '1100px',
             margin: '0 auto',
@@ -138,7 +150,7 @@ export default function FeesAndQualificationPage() {
         </div>
       </header>
 
-      <main style={{ maxWidth: '1100px', margin: '0 auto', padding: '28px 16px 60px' }}>
+      <main className="fees-main" style={{ maxWidth: '1100px', margin: '0 auto', padding: '28px 16px 60px' }}>
         {loading ? (
           <div style={{ textAlign: 'center', padding: '60px 20px', color: '#475569' }}>
             <i className="fas fa-spinner fa-spin" style={{ fontSize: '2rem', color: '#ea2027', marginBottom: '12px' }}></i>

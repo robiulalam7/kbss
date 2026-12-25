@@ -29,17 +29,7 @@ export default function ResultsSection() {
         </div>
 
         {/* Main SSC Results Card */}
-        <div
-          style={{
-            maxWidth: '960px',
-            margin: '0 auto',
-            background: '#ffffff',
-            borderRadius: '16px',
-            padding: '32px',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.06)',
-            border: '1px solid #e2e8f0',
-          }}
-        >
+        <div className="results-main-card">
           {/* Year Selector Bar */}
           <div
             style={{
@@ -105,18 +95,7 @@ export default function ResultsSection() {
           {selectedSscResult ? (
             <div>
               {/* Header Banner */}
-              <div
-                style={{
-                  background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
-                  color: '#ffffff',
-                  borderRadius: '14px',
-                  padding: '24px 28px',
-                  marginBottom: '26px',
-                  position: 'relative',
-                  overflow: 'hidden',
-                  boxShadow: '0 8px 20px rgba(15, 23, 42, 0.12)',
-                }}
-              >
+              <div className="results-header-banner">
                 <div
                   style={{
                     display: 'flex',
@@ -281,19 +260,7 @@ export default function ResultsSection() {
               </div>
 
               {/* PDF Action Center */}
-              <div
-                style={{
-                  background: '#f8fafc',
-                  border: '1px solid #cbd5e1',
-                  borderRadius: '14px',
-                  padding: '22px 28px',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: '16px',
-                }}
-              >
+              <div className="results-pdf-bar">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                   <div
                     style={{
@@ -429,9 +396,7 @@ export default function ResultsSection() {
                   <iframe
                     src={selectedSscResult.pdfUrl}
                     title={`SSC Result ${selectedSscResult.year}`}
-                    width="100%"
-                    height="650px"
-                    style={{ border: 'none', display: 'block' }}
+                    className="results-inline-iframe"
                   />
                 </div>
               )}
@@ -479,16 +444,7 @@ export default function ResultsSection() {
               }}
             >
               {/* Modal Header */}
-              <div
-                style={{
-                  padding: '16px 22px',
-                  background: '#0f172a',
-                  color: '#ffffff',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                }}
-              >
+              <div className="results-pdf-modal-header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <i className="fas fa-file-pdf" style={{ color: '#ea2027', fontSize: '1.3rem' }}></i>
                   <div>

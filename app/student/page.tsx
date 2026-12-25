@@ -272,7 +272,7 @@ export default function StudentDashboardPage() {
         style={{
           background: 'linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)',
           color: '#ffffff',
-          padding: '16px 24px',
+          padding: '14px 16px',
           boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
         }}
       >
@@ -664,7 +664,7 @@ export default function StudentDashboardPage() {
                   placeholder="বিষয় বা শিরোনাম খুঁজুন..."
                   value={resourceSearch}
                   onChange={(e) => setResourceSearch(e.target.value)}
-                  style={{ width: '210px', fontSize: '0.84rem', padding: '7px 12px' }}
+                  style={{ width: '100%', maxWidth: '230px', fontSize: '0.84rem', padding: '7px 12px' }}
                 />
               </div>
             </div>
@@ -678,7 +678,7 @@ export default function StudentDashboardPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 270px), 1fr))',
                   gap: '16px',
                 }}
               >

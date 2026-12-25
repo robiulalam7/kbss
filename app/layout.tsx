@@ -1,7 +1,13 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './admin.css';
 import { SchoolProvider } from '@/context/SchoolContext';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+};
 
 export const metadata: Metadata = {
   title: 'কালী বাজার মাধ্যমিক বিদ্যালয় | Kalibazar Secondary School - EIIN: 105699',

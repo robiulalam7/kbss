@@ -73,14 +73,29 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
 
   return (
     <div className="admin-wrapper">
+      {sidebarOpen && (
+        <div
+          className="admin-sidebar-backdrop"
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
       {/* Sidebar */}
       <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="admin-sidebar-header">
           <img src="/assets/images/kbss_logo.png" alt="Logo" className="admin-logo-img" />
-          <div>
+          <div style={{ flex: 1, minWidth: 0 }}>
             <div className="admin-brand-title">{schoolInfo.schoolNameBn}</div>
             <span className="admin-brand-sub">সুপার অ্যাডমিন প্যানেল</span>
           </div>
+          <button
+            type="button"
+            className="admin-sidebar-close"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close Sidebar"
+          >
+            <i className="fas fa-times"></i>
+          </button>
         </div>
 
         <nav className="admin-nav">
@@ -151,9 +166,9 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
             >
               <i className="fas fa-bars"></i>
             </button>
-            <div>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, margin: 0, color: '#0f172a' }}>{title}</h2>
-              {subtitle && <p style={{ fontSize: '0.8rem', color: '#64748b', margin: '2px 0 0 0' }}>{subtitle}</p>}
+            <div style={{ minWidth: 0 }}>
+              <h2 className="admin-topbar-title">{title}</h2>
+              {subtitle && <p className="admin-topbar-subtitle">{subtitle}</p>}
             </div>
           </div>
 

@@ -625,17 +625,7 @@ export default function AdmissionModal() {
           ) : (
             <div id="admissionSlipPreview">
               {/* Printable & PDF-capturable Official Admission Slip */}
-              <div
-                ref={slipRef}
-                style={{
-                  border: '2px solid #0f172a',
-                  padding: '28px',
-                  borderRadius: '10px',
-                  background: '#ffffff',
-                  color: '#0f172a',
-                  fontFamily: "'Hind Siliguri', 'Poppins', sans-serif",
-                }}
-              >
+              <div ref={slipRef} className="admission-slip-card">
                 {/* School Header */}
                 <div
                   style={{
@@ -764,16 +754,7 @@ export default function AdmissionModal() {
                 </div>
 
                 {/* Signatures */}
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    marginTop: '32px',
-                    paddingTop: '8px',
-                    fontSize: '0.82rem',
-                    color: '#334155',
-                  }}
-                >
+                <div className="admission-slip-signatures">
                   <div style={{ textAlign: 'center', borderTop: '1px solid #64748b', paddingTop: '6px', minWidth: '150px' }}>
                     আবেদনকারী / অভিভাবকের স্বাক্ষর
                   </div>

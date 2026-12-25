@@ -100,14 +100,14 @@ export default function AdminNoticesPage() {
             <button type="button" className="btn-admin-primary" onClick={openAddModal}>
               <i className="fas fa-plus-circle"></i> নতুন নোটিশ প্রকাশ করুন
             </button>
-            <div style={{ position: 'relative' }}>
+            <div style={{ position: 'relative', flex: '1 1 180px', maxWidth: '240px' }}>
               <input
                 type="text"
                 placeholder="নোটিশ খুঁজুন..."
                 className="form-control"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                style={{ width: '220px', paddingLeft: '32px', fontSize: '0.84rem' }}
+                style={{ width: '100%', paddingLeft: '32px', fontSize: '0.84rem' }}
               />
               <i
                 className="fas fa-search"
@@ -118,7 +118,7 @@ export default function AdminNoticesPage() {
               className="form-control"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              style={{ width: '150px', fontSize: '0.84rem' }}
+              style={{ width: '100%', maxWidth: '160px', fontSize: '0.84rem' }}
             >
               <option value="all">সকল ক্যাটাগরি</option>
               <option value="admission">ভর্তি সংক্রান্ত</option>

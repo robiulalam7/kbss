@@ -272,14 +272,14 @@ export default function AdminTeachersPage() {
             </div>
 
             {/* Search Input */}
-            <div style={{ position: 'relative' }}>
+            <div style={{ position: 'relative', flex: '1 1 180px', maxWidth: '240px' }}>
               <input
                 type="text"
                 placeholder="নাম, বিষয় বা পদবি খুঁজুন..."
                 className="form-control"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                style={{ width: '220px', paddingLeft: '32px', fontSize: '0.84rem' }}
+                style={{ width: '100%', paddingLeft: '32px', fontSize: '0.84rem' }}
               />
               <i
                 className="fas fa-search"

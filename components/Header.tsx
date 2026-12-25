@@ -7,6 +7,7 @@ import { useSchool } from '@/context/SchoolContext';
 export default function Header() {
   const { schoolInfo, openModal, lang, toggleLang } = useSchool();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -20,6 +21,34 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        setOpenDropdown(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+    setOpenDropdown(null);
+  };
+
+  const toggleDropdown = (key: string) => {
+    setOpenDropdown((prev) => (prev === key ? null : key));
+  };
 
   return (
     <>
@@ -120,24 +149,60 @@ export default function Header() {
 
       {/* 3. NAVIGATION BAR (Sticky Menu) */}
       <nav className={`nav-bar ${isScrolled ? 'sticky-nav' : ''}`} id="navbar">
+        {mobileMenuOpen && (
+          <div
+            className="nav-mobile-backdrop"
+            onClick={closeMobileMenu}
+            aria-hidden="true"
+          />
+        )}
         <div className="container nav-container">
-          <ul className={`nav-menu ${mobileMenuOpen ? 'mobile-active' : ''}`} id="navMenu">
+          <ul className={`nav-menu ${mobileMenuOpen ? 'mobile-active show' : ''}`} id="navMenu">
+            <li className="nav-drawer-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                <img
+                  src="/assets/images/kbss_logo.png"
+                  alt="KBSS"
+                  style={{ width: '34px', height: '34px', borderRadius: '50%', background: '#fff', padding: '2px', flexShrink: 0 }}
+                />
+                <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#fff', lineHeight: 1.2 }}>
+                  মেনু
+                </span>
+              </div>
+              <button
+                type="button"
+                className="nav-drawer-close"
+                onClick={closeMobileMenu}
+                aria-label="Close Menu"
+              >
+                <i className="fas fa-times"></i>
+              </button>
+            </li>
             <li className="nav-item">
-              <Link href="#home" className="nav-link active">
+              <Link href="#home" className="nav-link active" onClick={closeMobileMenu}>
                 <i className="fas fa-home"></i> হোম
               </Link>
             </li>
-            <li className="nav-item">
-              <a href="#about" className="nav-link">
-                আমাদের পরিচিতি <i className="fas fa-chevron-down arrow-down"></i>
-              </a>
+            <li className={`nav-item ${openDropdown === 'about' ? 'dropdown-open' : ''}`}>
+              <button
+                type="button"
+                className="nav-link"
+                onClick={() => toggleDropdown('about')}
+                style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                aria-expanded={openDropdown === 'about'}
+              >
+                <span>আমাদের পরিচিতি</span> <i className="fas fa-chevron-down arrow-down"></i>
+              </button>
               <div className="dropdown-menu">
-                <a href="#about" className="dropdown-item">
+                <a href="#about" className="dropdown-item" onClick={closeMobileMenu}>
                   <i className="fas fa-history"></i> বিদ্যালয়ের ইতিহাস
                 </a>
                 <button
                   type="button"
-                  onClick={() => openModal('speech_chairman')}
+                  onClick={() => {
+                    closeMobileMenu();
+                    openModal('speech_chairman');
+                  }}
                   className="dropdown-item"
                   style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
                 >
@@ -145,52 +210,71 @@ export default function Header() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => openModal('speech_headmaster')}
+                  onClick={() => {
+                    closeMobileMenu();
+                    openModal('speech_headmaster');
+                  }}
                   className="dropdown-item"
                   style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
                 >
                   <i className="fas fa-user-graduate"></i> প্রধান শিক্ষকের বক্তব্য
                 </button>
-                <a href="#faculty" className="dropdown-item">
+                <a href="#faculty" className="dropdown-item" onClick={closeMobileMenu}>
                   <i className="fas fa-chalkboard-teacher"></i> শিক্ষক ও কর্মচারীবৃন্দ
                 </a>
-                <a href="#why-choose" className="dropdown-item">
+                <a href="#why-choose" className="dropdown-item" onClick={closeMobileMenu}>
                   <i className="fas fa-award"></i> আমাদের বৈশিষ্ট্যসমূহ
                 </a>
               </div>
             </li>
-            <li className="nav-item">
-              <a href="#academic" className="nav-link">
-                একাডেমিক <i className="fas fa-chevron-down arrow-down"></i>
-              </a>
+            <li className={`nav-item ${openDropdown === 'academic' ? 'dropdown-open' : ''}`}>
+              <button
+                type="button"
+                className="nav-link"
+                onClick={() => toggleDropdown('academic')}
+                style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                aria-expanded={openDropdown === 'academic'}
+              >
+                <span>একাডেমিক</span> <i className="fas fa-chevron-down arrow-down"></i>
+              </button>
               <div className="dropdown-menu">
-                <a href="#academic" className="dropdown-item">
+                <a href="#academic" className="dropdown-item" onClick={closeMobileMenu}>
                   <i className="fas fa-book-reader"></i> শ্রেণি ও পাঠ্যক্রম
                 </a>
-                <a href="#notices" className="dropdown-item">
+                <a href="#notices" className="dropdown-item" onClick={closeMobileMenu}>
                   <i className="fas fa-calendar-alt"></i> একাডেমিক ক্যালেন্ডার
                 </a>
-                <a href="#notices" className="dropdown-item">
+                <a href="#notices" className="dropdown-item" onClick={closeMobileMenu}>
                   <i className="fas fa-clock"></i> ক্লাসরুটিন ও পরীক্ষার রুটিন
                 </a>
-                <a href="#why-choose" className="dropdown-item">
+                <a href="#why-choose" className="dropdown-item" onClick={closeMobileMenu}>
                   <i className="fas fa-laptop-code"></i> ডিজিটাল ল্যাব সুবিধা
                 </a>
               </div>
             </li>
-            <li className="nav-item">
+            <li className={`nav-item ${openDropdown === 'admission' ? 'dropdown-open' : ''}`}>
               <button
                 type="button"
-                onClick={() => openModal('admission')}
+                onClick={() => {
+                  if (typeof window !== 'undefined' && window.innerWidth <= 992) {
+                    toggleDropdown('admission');
+                  } else {
+                    openModal('admission');
+                  }
+                }}
                 className="nav-link"
                 style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                aria-expanded={openDropdown === 'admission'}
               >
-                ভর্তি তথ্য <i className="fas fa-chevron-down arrow-down"></i>
+                <span>ভর্তি তথ্য</span> <i className="fas fa-chevron-down arrow-down"></i>
               </button>
               <div className="dropdown-menu">
                 <button
                   type="button"
-                  onClick={() => openModal('admission')}
+                  onClick={() => {
+                    closeMobileMenu();
+                    openModal('admission');
+                  }}
                   className="dropdown-item"
                   style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
                 >
@@ -198,39 +282,42 @@ export default function Header() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => openModal('admission')}
+                  onClick={() => {
+                    closeMobileMenu();
+                    openModal('admission');
+                  }}
                   className="dropdown-item"
                   style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
                 >
                   <i className="fas fa-edit"></i> অনলাইনে আবেদন করুন
                 </button>
-                <Link href="/fees" className="dropdown-item">
+                <Link href="/fees" className="dropdown-item" onClick={closeMobileMenu}>
                   <i className="fas fa-money-check-alt"></i> ফি ও যোগ্যতা
                 </Link>
               </div>
             </li>
             <li className="nav-item">
-              <a href="#notices" className="nav-link">
+              <a href="#notices" className="nav-link" onClick={closeMobileMenu}>
                 <i className="fas fa-bullhorn"></i> নোটিশ বোর্ড
               </a>
             </li>
             <li className="nav-item">
-              <a href="#results" className="nav-link">
+              <a href="#results" className="nav-link" onClick={closeMobileMenu}>
                 <i className="fas fa-poll-h"></i> ফলাফল
               </a>
             </li>
             <li className="nav-item">
-              <a href="#gallery" className="nav-link">
+              <a href="#gallery" className="nav-link" onClick={closeMobileMenu}>
                 <i className="fas fa-images"></i> গ্যালারি
               </a>
             </li>
             <li className="nav-item">
-              <a href="#faculty" className="nav-link">
+              <a href="#faculty" className="nav-link" onClick={closeMobileMenu}>
                 <i className="fas fa-users"></i> শিক্ষকমণ্ডলী
               </a>
             </li>
             <li className="nav-item">
-              <a href="#contact" className="nav-link">
+              <a href="#contact" className="nav-link" onClick={closeMobileMenu}>
                 <i className="fas fa-envelope"></i> যোগাযোগ
               </a>
             </li>
@@ -239,7 +326,7 @@ export default function Header() {
           <div className="nav-right-actions">
             <Link
               href="/student"
-              className="portal-quick-btn"
+              className="portal-quick-btn nav-student-btn"
               style={{
                 background: '#0284c7',
                 color: '#ffffff',
@@ -253,6 +340,7 @@ export default function Header() {
             <button
               className="nav-search-trigger"
               onClick={() => {
+                closeMobileMenu();
                 const el = document.getElementById('notices');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
                 const search = document.getElementById('noticeSearchInput');
@@ -266,6 +354,7 @@ export default function Header() {
               className="mobile-menu-btn"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Menu"
+              aria-expanded={mobileMenuOpen}
             >
               <i className={mobileMenuOpen ? 'fas fa-times' : 'fas fa-bars'}></i>
             </button>
