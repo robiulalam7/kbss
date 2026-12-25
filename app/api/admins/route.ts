@@ -4,6 +4,10 @@ import { getSupabaseUrl, requireAdminClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 
+const MAX_ADMINS = 3;
+const MAX_ADMINS_ERROR_MSG =
+  'সর্বোচ্চ ৩টি সুপার অ্যাডমিন অ্যাকাউন্ট তৈরি করা যাবে। নতুন অ্যাডমিন যোগ করতে হলে আগে একটি পুরোনো অ্যাডমিন মুছে ফেলুন।';
+
 function getServerAdminClient() {
   const url = getSupabaseUrl();
   const serviceKey =
@@ -40,6 +44,7 @@ export async function GET() {
     success: true,
     currentAdminId: user?.id || null,
     serverKeyAvailable: Boolean(getServerAdminClient()),
+    maxAdmins: MAX_ADMINS,
     data: (data || []).map((row) => ({
       id: row.id,
       email: row.email,
@@ -97,6 +102,25 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Enforce hard limit of 3 admins before creating the Auth user
+    const { count: currentAdminCount, error: countError } = await adminClient
+      .from('admin_profiles')
+      .select('id', { count: 'exact', head: true });
+
+    if (countError) {
+      return NextResponse.json(
+        { success: false, error: `অ্যাডমিন সংখ্যা যাচাই ব্যর্থ: ${countError.message}` },
+        { status: 500 }
+      );
+    }
+
+    if ((currentAdminCount ?? 0) >= MAX_ADMINS) {
+      return NextResponse.json(
+        { success: false, error: MAX_ADMINS_ERROR_MSG },
+        { status: 403 }
+      );
+    }
+
     // Create confirmed Auth user with app_metadata.role = 'admin' (no email rate limit!)
     const { data: created, error: createError } = await adminClient.auth.admin.createUser({
       email,
@@ -108,6 +132,12 @@ export async function POST(req: NextRequest) {
 
     if (createError || !created?.user) {
       const msg = (createError?.message || '').toLowerCase();
+      if (msg.includes('max_admins_reached') || msg.includes('maximum limit of 3')) {
+        return NextResponse.json(
+          { success: false, error: MAX_ADMINS_ERROR_MSG },
+          { status: 403 }
+        );
+      }
       if (msg.includes('already been registered') || msg.includes('already exists') || msg.includes('duplicate')) {
         return NextResponse.json(
           {
@@ -124,21 +154,31 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Insert into dedicated public.admin_profiles table
+    // Upsert into public.admin_profiles (the auth.users trigger auto-creates the row on role='admin')
     const { data: profileRow, error: profileError } = await adminClient
       .from('admin_profiles')
-      .insert({
-        id: created.user.id,
-        email,
-        full_name: fullName,
-        role,
-        phone,
-      })
+      .upsert(
+        {
+          id: created.user.id,
+          email,
+          full_name: fullName,
+          role,
+          phone,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'id' }
+      )
       .select('id, email, full_name, role, phone, created_at')
       .single();
 
     if (profileError) {
       await adminClient.auth.admin.deleteUser(created.user.id);
+      if (profileError.message.toLowerCase().includes('max_admins_reached')) {
+        return NextResponse.json(
+          { success: false, error: MAX_ADMINS_ERROR_MSG },
+          { status: 403 }
+        );
+      }
       return NextResponse.json(
         { success: false, error: `admin_profiles সংরক্ষণ ব্যর্থ: ${profileError.message}` },
         { status: 500 }

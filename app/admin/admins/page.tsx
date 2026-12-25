@@ -14,6 +14,7 @@ interface AdminRecord {
 
 export default function AdminManagersPage() {
   const [admins, setAdmins] = useState<AdminRecord[]>([]);
+  const [maxAdmins, setMaxAdmins] = useState<number>(3);
   const [currentAdminId, setCurrentAdminId] = useState<string | null>(null);
   const [serverKeyAvailable, setServerKeyAvailable] = useState<boolean>(true);
   const [loading, setLoading] = useState(true);
@@ -38,6 +39,9 @@ export default function AdminManagersPage() {
         setAdmins(json.data);
         setCurrentAdminId(json.currentAdminId || null);
         setServerKeyAvailable(Boolean(json.serverKeyAvailable));
+        if (typeof json.maxAdmins === 'number' && json.maxAdmins > 0) {
+          setMaxAdmins(json.maxAdmins);
+        }
       }
     } catch (err) {
       console.error('Failed to load admins:', err);
@@ -50,9 +54,21 @@ export default function AdminManagersPage() {
     loadAdmins();
   }, []);
 
+  const limitReached = admins.length >= maxAdmins;
+  const remainingSlots = Math.max(0, maxAdmins - admins.length);
+  const formDisabled = submitting || !serverKeyAvailable || limitReached;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setMessage(null);
+
+    if (limitReached) {
+      setMessage({
+        type: 'error',
+        text: `সর্বোচ্চ ${maxAdmins}টি সুপার অ্যাডমিন অ্যাকাউন্ট তৈরি করা যাবে। নতুন অ্যাডমিন যোগ করতে হলে আগে একটি পুরোনো অ্যাডমিন মুছে ফেলুন।`,
+      });
+      return;
+    }
 
     if (form.password.length < 6) {
       setMessage({ type: 'error', text: 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।' });
@@ -118,8 +134,26 @@ export default function AdminManagersPage() {
   return (
     <AdminLayout
       title="সুপার অ্যাডমিন ব্যবস্থাপনা"
-      subtitle="নতুন সুপার অ্যাডমিন যুক্ত করুন এবং বিদ্যমান অ্যাডমিন অ্যাকাউন্টগুলো পরিচালনা করুন"
+      subtitle={`সর্বোচ্চ ${maxAdmins}টি সুপার অ্যাডমিন অ্যাকাউন্ট যুক্ত ও পরিচালনা করুন`}
     >
+      {limitReached && (
+        <div
+          style={{
+            background: '#fef2f2',
+            border: '1px solid #ef4444',
+            color: '#991b1b',
+            padding: '12px 16px',
+            borderRadius: '10px',
+            marginBottom: '18px',
+            fontSize: '0.88rem',
+            fontWeight: 600,
+          }}
+        >
+          <i className="fas fa-ban" style={{ marginRight: '8px', color: '#dc2626' }}></i>
+          সর্বোচ্চ সীমা ({admins.length}/{maxAdmins}) পূর্ণ হয়েছে! নতুন অ্যাডমিন তৈরি করতে হলে নিচের তালিকা থেকে একটি পুরোনো অ্যাডমিন মুছে ফেলুন।
+        </div>
+      )}
+
       {!serverKeyAvailable && (
         <div
           style={{
@@ -165,9 +199,21 @@ export default function AdminManagersPage() {
           <div className="admin-card-title">
             <i className="fas fa-user-shield" style={{ color: '#ea2027' }}></i> নতুন সুপার অ্যাডমিন যুক্ত করুন
           </div>
+          <span
+            className="admin-badge"
+            style={{
+              background: limitReached ? '#fee2e2' : '#dcfce7',
+              color: limitReached ? '#b91c1c' : '#15803d',
+              fontSize: '0.8rem',
+              padding: '5px 12px',
+            }}
+          >
+            {admins.length} / {maxAdmins} ব্যবহৃত ({limitReached ? 'পূর্ণ' : `${remainingSlots}টি খালি`})
+          </span>
         </div>
         <div className="admin-card-body">
           <form onSubmit={handleSubmit}>
+            <fieldset disabled={formDisabled} style={{ border: 'none', padding: 0, margin: 0, opacity: limitReached ? 0.6 : 1 }}>
             <div className="form-row">
               <div className="form-group">
                 <label className="form-label">
@@ -247,7 +293,7 @@ export default function AdminManagersPage() {
               </div>
             </div>
 
-            <div className="form-group" style={{ maxWidth: '280px', marginBottom: '18px' }}>
+            <div className="form-group" style={{ width: '100%', maxWidth: '280px', marginBottom: '18px' }}>
               <label className="form-label">অ্যাডমিন ভূমিকা (Role)</label>
               <select
                 className="form-control"
@@ -261,13 +307,17 @@ export default function AdminManagersPage() {
 
             <button
               type="submit"
-              disabled={submitting || !serverKeyAvailable}
+              disabled={formDisabled}
               className="btn-admin-primary"
-              style={{ opacity: submitting || !serverKeyAvailable ? 0.7 : 1 }}
+              style={{ opacity: formDisabled ? 0.65 : 1, cursor: formDisabled ? 'not-allowed' : 'pointer' }}
             >
               {submitting ? (
                 <>
                   <i className="fas fa-spinner fa-spin"></i> তৈরি হচ্ছে...
+                </>
+              ) : limitReached ? (
+                <>
+                  <i className="fas fa-lock"></i> সর্বোচ্চ সীমা পূর্ণ ({admins.length}/{maxAdmins})
                 </>
               ) : (
                 <>
@@ -275,6 +325,7 @@ export default function AdminManagersPage() {
                 </>
               )}
             </button>
+            </fieldset>
           </form>
         </div>
       </div>
@@ -283,7 +334,7 @@ export default function AdminManagersPage() {
       <div className="admin-card">
         <div className="admin-card-header">
           <div className="admin-card-title">
-            <i className="fas fa-users-cog" style={{ color: '#0284c7' }}></i> বর্তমান অ্যাডমিন তালিকা ({admins.length})
+            <i className="fas fa-users-cog" style={{ color: '#0284c7' }}></i> বর্তমান অ্যাডমিন তালিকা ({admins.length}/{maxAdmins})
           </div>
         </div>
 
