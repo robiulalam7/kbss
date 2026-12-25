@@ -210,20 +210,6 @@ export default function ProfileImageUpload({
               <i className="fas fa-cloud-upload-alt"></i> ডিভাইস থেকে ছবি আপলোড করুন
             </button>
 
-            {/* Reset to Default */}
-            <button
-              type="button"
-              className="btn-admin-outline"
-              onClick={() => {
-                onImageChange(defaultPresetImage);
-                setCompressionStats(null);
-                setErrorMessage(null);
-              }}
-              style={{ padding: '8px 14px', fontSize: '0.82rem' }}
-            >
-              <i className="fas fa-undo"></i> ডিফল্ট ছবি
-            </button>
-
             {/* Toggle URL Input */}
             <button
               type="button"
@@ -287,39 +273,6 @@ export default function ProfileImageUpload({
                 onChange={(e) => onImageChange(e.target.value)}
                 style={{ fontSize: '0.85rem', padding: '6px 12px' }}
               />
-            </div>
-          )}
-
-          {/* Quick Presets */}
-          {presets && presets.length > 0 && (
-            <div style={{ marginTop: '8px' }}>
-              <div style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 600, marginBottom: '6px' }}>
-                প্রিসেট ছবি থেকে বেছে নিন:
-              </div>
-              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                {presets.map((preset, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    className="btn-admin-outline"
-                    onClick={() => {
-                      onImageChange(preset.path);
-                      setCompressionStats(null);
-                      setErrorMessage(null);
-                    }}
-                    style={{
-                      padding: '3px 9px',
-                      fontSize: '0.72rem',
-                      background: currentImage === preset.path ? '#fee2e2' : '#ffffff',
-                      borderColor: currentImage === preset.path ? '#ea2027' : '#cbd5e1',
-                      color: currentImage === preset.path ? '#ea2027' : '#334155',
-                      fontWeight: currentImage === preset.path ? 600 : 400,
-                    }}
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
             </div>
           )}
 
