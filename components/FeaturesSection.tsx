@@ -32,7 +32,7 @@ export default function FeaturesSection() {
             <div className="feature-icon-wrap">
               <i className="fas fa-desktop"></i>
             </div>
-            <h3>শেখ রাসেল ডিজিটাল ল্যাব</h3>
+            <h3>ডিজিটাল কম্পিউটার ল্যাব</h3>
             <p>
               আধুনিক কম্পিউটার, দ্রুতগতির ইন্টারনেট এবং মাল্টিমিডিয়া প্রজেক্টরের মাধ্যমে বাস্তবমুখী আইসিটি শিক্ষা
               প্রদান করা হয়।
