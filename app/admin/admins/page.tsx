@@ -167,8 +167,7 @@ export default function AdminManagersPage() {
           }}
         >
           <i className="fas fa-info-circle" style={{ marginRight: '8px', color: '#d97706' }}></i>
-          স্থানীয় (localhost) পরিবেশে সার্ভার কি না থাকায় নতুন অ্যাডমিন তৈরির বাটনটি লাইভ{' '}
-          <strong>Vercel ওয়েবসাইট (/admin/admins)</strong> থেকে ব্যবহার করুন — সেখানে এটি স্বয়ংক্রিয়ভাবে কাজ করবে।
+          অ্যাডমিন অ্যাকাউন্ট তৈরি বা মুছতে লাইভ সাইট থেকে ব্যবহার করুন।
         </div>
       )}
 

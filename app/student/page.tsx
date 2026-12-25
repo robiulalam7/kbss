@@ -125,7 +125,7 @@ export default function StudentDashboardPage() {
         setProfileMessage({ type: 'error', text: json?.error || 'প্রোফাইল সংরক্ষণ ব্যর্থ হয়েছে।' });
       } else {
         setProfile(json.data);
-        setProfileMessage({ type: 'success', text: 'প্রোফাইল সফলভাবে Supabase-এ সংরক্ষিত হয়েছে!' });
+        setProfileMessage({ type: 'success', text: 'প্রোফাইল সফলভাবে সংরক্ষিত হয়েছে!' });
 
         // Refresh marksheet matching updated roll number
         const markRes = await fetch('/api/student/marksheet', { cache: 'no-store' });
@@ -774,13 +774,10 @@ export default function StudentDashboardPage() {
                 boxShadow: '0 6px 20px rgba(0,0,0,0.04)',
               }}
             >
-              <h3 style={{ margin: '0 0 6px 0', color: '#0f172a', fontWeight: 700 }}>
+              <h3 style={{ margin: '0 0 18px 0', color: '#0f172a', fontWeight: 700 }}>
                 <i className="fas fa-user-cog" style={{ color: '#ea2027', marginRight: '8px' }}></i>
                 আমার শিক্ষার্থী প্রোফাইল
               </h3>
-              <p style={{ margin: '0 0 20px 0', fontSize: '0.84rem', color: '#64748b' }}>
-                সঠিক রোল নম্বর সংরক্ষণ করলে আপনার মার্কশিট স্বয়ংক্রিয়ভাবে এখানে প্রদর্শিত হবে।
-              </p>
 
               {profileMessage && (
                 <div

@@ -38,9 +38,7 @@ function ForgotPasswordForm() {
       if (resetError) {
         const raw = (resetError.message || '').toLowerCase();
         if (raw.includes('rate limit') || raw.includes('too many')) {
-          setError(
-            'ইমেইল পাঠানোর সীমা অতিক্রম হয়েছে (Supabase Free Tier limit)। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।'
-          );
+          setError('অনেকবার চেষ্টা করা হয়েছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।');
         } else {
           setError(resetError.message || 'রিসেট লিঙ্ক পাঠাতে সমস্যা হয়েছে।');
         }
@@ -91,22 +89,8 @@ function ForgotPasswordForm() {
           </h2>
           <p style={{ color: '#ea2027', fontSize: '0.9rem', fontWeight: 600, margin: '4px 0 0 0' }}>
             <i className="fas fa-key" style={{ marginRight: '6px' }}></i>
-            পাসওয়ার্ড রিসেট (Forgot Password)
+            পাসওয়ার্ড রিসেট
           </p>
-        </div>
-
-        <div
-          style={{
-            background: '#f8fafc',
-            border: '1px solid #e2e8f0',
-            borderRadius: '8px',
-            padding: '10px 14px',
-            marginBottom: '18px',
-            fontSize: '0.82rem',
-            color: '#475569',
-          }}
-        >
-          আপনার নিবন্ধিত শিক্ষার্থী ইমেইল ঠিকানা লিখুন। আমরা পাসওয়ার্ড পরিবর্তনের একটি নিরাপদ লিঙ্ক পাঠাবো।
         </div>
 
         {error && (

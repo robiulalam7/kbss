@@ -31,9 +31,7 @@ export default function StudentLoginPage() {
       if (authError || !data.user) {
         const raw = (authError?.message || '').toLowerCase();
         if (raw.includes('email not confirmed')) {
-          setError(
-            'আপনার ইমেইল এখনো নিশ্চিত (Confirm) করা হয়নি। ইমেইলের লিঙ্কে ক্লিক করুন অথবা Supabase Dashboard-এ "Confirm email" বন্ধ করে নিন।'
-          );
+          setError('আপনার ইমেইল এখনো যাচাই করা হয়নি। অনুগ্রহ করে ইমেইলের লিঙ্কে ক্লিক করুন।');
         } else if (raw.includes('invalid login credentials')) {
           setError('ভুল ইমেইল বা পাসওয়ার্ড! অনুগ্রহ করে সঠিক তথ্য দিন।');
         } else {
@@ -93,23 +91,8 @@ export default function StudentLoginPage() {
           </h2>
           <p style={{ color: '#0284c7', fontSize: '0.9rem', fontWeight: 600, margin: '4px 0 0 0' }}>
             <i className="fas fa-user-graduate" style={{ marginRight: '6px' }}></i>
-            শিক্ষার্থী পোর্টাল লগইন
+            শিক্ষার্থী লগইন
           </p>
-        </div>
-
-        <div
-          style={{
-            background: '#f0f9ff',
-            border: '1px solid #bae6fd',
-            borderRadius: '8px',
-            padding: '10px 14px',
-            marginBottom: '20px',
-            fontSize: '0.82rem',
-            color: '#0369a1',
-          }}
-        >
-          লগইন করে আপনার <strong>ব্যক্তিগত মার্কশিট</strong> দেখুন এবং শিক্ষকদের দেওয়া{' '}
-          <strong>স্টাডি রিসোর্স (PDF/DOC)</strong> ডাউনলোড করুন।
         </div>
 
         {error && (

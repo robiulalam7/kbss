@@ -131,12 +131,11 @@ export default function AdminSpeechesPage() {
             <form onSubmit={handleSaveChairman}>
               {/* Chairman Profile Image with Device Upload */}
               <ProfileImageUpload
-                label="ম্যানেজিং কমিটি সভাপতির অফিসিয়াল প্রোফাইল ছবি"
+                label="ম্যানেজিং কমিটি সভাপতির ছবি"
                 currentImage={chairmanForm.photo}
                 onImageChange={(newPhoto) => setChairmanForm((prev) => ({ ...prev, photo: newPhoto }))}
                 defaultPresetImage="/assets/images/kbss_logo.png"
                 presets={[{ label: 'বিদ্যালয় লোগো', path: '/assets/images/kbss_logo.png' }]}
-                helpText="ডিভাইস (কম্পিউটার বা মোবাইল) থেকে সভাপতির ছবি আপলোড করুন। ফাইলটি স্বয়ংক্রিয়ভাবে কম্প্রেস হয়ে স্থায়ীভাবে সংরক্ষিত হবে।"
               />
 
               <div className="form-row">
@@ -201,7 +200,7 @@ export default function AdminSpeechesPage() {
             <form onSubmit={handleSaveHeadmaster}>
               {/* Headmaster Profile Image with Device Upload */}
               <ProfileImageUpload
-                label="প্রধান শিক্ষকের অফিসিয়াল প্রোফাইল ছবি"
+                label="প্রধান শিক্ষকের ছবি"
                 currentImage={headmasterForm.photo}
                 onImageChange={(newPhoto) => setHeadmasterForm((prev) => ({ ...prev, photo: newPhoto }))}
                 defaultPresetImage="/assets/images/headmaster.jpg"
@@ -210,7 +209,6 @@ export default function AdminSpeechesPage() {
                   { label: 'সহকারী প্রধান শিক্ষক', path: '/assets/images/asst_headmaster.jpg' },
                   { label: 'শিক্ষিকা', path: '/assets/images/senior_teacher.jpg' },
                 ]}
-                helpText="ডিভাইস থেকে প্রধান শিক্ষকের ছবি আপলোড করুন। এটি স্বয়ংক্রিয়ভাবে অপ্টিমাইজ হবে এবং হোমপেজে দৃশ্যমান হবে।"
               />
 
               <div className="form-row">

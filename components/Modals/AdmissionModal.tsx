@@ -411,10 +411,6 @@ export default function AdmissionModal() {
             </div>
           ) : !submittedApp ? (
             <>
-              <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
-                সঠিক তথ্য দিয়ে নিচের আবেদন ফরমটি পূরণ করুন। আবেদন জমা দেওয়ার পর একটি ট্র্যাকিং রসিদ প্রদান করা হবে যা
-                PDF হিসেবে ডাউনলোড করতে পারবেন।
-              </p>
               <form onSubmit={handleSubmit}>
                 <div className="form-row">
                   <div className="form-group">

@@ -450,7 +450,6 @@ export default function AdminSettingsPage() {
                   { label: 'ডিফল্ট ডেভেলপার ছবি', path: '/assets/images/dev_profile.jpg' },
                 ]}
                 aspectRatio="square"
-                helpText="ডিভাইস থেকে ডেভেলপার প্রোফাইলের ছবি আপলোড করতে পারেন。"
               />
             </div>
           </div>

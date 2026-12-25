@@ -99,9 +99,7 @@ export default function AdminGalleryPage() {
 
         const { data: urlData } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(fileName);
         setForm((prev) => ({ ...prev, image: urlData.publicUrl, mediaType: 'image' }));
-        setUploadStats(
-          `ছবি আপলোড সফল! আসল: ${formatKB(compressed.originalSizeKB)} → অপ্টিমাইজড: ${formatKB(compressed.compressedSizeKB)}`
-        );
+        setUploadStats('ছবি আপলোড সম্পন্ন হয়েছে!');
       } catch (err: any) {
         setUploadError(err?.message || 'ছবি প্রসেস বা আপলোড করতে সমস্যা হয়েছে।');
       } finally {
@@ -142,7 +140,7 @@ export default function AdminGalleryPage() {
 
       const { data: urlData } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(fileName);
       setForm((prev) => ({ ...prev, image: urlData.publicUrl, mediaType: 'video' }));
-      setUploadStats(`ভিডিও সফলভাবে Supabase-এ আপলোড হয়েছে! (${formatKB(file.size / 1024)})`);
+      setUploadStats('ভিডিও আপলোড সম্পন্ন হয়েছে!');
     } catch (err: any) {
       setUploadError(err?.message || 'ভিডিও আপলোড করতে সমস্যা হয়েছে।');
     } finally {
@@ -493,8 +491,8 @@ export default function AdminGalleryPage() {
                       >
                         <i className="fas fa-spinner fa-spin" style={{ fontSize: '1.8rem', marginBottom: '8px' }}></i>
                         {form.mediaType === 'video'
-                          ? 'ভিডিও Supabase-এ আপলোড হচ্ছে... (অপেক্ষা করুন)'
-                          : 'ছবি অপ্টিমাইজ ও Supabase-এ আপলোড হচ্ছে...'}
+                          ? 'ভিডিও আপলোড হচ্ছে...'
+                          : 'ছবি আপলোড হচ্ছে...'}
                       </div>
                     )}
                   </div>
@@ -621,10 +619,9 @@ export default function AdminGalleryPage() {
                   )}
 
                   <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '8px' }}>
-                    <i className="fas fa-info-circle"></i>{' '}
                     {form.mediaType === 'video'
-                      ? 'MP4, WebM, MOV, OGG ফরম্যাটে সরাসরি Supabase-এ আপলোড হবে (Vercel লিমিট সমস্যা হবে না)।'
-                      : 'ফাইলটি সরাসরি ড্র্যাগ করেও ছাড়তে পারেন।'}
+                      ? 'সমর্থিত ফরম্যাট: MP4, WebM, MOV, OGG (সর্বোচ্চ ৫০ MB)।'
+                      : 'ফাইলটি ড্র্যাগ করেও আপলোড করতে পারেন।'}
                   </div>
                 </div>
 

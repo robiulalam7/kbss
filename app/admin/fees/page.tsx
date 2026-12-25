@@ -67,7 +67,7 @@ export default function AdminFeesPage() {
       if (!res.ok || !json?.success) {
         setMessage({ type: 'error', text: json?.error || 'সংরক্ষণ ব্যর্থ হয়েছে।' });
       } else {
-        setMessage({ type: 'success', text: 'ফি তালিকা সফলভাবে Supabase-এ সংরক্ষিত হয়েছে!' });
+        setMessage({ type: 'success', text: 'ফি তালিকা সফলভাবে সংরক্ষিত হয়েছে!' });
       }
     } catch {
       setMessage({ type: 'error', text: 'নেটওয়ার্ক সমস্যা হয়েছে।' });

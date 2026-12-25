@@ -66,8 +66,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error:
-          'সার্ভার কি (SUPABASE_SERVICE_ROLE_KEY) এই পরিবেশে পাওয়া যায়নি। লাইভ Vercel সাইটে (/admin/admins) এটি স্বয়ংক্রিয়ভাবে কাজ করবে।',
+        error: 'এই পরিবেশে অ্যাডমিন তৈরি বা মুছতে পারবেন না। লাইভ সাইট থেকে ব্যবহার করুন।',
       },
       { status: 503 }
     );
@@ -217,8 +216,7 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error:
-          'সার্ভার কি (SUPABASE_SERVICE_ROLE_KEY) এই পরিবেশে পাওয়া যায়নি। লাইভ Vercel সাইট থেকে মুছুন।',
+        error: 'এই পরিবেশে অ্যাডমিন অ্যাকাউন্ট মুছতে পারবেন না। লাইভ সাইট থেকে ব্যবহার করুন।',
       },
       { status: 503 }
     );

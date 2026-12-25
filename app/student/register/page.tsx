@@ -121,9 +121,7 @@ export default function StudentRegisterPage() {
       if (signUpError || !data.user) {
         const raw = (signUpError?.message || '').toLowerCase();
         if (raw.includes('rate limit') || raw.includes('too many')) {
-          setError(
-            'ইমেইল পাঠানোর সীমা অতিক্রম হয়েছে (Supabase Free Tier limit)। সমাধান: Supabase Dashboard → Authentication → Sign In / Providers → Email → "Confirm email" বন্ধ (OFF) করে Save করুন, তারপর আবার চেষ্টা করুন।'
-          );
+          setError('ইমেইল পাঠানোর সীমা অতিক্রম হয়েছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।');
         } else if (raw.includes('already registered') || raw.includes('already exists')) {
           setError(
             'এই ইমেইলটি দিয়ে ইতিমধ্যে একটি অ্যাকাউন্ট তৈরি করা আছে। অনুগ্রহ করে লগইন পেজ থেকে প্রবেশ করুন।'

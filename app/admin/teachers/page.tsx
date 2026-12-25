@@ -308,7 +308,7 @@ export default function AdminTeachersPage() {
               }}
             >
               <i className="fas fa-check-circle" style={{ marginRight: '8px' }}></i>
-              তথ্য ও বাণী সফলভাবে Supabase-এ সংরক্ষিত হয়েছে!
+              তথ্য ও বাণী সফলভাবে সংরক্ষিত হয়েছে!
             </div>
           )}
 
@@ -356,7 +356,6 @@ export default function AdminTeachersPage() {
                     onImageChange={(newPhoto) => setChairmanForm((prev) => ({ ...prev, photo: newPhoto }))}
                     defaultPresetImage="/assets/images/kbss_logo.png"
                     presets={[{ label: 'বিদ্যালয় লোগো', path: '/assets/images/kbss_logo.png' }]}
-                    helpText="ডিভাইস থেকে নতুন সভাপতির ছবি আপলোড করুন। এটি হোমপেজের বাণী সেকশনে প্রদর্শিত হবে।"
                   />
 
                   <div className="form-row">
@@ -453,7 +452,6 @@ export default function AdminTeachersPage() {
                       { label: 'প্রধান শিক্ষক', path: '/assets/images/headmaster.jpg' },
                       { label: 'সহকারী প্রধান শিক্ষক', path: '/assets/images/asst_headmaster.jpg' },
                     ]}
-                    helpText="ডিভাইস থেকে প্রধান শিক্ষকের ছবি আপলোড করুন। এটি হোমপেজের বাণী সেকশনে প্রদর্শিত হবে।"
                   />
 
                   <div className="form-row">
@@ -635,7 +633,7 @@ export default function AdminTeachersPage() {
                   }}
                 >
                   <i className="fas fa-check-circle" style={{ marginRight: '5px' }}></i>
-                  ক্রম Supabase-এ সংরক্ষিত!
+                  ক্রম সংরক্ষিত!
                 </span>
               )}
               {reorderStatus === 'error' && (
@@ -914,7 +912,6 @@ export default function AdminTeachersPage() {
                   onImageChange={(newPhoto) => setForm((prev) => ({ ...prev, photo: newPhoto }))}
                   defaultPresetImage={form.category === 'smc' ? '/assets/images/kbss_logo.png' : '/assets/images/headmaster.jpg'}
                   presets={TEACHER_PRESETS.filter((p) => p.path !== '/assets/images/chairman.jpg')}
-                  helpText="আপনার ডিভাইস (মোবাইল বা পিসি) থেকে ছবি আপলোড করুন। ছবি স্বয়ংক্রিয়ভাবে অপ্টিমাইজ হয়ে দ্রুত লোড হবে।"
                 />
 
                 <div className="form-row">

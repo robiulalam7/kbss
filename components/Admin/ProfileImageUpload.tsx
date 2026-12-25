@@ -89,9 +89,7 @@ export default function ProfileImageUpload({
       onImageChange(finalUrl);
       setCompressionStats(result);
       if (!uploadedToSupabase) {
-        setErrorMessage(
-          'Supabase Storage-এ আপলোড হয়নি। অনুগ্রহ করে /admin/login থেকে অ্যাডমিন অ্যাকাউন্টে লগইন করুন।'
-        );
+        setErrorMessage('ছবি আপলোড হয়নি। পুনরায় লগইন করে চেষ্টা করুন।');
       }
     } catch (err: any) {
       setErrorMessage(err?.message || 'ছবি প্রসেস করতে ব্যর্থ হয়েছে।');
@@ -255,10 +253,7 @@ export default function ProfileImageUpload({
               }}
             >
               <i className="fas fa-check-circle"></i>
-              <span>
-                ডিভাইস থেকে সফলভাবে সংরক্ষিত! আসল: {formatKB(compressionStats.originalSizeKB)} ➔ অপ্টিমাইজড:{' '}
-                {formatKB(compressionStats.compressedSizeKB)}
-              </span>
+              <span>ছবি আপলোড সম্পন্ন হয়েছে!</span>
             </div>
           )}
 

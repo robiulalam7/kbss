@@ -110,14 +110,12 @@ export default function AdminSlidesPage() {
       const json = await res.json().catch(() => null);
 
       if (!res.ok || !json?.success || !json?.url) {
-        setUploadError(json?.error || 'Supabase Storage-এ ছবি আপলোড ব্যর্থ হয়েছে।');
+        setUploadError(json?.error || 'ছবি আপলোড ব্যর্থ হয়েছে।');
         return;
       }
 
       setSlideForm((prev) => ({ ...prev, image: json.url }));
-      setUploadStats(
-        `আপলোড সফল! আসল: ${formatKB(compressed.originalSizeKB)} → অপ্টিমাইজড: ${formatKB(compressed.compressedSizeKB)}`
-      );
+      setUploadStats('ছবি আপলোড সম্পন্ন হয়েছে!');
     } catch (err: any) {
       setUploadError(err?.message || 'ছবি প্রসেস বা আপলোড করতে সমস্যা হয়েছে।');
     } finally {
@@ -505,7 +503,7 @@ export default function AdminSlidesPage() {
                           }}
                         >
                           <i className="fas fa-spinner fa-spin" style={{ fontSize: '1.6rem', marginBottom: '6px' }}></i>
-                          ছবি অপ্টিমাইজ ও Supabase-এ আপলোড হচ্ছে...
+                          ছবি আপলোড হচ্ছে...
                         </div>
                       )}
                     </div>

@@ -154,7 +154,7 @@ export default function AdminStudyResourcesPage() {
       });
       setSelectedFile(null);
       if (fileInputRef.current) fileInputRef.current.value = '';
-      setMessage({ type: 'success', text: 'স্টাডি রিসোর্স সফলভাবে Supabase-এ আপলোড ও প্রকাশিত হয়েছে!' });
+      setMessage({ type: 'success', text: 'স্টাডি রিসোর্স সফলভাবে প্রকাশিত হয়েছে!' });
     } catch (err: any) {
       setMessage({ type: 'error', text: err?.message || 'আপলোড করতে সমস্যা হয়েছে।' });
     } finally {
@@ -313,7 +313,7 @@ export default function AdminStudyResourcesPage() {
                   required
                 />
                 <div style={{ fontSize: '0.76rem', color: '#64748b', marginTop: '6px' }}>
-                  <i className="fas fa-info-circle"></i> সরাসরি আপলোডের ক্ষেত্রে ফাইলটি ৪ MB এর নিচে রাখা উত্তম (Vercel ফ্রি প্ল্যান লিমিট ৪.৫ MB)। বড় ফাইলের জন্য &ldquo;বাহ্যিক লিঙ্ক (Drive)&rdquo; ব্যবহার করুন।
+                  সর্বোচ্চ ফাইল সাইজ: ৪ MB (বড় ফাইলের জন্য বাহ্যিক লিঙ্ক ব্যবহার করুন)।
                 </div>
               </div>
             ) : (

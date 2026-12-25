@@ -26,6 +26,7 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
     clearSyncError,
   } = useSchool();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isLeaving, setIsLeaving] = useState(false);
 
   // Server middleware (middleware.ts) enforces Supabase Auth for all /admin/* routes.
   // Do NOT redirect client-side on transient adminWritesEnabled state (causes login bounce).
@@ -60,6 +61,7 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
   ];
 
   const handleLogout = async () => {
+    setIsLeaving(true);
     await logoutUser();
     router.push('/admin/login');
     router.refresh();
@@ -67,6 +69,7 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
 
   const handleVisitLiveSite = async (e: React.MouseEvent) => {
     e.preventDefault();
+    setIsLeaving(true);
     await logoutUser();
     window.location.href = '/';
   };
@@ -195,7 +198,7 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
 
         {/* Page Container */}
         <div className="admin-main-container">
-          {adminWritesEnabled === false && (
+          {!isLeaving && adminWritesEnabled === false && (
             <div
               style={{
                 background: '#fffbeb',
@@ -212,9 +215,9 @@ export default function AdminLayout({ children, title, subtitle }: AdminLayoutPr
             >
               <i className="fas fa-exclamation-triangle" style={{ color: '#d97706', fontSize: '1.1rem' }}></i>
               <div>
-                <strong>অ্যাডমিন সেশন পাওয়া যায়নি:</strong> Supabase-এ ডেটা ও ছবি সংরক্ষণের জন্য{' '}
+                সেশন মেয়াদোত্তীর্ণ হয়েছে। পুনরায়{' '}
                 <Link href="/admin/login" style={{ color: '#b45309', textDecoration: 'underline', fontWeight: 600 }}>
-                  Supabase অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন
+                  লগইন
                 </Link>{' '}
                 করুন।
               </div>
